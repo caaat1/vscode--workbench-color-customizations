@@ -18,7 +18,7 @@ await test('renderPropertyListHtml: leaves group under their own first letter', 
   assert.match(html, /<span class="letter">A<\/span>/v)
   assert.match(html, /<span class="letter">B<\/span>/v)
   const letterAIndex = html.indexOf('>A<')
-  const appleIndex = html.indexOf('foreground'.replace('foreground', 'apple'))
+  const appleIndex = html.indexOf('data-full-key="apple"')
   assert.ok(letterAIndex < appleIndex)
 })
 

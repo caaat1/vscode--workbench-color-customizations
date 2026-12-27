@@ -176,6 +176,7 @@ const message = {
       collapseToPrevious: 'Collapse to previous state',
       expandAll: 'Expand all',
       expandToPrevious: 'Expand to previous state',
+      more: (count: number): string => `…and ${String(count)} more`,
       previousTitle: 'Back to the groups you had open',
     },
   },

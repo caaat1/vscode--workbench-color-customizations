@@ -466,6 +466,7 @@ const raw = [
     },
   },
   {
+    commit: '365fa60 Warn when a color that must be transparent is not',
     label: '12/27 15:07',
     withTest: {
       bytePerEntry: 646,
@@ -490,6 +491,33 @@ const raw = [
       file: 148,
       line: 5307,
       linePerFile: 35.9,
+    },
+  },
+  {
+    label: '12/27 15:14',
+    withTest: {
+      bytePerEntry: 644,
+      entry: 231,
+      linePerEntry: 23.1,
+      byteAllocated: 638976,
+      byte: 148737,
+      bytePerFile: 998,
+      bytePerLine: 27.8,
+      file: 149,
+      line: 5341,
+      linePerFile: 35.8,
+    },
+    withoutTest: {
+      bytePerEntry: 644,
+      entry: 231,
+      linePerEntry: 23.1,
+      byteAllocated: 638976,
+      byte: 148737,
+      bytePerFile: 998,
+      bytePerLine: 27.8,
+      file: 149,
+      line: 5341,
+      linePerFile: 35.8,
     },
   },
 ]

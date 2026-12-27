@@ -1,6 +1,3 @@
-.entry-name.branch[title] {
-  cursor: help;
-}
 .branch-details > summary::before {
   left: var(--padding-left--base);
 }

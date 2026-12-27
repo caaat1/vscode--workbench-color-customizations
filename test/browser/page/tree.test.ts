@@ -71,3 +71,18 @@ test('an empty page opens without errors', async ({ page }) => {
   await expect(page.locator('#toggle-button-1')).toHaveCount(0)
   expect(fixture.errorList).toEqual([])
 })
+
+test('letters and groups tell what is in them', async ({ page }) => {
+  const fixture = await FixturePage.open(page)
+  const letter = page.locator('.letter-group > summary').first()
+  await expect(letter).toHaveAttribute(
+    'title',
+    'aPrimaryColor\naSecondaryColor'
+  )
+  const group = page.locator('.branch-details > summary').first()
+  await expect(group).toHaveAttribute(
+    'title',
+    'background\nforeground\nlineHighlight.'
+  )
+  expect(fixture.errorList).toEqual([])
+})
