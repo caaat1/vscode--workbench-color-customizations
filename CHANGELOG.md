@@ -2,9 +2,11 @@
 
 All notable changes to Workbench Color Editor. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
-## Unreleased
+## [0.3.6] - 2026-12-27
 
 The read-only message names the palette's command by its new name, `workbench-color-customizations-hwb write`.
+
+The letter buttons above and below the list are dimmed like the letters in it: full strength when you have set a color below that letter, dimmed when you haven't.
 
 ## [0.3.5] - 2026-12-27
 
@@ -64,3 +66,4 @@ Never published on the Marketplace.
 [0.3.3]: https://github.com/caaat1/vscode--workbench-color-customizations/releases/tag/v0.3.3
 [0.3.4]: https://github.com/caaat1/vscode--workbench-color-customizations/releases/tag/v0.3.4
 [0.3.5]: https://github.com/caaat1/vscode--workbench-color-customizations/releases/tag/v0.3.5
+[0.3.6]: https://github.com/caaat1/vscode--workbench-color-customizations/releases/tag/v0.3.6

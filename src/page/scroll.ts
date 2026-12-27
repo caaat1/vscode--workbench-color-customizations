@@ -47,15 +47,12 @@ export class PageScroll {
   public watch(): undefined {
     this.#nav.watch()
     this.#nav.show()
-    const height = this.#letter.at(-1)?.measure() ?? 0
-    for (const each of this.#letter) {
-      each.reserve(height)
-    }
-    this.#renderLetter()
+    this.#showLetter()
     this.#nav.place()
     this.#press.watch()
     this.#reveal.watch()
     this.#watchSize()
+    this.#watchColor()
   }
 
   #jump({ summary }: PageLetterGroup): undefined {
@@ -120,6 +117,26 @@ export class PageScroll {
     this.#timer = setTimeout(() => {
       this.#renderLetter()
     }, settleMs)
+  }
+
+  #showLetter(): undefined {
+    const height = this.#letter.at(-1)?.measure() ?? 0
+    for (const each of this.#letter) {
+      each.reserve(height)
+    }
+    this.#renderLetter()
+  }
+
+  #watchColor(): undefined {
+    const observer = new MutationObserver(() => {
+      for (const each of this.#letter) {
+        each.dim()
+      }
+    })
+    observer.observe(requirePageElement('#property-list', HTMLElement), {
+      attributeFilter: ['class'],
+      subtree: true,
+    })
   }
 
   #watchSize(): undefined {
