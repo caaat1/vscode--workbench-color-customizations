@@ -37,10 +37,10 @@ test('a branch lights up with its first color', async ({ page }) => {
   await fixture.expandAll()
   const fullKey = 'editorOverviewRuler.errorForeground'
   const branch = page.locator(selectAround('branch-details', fullKey))
-  const summary = branch.locator('> summary')
-  await expect(summary).toHaveCSS('opacity', dimmed)
+  const name = branch.locator('> summary > .entry-name')
+  await expect(name).toHaveCSS('opacity', dimmed)
   await fixture.findField(fullKey).fill('default')
-  await expect(summary).toHaveCSS('opacity', lit)
+  await expect(name).toHaveCSS('opacity', lit)
 })
 
 test('a branch dims with the last color at any depth', async ({ page }) => {
@@ -48,8 +48,8 @@ test('a branch dims with the last color at any depth', async ({ page }) => {
   await fixture.expandAll()
   const deepKey = 'editor.lineHighlight.background'
   const branch = page.locator(selectAround('branch-details', deepKey))
-  const outer = branch.first().locator('> summary')
-  const inner = branch.last().locator('> summary')
+  const outer = branch.first().locator('> summary > .entry-name')
+  const inner = branch.last().locator('> summary > .entry-name')
 
   await test.step('a color further down keeps the outer one lit', async () => {
     await fixture.findField('editor.foreground').fill('')

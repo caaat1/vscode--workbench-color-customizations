@@ -31,9 +31,6 @@
 .entry.leaf.unset > * {
   opacity: 0.5;
 }
-.entry.leaf:hover {
-  background-color: var(--vscode-list-hoverBackground, oklch(50% 0 0deg / 0.15));
-}
 .hint.deprecation {
   --hint-deprecation-gap-right: 0.2em;
   color: var(--warning-color);

@@ -182,6 +182,11 @@ ul {
   padding-right: var(--padding--horizontal);
   padding-top: var(--letter-group-summary-padding-vertical);
 }
+.branch-details > summary:hover,
+.entry.leaf:hover,
+.letter-group > summary:hover {
+  background-color: var(--vscode-list-hoverBackground, oklch(50% 0 0deg / 0.15));
+}
 .letter-group > summary:hover {
   color: var(--vscode-textLink-activeForeground);
 }
@@ -206,7 +211,13 @@ ul {
   font-size: smaller;
   font-weight: normal;
 }
-.branch-details:not(:has(.entry.leaf:not(.unset))) > summary,
+.vscode-reduce-motion *,
+.vscode-reduce-motion ::before {
+  animation-duration: 0s !important;
+  transition-duration: 0s !important;
+}
+.branch-details:not(:has(.entry.leaf:not(.unset))) > summary > *,
+.branch-details:not(:has(.entry.leaf:not(.unset))) > summary::before,
 .letter-group:not(:has(.entry.leaf:not(.unset))) > summary::before,
 .letter-group:not(:has(.entry.leaf:not(.unset))) .count,
 .letter-group:not(:has(.entry.leaf:not(.unset))) .letter {
@@ -260,11 +271,6 @@ ul {
   padding-left: var(--warning-padding-horizontal);
   padding-right: var(--warning-padding-horizontal);
   padding-top: var(--warning-padding-vertical);
-}
-.vscode-reduce-motion *,
-.vscode-reduce-motion ::before {
-  animation-duration: 0s !important;
-  transition-duration: 0s !important;
 }
 
 @media (prefers-reduced-motion: reduce) {
