@@ -7,10 +7,6 @@
   "contributes": {
     "commands": [
       {
-        "command": "workbench-color-customizations.helloWorld",
-        "title": "Hello World"
-      },
-      {
         "command": "workbench-color-customizations.editWorkbenchColorCustomizations",
         "title": "Edit workbench.colorCustomizations"
       }
@@ -31,15 +27,15 @@
           "type": "string"
         },
         "workbench-color-customizations.dataSource": {
-          "default": "mock",
+          "default": "live",
           "description": "Which data source the \"Edit workbench.colorCustomizations\" command reads and edits.",
           "enum": [
             "mock",
             "live"
           ],
           "enumDescriptions": [
-            "Read/write the bundled color/customizations/mock.json — safe, fast, F5-testable, no effect on real settings.",
-            "Read/write this workspace's actual workbench.colorCustomizations. Only verified via a packaged/installed extension, not the Extension Development Host."
+            "Edit a built-in sample, to try the panel without touching any real color.",
+            "Edit this workspace's own workbench.colorCustomizations."
           ],
           "type": "string"
         },

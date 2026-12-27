@@ -11,10 +11,10 @@ const defaultImmediateDebounceMs = 300
 const section = 'workbench-color-customizations'
 
 function getDataSourceMode(): DataSourceMode {
-  if (workspace.getConfiguration(section).get('dataSource') === 'live') {
-    return 'live'
+  if (workspace.getConfiguration(section).get('dataSource') === 'mock') {
+    return 'mock'
   }
-  return 'mock'
+  return 'live'
 }
 
 function getCommitMode(): CommitMode {

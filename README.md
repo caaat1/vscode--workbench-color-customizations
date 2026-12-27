@@ -17,7 +17,7 @@ This writes a `.vsix` file into `vsix/`. In VS Code's Extensions view, open the 
 
 Then:
 
-1. In Settings, search for `workbench-color-customization` and set **Data Source** to `live`. Until you do, the panel edits a built-in sample and your real colors stay untouched.
+1. Open the folder or workspace whose colors you want to change.
 2. Open the Command Palette (`Ctrl+Shift+P` / `Cmd+Shift+P`) and run **Edit workbench.colorCustomizations**.
 
 ## What the panel does
@@ -40,7 +40,7 @@ Colors go into the workspace's settings: `.vscode/settings.json`, or the `.code-
 
 | Setting                   | What it does                                                                                                               |
 | ------------------------- | -------------------------------------------------------------------------------------------------------------------------- |
-| **Data Source**           | `mock` (the default) edits the built-in sample, `live` your workspace's colors                                             |
+| **Data Source**           | `live` (the default) edits your workspace's colors, `mock` a built-in sample to try                                        |
 | **Commit Mode**           | `immediate` (the default) saves as you type or let go of a slider, `onBlurOrEnter` when you press Enter or leave the field |
 | **Immediate Debounce Ms** | How long typing must pause before `immediate` saves, in milliseconds (300 by default)                                      |
 

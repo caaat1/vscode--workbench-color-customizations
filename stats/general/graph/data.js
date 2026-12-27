@@ -155,6 +155,7 @@ const raw = [
     },
   },
   {
+    commit: '09e6ddf Say what the search box searches',
     label: '12/27 13:10',
     withTest: {
       bytePerEntry: 660,
@@ -179,6 +180,33 @@ const raw = [
       file: 133,
       line: 4889,
       linePerFile: 36.8,
+    },
+  },
+  {
+    label: '12/27 13:14',
+    withTest: {
+      bytePerEntry: 659,
+      entry: 206,
+      linePerEntry: 23.7,
+      byteAllocated: 557056,
+      byte: 135673,
+      bytePerFile: 1020,
+      bytePerLine: 27.8,
+      file: 133,
+      line: 4882,
+      linePerFile: 36.7,
+    },
+    withoutTest: {
+      bytePerEntry: 659,
+      entry: 206,
+      linePerEntry: 23.7,
+      byteAllocated: 557056,
+      byte: 135673,
+      bytePerFile: 1020,
+      bytePerLine: 27.8,
+      file: 133,
+      line: 4882,
+      linePerFile: 36.7,
     },
   },
 ]

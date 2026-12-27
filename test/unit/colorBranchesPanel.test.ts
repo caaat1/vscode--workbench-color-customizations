@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict'
-import { afterEach, test } from 'node:test'
+import { afterEach, beforeEach, test } from 'node:test'
 import { env } from 'vscode'
 
 import { palettePath } from '@fibber/hwb-workbench/palette'
@@ -70,6 +70,10 @@ async function openPanel(packageJson?: unknown): Promise<OpenedPanel> {
   await editor.open()
   return { editor, panel: readPanel() }
 }
+
+beforeEach(() => {
+  fake.setSetting({ key: 'dataSource', value: 'mock' })
+})
 
 afterEach(() => {
   fake.reset()
