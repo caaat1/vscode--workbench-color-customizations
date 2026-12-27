@@ -2,7 +2,7 @@
 
 All notable changes to Workbench Color Editor. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
-## Unreleased
+## [0.3.4] - 2026-12-27
 
 The backup copies of the settings file end in `.json.backup`, in place of `.json`, so that linters no longer check them. Copies from earlier versions are renamed at the next save.
 
@@ -53,4 +53,5 @@ Never published on the Marketplace.
 [0.3.0]: https://github.com/caaat1/vscode--workbench-color-customizations/releases/tag/v0.3.0
 [0.3.1]: https://github.com/caaat1/vscode--workbench-color-customizations/releases/tag/v0.3.1
 [0.3.2]: https://github.com/caaat1/vscode--workbench-color-customizations/releases/tag/v0.3.2
+[0.3.4]: https://github.com/caaat1/vscode--workbench-color-customizations/releases/tag/v0.3.4
 [0.3.3]: https://github.com/caaat1/vscode--workbench-color-customizations/releases/tag/v0.3.3
