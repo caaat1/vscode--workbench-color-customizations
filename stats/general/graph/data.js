@@ -70,6 +70,7 @@ const raw = [
     },
   },
   {
+    commit: '1abd536 Name the palette command without npx',
     label: '12/26 12:13',
     withTest: {
       bytePerEntry: 650,
