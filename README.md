@@ -22,7 +22,7 @@ Then:
 
 ## What the panel does
 
-- **Search** finds a color by its name or by its description.
+- **Search** finds properties by name or by description.
 - **Edit** a color as text, in hex, RGB or HSL, or with sliders for red, green, blue and opacity that open when you click into its field.
 - **Set to default** gives a color VS Code's built-in value, whatever your theme says. **Remove** drops your customization, so the theme decides again.
 - **Export to Clipboard** and **Import from Clipboard**, in the menu, carry a set of colors to another project. An import replaces the colors already there.

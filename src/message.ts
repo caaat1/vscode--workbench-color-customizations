@@ -151,8 +151,8 @@ const message = {
     search: {
       clear: 'Clear search',
       found: writeFound,
-      label: 'Search colors',
-      placeholder: 'Search colors…',
+      label: 'Search properties by name or description',
+      placeholder: 'Search properties by name or description…',
     },
     tree: {
       collapseAll: 'Collapse all',
