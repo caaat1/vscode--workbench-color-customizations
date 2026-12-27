@@ -1,6 +1,7 @@
 import { configTarget } from './configTarget.ts'
 import type { FakeDisposable } from './disposable.ts'
 import { fileSystem } from './fileSystem.ts'
+import { createFileSystemWatcher } from './fileWatcher.ts'
 import { type FakeSettingValue, writeSettingId } from './setting.ts'
 import {
   type FakeConfigListener,
@@ -88,6 +89,7 @@ function readWorkspace(): FakeWorkspace {
 }
 
 export const workspace = {
+  createFileSystemWatcher,
   fs: fileSystem,
   getConfiguration: getConfig,
   onDidChangeConfiguration: onDidChangeConfig,

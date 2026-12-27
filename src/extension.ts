@@ -1,5 +1,6 @@
 import { commands, workspace } from 'vscode'
 
+import { palettePath } from '@fibber/hwb-workbench/palette'
 import { settingsKey } from '@fibber/hwb-workbench/settings'
 
 import { ColorBranchesPanel } from './colorBranchesPanel.ts'
@@ -9,6 +10,14 @@ const commandPrefix = 'workbench-color-customizations'
 
 export function activate(host: ExtensionHost): undefined {
   const panel = new ColorBranchesPanel(host)
+  async function refresh(): Promise<undefined> {
+    await panel.refresh()
+  }
+  const paletteWatcher = workspace.createFileSystemWatcher(
+    `**/${palettePath}`,
+    false,
+    true
+  )
   host.subscriptions.push(
     commands.registerCommand(
       `${commandPrefix}.editWorkbenchColorCustomizations`,
@@ -18,8 +27,11 @@ export function activate(host: ExtensionHost): undefined {
     ),
     workspace.onDidChangeConfiguration(async (event) => {
       if (event.affectsConfiguration(settingsKey)) {
-        await panel.refresh()
+        await refresh()
       }
-    })
+    }),
+    paletteWatcher,
+    paletteWatcher.onDidCreate(refresh),
+    paletteWatcher.onDidDelete(refresh)
   )
 }

@@ -8,6 +8,8 @@ The backup copies of the settings file end in `.json.backup`, in place of `.json
 
 The search box has a tooltip saying what its text does: it filters the list.
 
+An open panel becomes read-only as soon as a TypeScript palette appears in the project, and editable again when the palette goes. It used to notice only at the next change of the settings.
+
 ## [0.3.3] - 2026-12-27
 
 A click anywhere on the line of a color opens its sliders and puts the cursor into its field. A click between two sliders no longer closes them.

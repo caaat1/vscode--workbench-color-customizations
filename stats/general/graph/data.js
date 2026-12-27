@@ -947,6 +947,7 @@ const raw = [
     },
   },
   {
+    commit: '49f3c0a Say in a tooltip that the search box filters the list',
     label: '12/27 19:45',
     withTest: {
       bytePerEntry: 666,
@@ -971,6 +972,33 @@ const raw = [
       file: 166,
       line: 6241,
       linePerFile: 37.6,
+    },
+  },
+  {
+    label: '12/27 19:51',
+    withTest: {
+      bytePerEntry: 668,
+      entry: 260,
+      linePerEntry: 24.1,
+      byteAllocated: 708608,
+      byte: 173615,
+      bytePerFile: 1046,
+      bytePerLine: 27.8,
+      file: 166,
+      line: 6253,
+      linePerFile: 37.7,
+    },
+    withoutTest: {
+      bytePerEntry: 668,
+      entry: 260,
+      linePerEntry: 24.1,
+      byteAllocated: 708608,
+      byte: 173615,
+      bytePerFile: 1046,
+      bytePerLine: 27.8,
+      file: 166,
+      line: 6253,
+      linePerFile: 37.7,
     },
   },
 ]
