@@ -4,7 +4,7 @@ import { writeAbout } from './about/write.ts'
 import { readColorBranchesContent } from './colorBranchesPanel/content/read.ts'
 import { ColorBranchesSource } from './colorBranchesPanel/source.ts'
 import { ColorBranchesView } from './colorBranchesPanel/view.ts'
-import { getDataSourceMode } from './colorData/settings.ts'
+import { getDataSourceMode, saveCommitMode } from './colorData/settings.ts'
 import { readErrorText } from './error/text/read.ts'
 import type { ExtensionHost } from './extension/host.ts'
 import { message as shownText } from './message.ts'
@@ -12,7 +12,10 @@ import { type WebviewMessage, isWebviewMessage } from './webviewMessage.ts'
 
 type PanelTask = () => Promise<undefined>
 
-type RequestMessage = Exclude<WebviewMessage, Readonly<{ fullKey: string }>>
+type RequestMessage = Exclude<
+  WebviewMessage,
+  Readonly<{ commitMode: string }> | Readonly<{ fullKey: string }>
+>
 
 type PanelHost = Pick<ExtensionHost, 'extension' | 'extensionUri'>
 
@@ -93,19 +96,39 @@ export class ColorBranchesPanel {
     await window.showInformationMessage(shownText.information.imported)
   }
 
-  async #receive(message: unknown): Promise<undefined> {
-    if (this.#view.isOpen && isWebviewMessage(message)) {
-      if (message.command === 'leafEdited') {
+  async #handle(message: WebviewMessage): Promise<undefined> {
+    switch (message.command) {
+      case 'commitModeChosen': {
+        await runTask(async () => {
+          await saveCommitMode(message.commitMode)
+        }, shownText.error.settingFailed)
+        return
+      }
+      case 'leafEdited': {
         await runTask(async () => {
           await this.#source.edit(message.fullKey, message.hex)
         }, shownText.error.saveFailed)
-      } else if (message.command === 'leafRemoved') {
+        return
+      }
+      case 'leafRemoved': {
         await runTask(async () => {
           await this.#remove(message.fullKey)
         }, shownText.error.removeFailed)
-      } else {
+        return
+      }
+      case 'aboutRequested':
+      case 'exportRequested':
+      case 'helpRequested':
+      case 'importRequested':
+      case 'settingsRequested': {
         await this.#answer(message.command)
       }
+    }
+  }
+
+  async #receive(message: unknown): Promise<undefined> {
+    if (this.#view.isOpen && isWebviewMessage(message)) {
+      await this.#handle(message)
     }
   }
 

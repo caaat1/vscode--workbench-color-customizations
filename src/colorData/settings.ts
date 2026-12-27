@@ -1,8 +1,9 @@
-import { workspace } from 'vscode'
+import { ConfigurationTarget, workspace } from 'vscode'
 
 import { readRecord } from '../record/read.ts'
 
 import type { CommitMode } from './commit/mode.ts'
+import { readCommitMode } from './commit/mode/read.ts'
 
 type DataSourceMode = 'live' | 'mock'
 type ColorCustomizationsScope = 'unset' | 'userOnly' | 'workspace'
@@ -18,11 +19,21 @@ function getDataSourceMode(): DataSourceMode {
 }
 
 function getCommitMode(): CommitMode {
-  const value = workspace.getConfiguration(section).get('commitMode')
-  if (value === 'onBlurOrEnter') {
-    return value
+  return readCommitMode(workspace.getConfiguration(section).get('commitMode'))
+}
+
+function findCommitModeTarget(): ConfigurationTarget {
+  const inspected = workspace.getConfiguration(section).inspect('commitMode')
+  if (inspected?.workspaceValue === undefined) {
+    return ConfigurationTarget.Global
   }
-  return 'immediate'
+  return ConfigurationTarget.Workspace
+}
+
+async function saveCommitMode(commitMode: CommitMode): Promise<undefined> {
+  await workspace
+    .getConfiguration(section)
+    .update('commitMode', commitMode, findCommitModeTarget())
 }
 
 function getImmediateDebounceMs(): number {
@@ -67,5 +78,6 @@ export {
   getCommitMode,
   getDataSourceMode,
   getImmediateDebounceMs,
+  saveCommitMode,
 }
 export type { ColorCustomizationsScope, DataSourceMode }

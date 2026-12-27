@@ -1,4 +1,11 @@
+import type { CommitMode } from './colorData/commit/mode.ts'
+import { isCommitMode } from './colorData/commit/mode/is.ts'
 import { isRecord } from './record/is.ts'
+
+type CommitModeChosenMessage = Readonly<{
+  command: 'commitModeChosen'
+  commitMode: CommitMode
+}>
 
 type LeafEditedMessage = Readonly<{
   command: 'leafEdited'
@@ -33,6 +40,7 @@ type ExportRequestedMessage = Readonly<{
 
 export type WebviewMessage =
   | AboutRequestedMessage
+  | CommitModeChosenMessage
   | ExportRequestedMessage
   | HelpRequestedMessage
   | ImportRequestedMessage
@@ -44,15 +52,15 @@ export function isWebviewMessage(value: unknown): value is WebviewMessage {
   if (!isRecord(value)) {
     return false
   }
-  const { command, fullKey, hex } = value
+  const { command, commitMode, fullKey, hex } = value
   if (command === 'leafEdited') {
     return typeof fullKey === 'string' && typeof hex === 'string'
   }
   if (command === 'leafRemoved') {
     return typeof fullKey === 'string'
   }
-  if (typeof command !== 'string') {
-    return false
+  if (command === 'commitModeChosen') {
+    return isCommitMode(commitMode)
   }
   return [
     'aboutRequested',
@@ -60,5 +68,5 @@ export function isWebviewMessage(value: unknown): value is WebviewMessage {
     'helpRequested',
     'importRequested',
     'settingsRequested',
-  ].includes(command)
+  ].some((each) => each === command)
 }

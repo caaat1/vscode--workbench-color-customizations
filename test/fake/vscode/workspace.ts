@@ -1,3 +1,4 @@
+import { configTarget } from './configTarget.ts'
 import { fileSystem } from './fileSystem.ts'
 import { type FakeSettingValue, writeSettingId } from './setting.ts'
 import { FakeState, type FakeWorkspace } from './state.ts'
@@ -12,6 +13,11 @@ type FakeInspection = Readonly<{
 type FakeConfig = Readonly<{
   get: (key: string) => FakeSettingValue
   inspect: (key: string) => FakeInspection
+  update: (
+    key: string,
+    value: FakeSettingValue,
+    target: number
+  ) => Promise<undefined>
 }>
 
 type FakeDocument = Readonly<{ isDirty: boolean; uri: Readonly<Uri> }>
@@ -34,6 +40,13 @@ function inspectSetting(section: string, key: string): FakeInspection {
   }
 }
 
+function nameTarget(target: number): 'global' | 'workspace' {
+  if (target === configTarget.Workspace) {
+    return 'workspace'
+  }
+  return 'global'
+}
+
 function getConfig(section: string): FakeConfig {
   return {
     get: (key): FakeSettingValue => {
@@ -43,6 +56,13 @@ function getConfig(section: string): FakeConfig {
       )
     },
     inspect: (key) => inspectSetting(section, key),
+    update: async (key, value, target): Promise<undefined> => {
+      await Promise.resolve()
+      FakeState.current.settingMap.set(
+        writeSettingId({ key, section, target: nameTarget(target) }),
+        value
+      )
+    },
   }
 }
 

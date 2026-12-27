@@ -16,6 +16,7 @@ const window = {
   showInformationMessage,
 }
 
+export { configTarget as ConfigurationTarget } from './vscode/configTarget.ts'
 export { FileSystemError } from './vscode/fileSystem/error.ts'
 export { fileType as FileType } from './vscode/fileType.ts'
 export { Uri } from './vscode/uri.ts'

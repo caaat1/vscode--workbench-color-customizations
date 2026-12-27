@@ -7,6 +7,7 @@ import { registryMeta } from '@fibber/hwb-workbench/registry'
 import { settingsKey } from '@fibber/hwb-workbench/settings'
 
 import { ColorBranchesPanel } from '../../src/colorBranchesPanel.ts'
+import { getCommitMode } from '../../src/colorData/settings.ts'
 import { escapeHtml } from '../../src/html/escape.ts'
 import { message } from '../../src/message.ts'
 import { readRecord } from '../../src/record/read.ts'
@@ -351,3 +352,27 @@ await Promise.all(
     })
   })
 )
+
+const commitChoice = {
+  command: 'commitModeChosen',
+  commitMode: 'onBlurOrEnter',
+}
+const commitSetting = { key: 'commitMode', value: 'immediate' }
+
+await test('a chosen commit mode goes into the User settings', async () => {
+  const { panel } = await openPanel()
+  await panel.webview.receive(commitChoice)
+  assert.equal(fake.readSetting({ key: 'commitMode' }), 'onBlurOrEnter')
+  assert.equal(getCommitMode(), 'onBlurOrEnter')
+  assert.equal(panel.webview.renderCount, 1)
+})
+
+await test('a commit mode set in the workspace is changed there', async () => {
+  const target = 'workspace'
+  fake.setSetting(commitSetting)
+  fake.setSetting({ ...commitSetting, target })
+  const { panel } = await openPanel()
+  await panel.webview.receive(commitChoice)
+  assert.equal(fake.readSetting({ key: 'commitMode' }), 'immediate')
+  assert.equal(fake.readSetting({ key: 'commitMode', target }), 'onBlurOrEnter')
+})

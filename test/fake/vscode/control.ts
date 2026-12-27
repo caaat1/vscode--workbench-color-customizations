@@ -4,7 +4,11 @@ import { Uri as HostUri } from 'vscode'
 import type { ExtensionHost } from '../../../src/extension/host.ts'
 
 import type { FakePanel } from './panel.ts'
-import { type FakeSetting, writeSettingId } from './setting.ts'
+import {
+  type FakeSetting,
+  type FakeSettingValue,
+  writeSettingId,
+} from './setting.ts'
 import { FakeState } from './state.ts'
 import { Uri } from './uri.ts'
 
@@ -34,6 +38,10 @@ function listFolder(folderPath: string): readonly string[] {
 
 function readFile(filePath: string): string | undefined {
   return FakeState.current.fileMap.get(filePath)
+}
+
+function readSetting(setting: Omit<FakeSetting, 'value'>): FakeSettingValue {
+  return FakeState.current.settingMap.get(writeSettingId(setting))
 }
 
 function writeFile(filePath: string, text: string): undefined {
@@ -77,6 +85,7 @@ export const fake = {
     return FakeState.current.panelList
   },
   readFile,
+  readSetting,
   reset: (): undefined => {
     FakeState.reset()
   },

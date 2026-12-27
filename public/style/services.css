@@ -84,7 +84,7 @@
 .search-result-count.hidden {
   display: none;
 }
-.representation-picker select {
+.setting-picker select {
   background-color: var(
     --vscode-dropdown-background,
     var(--vscode-input-background)
@@ -97,7 +97,6 @@
   border-style: solid;
   border-width: var(--border-width);
   color: var(--vscode-dropdown-foreground, var(--vscode-input-foreground));
-  font-variant-caps: small-caps;
   margin-left: 0.3em;
 }
 .search-wrapper {

@@ -267,6 +267,7 @@ const raw = [
     },
   },
   {
+    commit: '3c9ef7e Keep the letter buttons in place while the mouse is down',
     label: '12/27 14:03',
     withTest: {
       bytePerEntry: 655,
@@ -291,6 +292,33 @@ const raw = [
       file: 136,
       line: 4968,
       linePerFile: 36.5,
+    },
+  },
+  {
+    label: '12/27 14:10',
+    withTest: {
+      bytePerEntry: 652,
+      entry: 215,
+      linePerEntry: 23.5,
+      byteAllocated: 585728,
+      byte: 140172,
+      bytePerFile: 1008,
+      bytePerLine: 27.7,
+      file: 139,
+      line: 5054,
+      linePerFile: 36.4,
+    },
+    withoutTest: {
+      bytePerEntry: 652,
+      entry: 215,
+      linePerEntry: 23.5,
+      byteAllocated: 585728,
+      byte: 140172,
+      bytePerFile: 1008,
+      bytePerLine: 27.7,
+      file: 139,
+      line: 5054,
+      linePerFile: 36.4,
     },
   },
 ]

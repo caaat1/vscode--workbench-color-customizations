@@ -55,6 +55,8 @@ const message = {
     removeFailed: (reason: string): string =>
       `Failed to remove color: ${reason}`,
     saveFailed: (reason: string): string => `Failed to save color: ${reason}`,
+    settingFailed: (reason: string): string =>
+      `Failed to save the setting: ${reason}`,
     settingsInvalid: (file: string): string =>
       `${file} is not valid JSON. Fix it, then change the color again.`,
     settingsMissing: 'No workspace settings file to save colors into.',
@@ -75,10 +77,11 @@ const message = {
   },
   page: {
     commitMode: {
-      immediate: 'saves the instant a keystroke is valid, or on slider release',
-      immediateSettled: (ms: number): string =>
-        `saves ${String(ms)}ms after typing settles, or on slider release`,
-      onBlurOrEnter: 'saves on blur or Enter',
+      choice: {
+        immediate: 'as you type',
+        onBlurOrEnter: 'on Enter or leaving the field',
+      },
+      label: 'Save ',
     },
     cover: {
       hint: 'Click or press a key to continue',

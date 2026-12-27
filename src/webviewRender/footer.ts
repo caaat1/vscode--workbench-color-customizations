@@ -2,60 +2,51 @@ import type { Registry } from '@fibber/hwb-workbench/registry'
 
 import type { TierContents } from '../colorData/tier.ts'
 import { renderHtmlElement } from '../html/element/render.ts'
-import { escapeHtml } from '../html/escape.ts'
 import { message } from '../message.ts'
 
-import { describeCommitMode } from './commit/mode/describe.ts'
+import { renderPicker } from './footer/picker.ts'
 import { renderMenuHtml } from './menu.ts'
 import type { ColorEditorOption } from './option.ts'
 import { renderSearchHtml } from './search.ts'
 
 type FooterOption = Pick<
   ColorEditorOption,
-  'commitMode' | 'immediateDebounceMs' | 'isReadOnly' | 'registry'
+  'commitMode' | 'isReadOnly' | 'registry'
 >
 
-function renderCaption(content: string, kind = ''): string {
-  return renderHtmlElement('p', { class: `tier-caption${kind}` }, content)
+function renderCaption(content: string): string {
+  return renderHtmlElement('p', { class: 'tier-caption' }, content)
 }
 
-function renderCommitMode({
-  commitMode,
-  immediateDebounceMs,
-}: FooterOption): string {
-  const code = renderHtmlElement(
-    'code',
-    {},
-    escapeHtml(`commitMode: ${commitMode}`)
-  )
-  const description = describeCommitMode(commitMode, immediateDebounceMs)
-  return `${renderCaption(`${code} — ${description}`, ' setting')}\n`
+function renderCommitMode({ commitMode }: FooterOption): string {
+  const {
+    page: { commitMode: text },
+  } = message
+  return renderPicker({
+    choice: [
+      { text: text.choice.immediate, value: 'immediate' },
+      { text: text.choice.onBlurOrEnter, value: 'onBlurOrEnter' },
+    ],
+    id: 'commit-mode-select',
+    label: text.label,
+    selected: commitMode,
+  })
 }
 
 function renderRepresentation(): string {
   const {
     page: { representation: text },
   } = message
-  const option = [
-    renderHtmlElement(
-      'option',
-      { selected: true, value: 'hex' },
-      text.choice.hex
-    ),
-    renderHtmlElement('option', { value: 'rgb' }, text.choice.rgb),
-    renderHtmlElement('option', { value: 'hsl' }, text.choice.hsl),
-  ]
-  const select = renderHtmlElement(
-    'select',
-    { id: 'representation-select' },
-    option.join('')
-  )
-  const picker = renderHtmlElement(
-    'label',
-    { class: 'tier-caption setting representation-picker' },
-    text.label + select
-  )
-  return `${picker}\n`
+  return renderPicker({
+    choice: [
+      { text: text.choice.hex, value: 'hex' },
+      { text: text.choice.rgb, value: 'rgb' },
+      { text: text.choice.hsl, value: 'hsl' },
+    ],
+    id: 'representation-select',
+    label: text.label,
+    selected: 'hex',
+  })
 }
 
 function countLeaf(registry: Registry): number {

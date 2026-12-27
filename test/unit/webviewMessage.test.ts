@@ -34,6 +34,13 @@ await test('isWebviewMessage: rejects leafEdited with a non-string hex', () => {
   )
 })
 
+await test('isWebviewMessage: a chosen commit mode must be known', () => {
+  const command = 'commitModeChosen'
+  assert.ok(isWebviewMessage({ command, commitMode: 'onBlurOrEnter' }))
+  assert.equal(isWebviewMessage({ command, commitMode: 'never' }), false)
+  assert.equal(isWebviewMessage({ command }), false)
+})
+
 await test('isWebviewMessage: accepts a valid leafRemoved message', () => {
   assert.equal(
     isWebviewMessage({

@@ -1,3 +1,4 @@
+import type { CommitMode } from '../colorData/commit/mode.ts'
 import { DEFAULT_COLOR_VALUE } from '../colorData/default.ts'
 
 import type { PageColorRepresentation } from './color/representation.ts'
@@ -13,6 +14,8 @@ import { createPageRowMessage } from './row/message/create.ts'
 import { writePageRowValueId } from './row/value/id/write.ts'
 
 export class PageRow {
+  #commitMode: CommitMode
+
   #entered: PageRowSnapshot
 
   readonly #field: PageRowField
@@ -32,6 +35,8 @@ export class PageRow {
   #timer: number | undefined
 
   public constructor(item: HTMLElement, option: PageOption, post: PagePost) {
+    const { commitMode } = option
+    this.#commitMode = commitMode
     this.#item = item
     this.#option = option
     this.#post = post
@@ -46,7 +51,11 @@ export class PageRow {
   }
 
   get #isImmediate(): boolean {
-    return this.#option.commitMode === 'immediate'
+    return this.#commitMode === 'immediate'
+  }
+
+  public chooseCommitMode(commitMode: CommitMode): undefined {
+    this.#commitMode = commitMode
   }
 
   public show(text: string): undefined {
