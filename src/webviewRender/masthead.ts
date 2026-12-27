@@ -22,7 +22,7 @@ function renderToggleList(hasEntry: boolean): string {
         id: 'toggle-button-1',
         type: 'button',
       },
-      message.page.tree.expandPartially
+      message.page.tree.expandToPrevious
     ),
     renderHtmlElement(
       'button',

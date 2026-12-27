@@ -138,7 +138,7 @@ const message = {
         'installed extension, a newer VS Code version, or a typo',
       openTitle: 'Show the sliders',
       placeholder: {
-        hex: '#rrggbbaa',
+        hex: 'rrggbbaa',
         hsl: 'hsl(h, s%, l%)',
         rgb: 'rgb(r, g, b)',
       },
@@ -170,9 +170,10 @@ const message = {
     },
     tree: {
       collapseAll: 'Collapse all',
-      collapsePartially: 'Collapse partially',
+      collapseToPrevious: 'Collapse to previous state',
       expandAll: 'Expand all',
-      expandPartially: 'Expand partially',
+      expandToPrevious: 'Expand to previous state',
+      previousTitle: 'Back to the groups you had open',
     },
   },
   panel: {

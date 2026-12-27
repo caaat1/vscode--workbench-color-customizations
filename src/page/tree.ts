@@ -12,6 +12,7 @@ const secondSelector = '#toggle-button-2'
 const {
   page: { tree: text },
 } = message
+const { previousTitle } = text
 
 type PageTreeEnd = Exclude<PageTreeState, 'partial'>
 
@@ -40,12 +41,12 @@ export class PageTree {
     this.#showButton(firstSelector, {
       isRecalling: state === 'collapsed',
       otherwise: text.collapseAll,
-      recalling: text.expandPartially,
+      recalling: text.expandToPrevious,
     })
     this.#showButton(secondSelector, {
       isRecalling: state === 'expanded',
       otherwise: text.expandAll,
-      recalling: text.collapsePartially,
+      recalling: text.collapseToPrevious,
     })
   }
 
@@ -91,8 +92,10 @@ export class PageTree {
   ): undefined {
     for (const button of listPageElement(selector, HTMLButtonElement)) {
       button.textContent = otherwise
+      button.title = ''
       if (isRecalling) {
         button.textContent = recalling
+        button.title = previousTitle
       }
       button.classList.toggle(
         'hidden',
