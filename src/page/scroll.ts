@@ -3,6 +3,7 @@ import { requirePageElement } from './element/require.ts'
 import { PageLetterBar } from './letter/bar.ts'
 import type { PageLetterGroup } from './letter/group.ts'
 import { listPageLetterGroup } from './letter/group/list.ts'
+import { PagePress } from './press.ts'
 import { PageScrollGlide } from './scroll/glide.ts'
 import { PageScrollNav } from './scroll/nav.ts'
 
@@ -23,6 +24,10 @@ export class PageScroll {
 
   readonly #nav = new PageScrollNav(this.#glide)
 
+  readonly #press = new PagePress(() => {
+    this.#update()
+  })
+
   #timer: number | undefined
 
   public watch(): undefined {
@@ -34,6 +39,7 @@ export class PageScroll {
     }
     this.#renderLetter()
     this.#nav.place()
+    this.#press.watch()
     this.#watchSize()
   }
 
@@ -74,8 +80,10 @@ export class PageScroll {
   }
 
   #renderLetter(): undefined {
-    for (const each of this.#letter) {
-      each.render()
+    if (!this.#press.isHeld) {
+      for (const each of this.#letter) {
+        each.render()
+      }
     }
   }
 

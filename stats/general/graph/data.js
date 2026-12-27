@@ -239,6 +239,7 @@ const raw = [
     },
   },
   {
+    commit: '9026954 Stop typing at the eighth digit of a hex color',
     label: '12/27 13:47',
     withTest: {
       bytePerEntry: 655,
@@ -263,6 +264,33 @@ const raw = [
       file: 135,
       line: 4935,
       linePerFile: 36.6,
+    },
+  },
+  {
+    label: '12/27 14:03',
+    withTest: {
+      bytePerEntry: 655,
+      entry: 210,
+      linePerEntry: 23.7,
+      byteAllocated: 569344,
+      byte: 137652,
+      bytePerFile: 1012,
+      bytePerLine: 27.7,
+      file: 136,
+      line: 4968,
+      linePerFile: 36.5,
+    },
+    withoutTest: {
+      bytePerEntry: 655,
+      entry: 210,
+      linePerEntry: 23.7,
+      byteAllocated: 569344,
+      byte: 137652,
+      bytePerFile: 1012,
+      bytePerLine: 27.7,
+      file: 136,
+      line: 4968,
+      linePerFile: 36.5,
     },
   },
 ]
