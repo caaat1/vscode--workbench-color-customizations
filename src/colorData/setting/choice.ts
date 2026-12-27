@@ -1,6 +1,6 @@
 import type { CommitMode } from '../commit/mode.ts'
-import type { ColorRepresentation } from '../representation.ts'
+import type { ColorModel } from '../model.ts'
 
 export type SettingChoice =
+  | Readonly<{ key: 'colorModel'; value: ColorModel }>
   | Readonly<{ key: 'commitMode'; value: CommitMode }>
-  | Readonly<{ key: 'representation'; value: ColorRepresentation }>

@@ -14,7 +14,6 @@ const logoPath = ['public', 'image', 'logo', 'hueRing.svg']
 
 const styleNameList = [
   'branch.css',
-  'cover.css',
   'leaf.css',
   'page.css',
   'scroll.css',
@@ -51,7 +50,6 @@ export class ColorBranchesView {
       ...content,
       about,
       cspSource: webview.cspSource,
-      logoSource: this.#readSource(webview, logoPath),
       scriptSource: this.#readSource(webview, ['out', 'page', 'script.js']),
       styleSource: styleNameList.map((name) =>
         this.#readSource(webview, ['public', 'style', name])

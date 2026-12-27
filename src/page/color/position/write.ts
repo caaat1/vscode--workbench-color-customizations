@@ -1,4 +1,4 @@
-import type { ColorRepresentation } from '../../../colorData/representation.ts'
+import type { ColorModel } from '../../../colorData/model.ts'
 import { pageColorByte } from '../byte.ts'
 import { writePageColorByte } from '../byte/write.ts'
 import { convertPageColorHslToRgb } from '../hsl/to/rgb.ts'
@@ -9,19 +9,19 @@ import type { PageColorTriple } from '../triple.ts'
 
 function convertTriple(
   triple: PageColorTriple,
-  representation: ColorRepresentation
+  colorModel: ColorModel
 ): PageColorTriple {
-  if (representation === 'hsl') {
+  if (colorModel === 'hsl') {
     return convertPageColorHslToRgb(triple)
   }
-  if (representation === 'hwb') {
+  if (colorModel === 'hwb') {
     return convertPageColorHwbToRgb(triple)
   }
   return triple
 }
 
-function readAlpha(alpha: number, representation: ColorRepresentation): number {
-  if (representation === 'hex') {
+function readAlpha(alpha: number, colorModel: ColorModel): number {
+  if (colorModel === 'hex') {
     return alpha
   }
   return (alpha / pageColorPercent) * pageColorByte.max
@@ -29,11 +29,11 @@ function readAlpha(alpha: number, representation: ColorRepresentation): number {
 
 export function writePageColorPosition(
   [first = 0, second = 0, third = 0, alpha = 0]: PageColorPosition,
-  representation: ColorRepresentation
+  colorModel: ColorModel
 ): string {
   return [
-    ...convertTriple([first, second, third], representation),
-    readAlpha(alpha, representation),
+    ...convertTriple([first, second, third], colorModel),
+    readAlpha(alpha, colorModel),
   ]
     .map((each) => writePageColorByte(each))
     .join('')

@@ -635,6 +635,7 @@ const raw = [
     },
   },
   {
+    commit: '20cbb26 Save colors only where VS Code reads them, and say so',
     label: '12/27 16:20',
     withTest: {
       bytePerEntry: 655,
@@ -659,6 +660,33 @@ const raw = [
       file: 157,
       line: 5781,
       linePerFile: 36.8,
+    },
+  },
+  {
+    label: '12/27 16:28',
+    withTest: {
+      bytePerEntry: 651,
+      entry: 244,
+      linePerEntry: 23.4,
+      byteAllocated: 667648,
+      byte: 158938,
+      bytePerFile: 1019,
+      bytePerLine: 27.8,
+      file: 156,
+      line: 5721,
+      linePerFile: 36.7,
+    },
+    withoutTest: {
+      bytePerEntry: 651,
+      entry: 244,
+      linePerEntry: 23.4,
+      byteAllocated: 667648,
+      byte: 158938,
+      bytePerFile: 1019,
+      bytePerLine: 27.8,
+      file: 156,
+      line: 5721,
+      linePerFile: 36.7,
     },
   },
 ]

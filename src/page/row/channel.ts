@@ -1,4 +1,4 @@
-import type { ColorRepresentation } from '../../colorData/representation.ts'
+import type { ColorModel } from '../../colorData/model.ts'
 import { listPageColorChannel } from '../color/channel/list.ts'
 import type { PageColorPosition } from '../color/position.ts'
 import { readPageColorPosition } from '../color/position/read.ts'
@@ -17,23 +17,21 @@ type PageRowChannelListener = Readonly<{
 export class PageRowChannel {
   #position: PageColorPosition
 
-  #representation: ColorRepresentation = 'hex'
+  #colorModel: ColorModel = 'hex'
 
   readonly #slot: readonly PageRowSlot[]
 
   public constructor(item: HTMLElement, hex: string) {
-    this.#position = readPageColorPosition(hex, this.#representation)
+    this.#position = readPageColorPosition(hex, this.#colorModel)
     this.#slot = listPageElement('.channel', HTMLElement, item).map(
       (each) => new PageRowSlot(each)
     )
   }
 
-  public choose(representation: ColorRepresentation): undefined {
+  public choose(colorModel: ColorModel): undefined {
     const hex = this.writeHex()
-    this.#representation = representation
-    for (const [index, channel] of listPageColorChannel(
-      representation
-    ).entries()) {
+    this.#colorModel = colorModel
+    for (const [index, channel] of listPageColorChannel(colorModel).entries()) {
       this.#slot.at(index)?.label(channel)
     }
     this.reset(hex)
@@ -46,7 +44,7 @@ export class PageRowChannel {
   }
 
   public reset(hex: string): undefined {
-    this.#position = readPageColorPosition(hex, this.#representation)
+    this.#position = readPageColorPosition(hex, this.#colorModel)
     this.#show()
   }
 
@@ -81,7 +79,7 @@ export class PageRowChannel {
   }
 
   public writeHex(): string {
-    return writePageColorPosition(this.#position, this.#representation)
+    return writePageColorPosition(this.#position, this.#colorModel)
   }
 
   #show(): undefined {

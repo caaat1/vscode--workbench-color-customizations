@@ -23,11 +23,11 @@ test('a read-only page shows every color and edits none', async ({ page }) => {
     await expect(row.locator('.default-button')).toBeHidden()
     await expect(row.locator('.remove-button')).toBeHidden()
   })
-  await test.step('the representation still changes', async () => {
+  await test.step('the colorModel still changes', async () => {
     await field.press('Enter')
     await page.locator('#search-input').click()
     await expect(page.locator('#commit-mode-select')).toHaveCount(0)
-    await fixture.choose('#representation-select', 'rgb')
+    await fixture.choose('#color-model-select', 'rgb')
     await expect(field).toHaveValue('#ff0000ff')
   })
   await test.step('the menu exports only', async () => {
@@ -38,7 +38,7 @@ test('a read-only page shows every color and edits none', async ({ page }) => {
     await expect(exporting).toBeEnabled()
   })
   expect(await fixture.readPosted()).toEqual([
-    { command: 'settingChosen', key: 'representation', value: 'rgb' },
+    { command: 'settingChosen', key: 'colorModel', value: 'rgb' },
   ])
   expect(fixture.errorList).toEqual([])
 })

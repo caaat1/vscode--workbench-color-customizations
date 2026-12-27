@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test'
 
-import { colorRepresentationList } from '../../../../src/colorData/representation.ts'
+import { colorModelList } from '../../../../src/colorData/model.ts'
 import { FixturePage } from '../../fixture/page.ts'
 
 const shortKey = 'statusBar.background'
@@ -60,11 +60,11 @@ async function readGap(
   }
 }
 
-for (const representation of colorRepresentationList) {
-  test(`the remove button stays put, shown as ${representation}`, async ({
+for (const colorModel of colorModelList) {
+  test(`the remove button stays put, shown as ${colorModel}`, async ({
     page,
   }) => {
-    const fixture = await FixturePage.open(page, { representation })
+    const fixture = await FixturePage.open(page, { colorModel })
     await page.setViewportSize(narrow)
     await fixture.expandAll()
     const row = `li:has(> .leaf-value > [data-full-key="${deepKey}"])`

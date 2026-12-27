@@ -4,8 +4,8 @@ import { readRecord } from '../record/read.ts'
 
 import type { CommitMode } from './commit/mode.ts'
 import { readCommitMode } from './commit/mode/read.ts'
-import type { ColorRepresentation } from './representation.ts'
-import { readColorRepresentation } from './representation/read.ts'
+import type { ColorModel } from './model.ts'
+import { readColorModel } from './model/read.ts'
 import type { SettingChoice } from './setting/choice.ts'
 import type { SettingTarget } from './setting/target.ts'
 
@@ -26,10 +26,8 @@ function getCommitMode(): CommitMode {
   return readCommitMode(workspace.getConfiguration(section).get('commitMode'))
 }
 
-function getRepresentation(): ColorRepresentation {
-  return readColorRepresentation(
-    workspace.getConfiguration(section).get('representation')
-  )
+function getColorModel(): ColorModel {
+  return readColorModel(workspace.getConfiguration(section).get('colorModel'))
 }
 
 function getSettingTarget(key: SettingChoice['key']): SettingTarget {
@@ -92,10 +90,10 @@ function findUserColor(fullKey: string): string | undefined {
 export {
   findUserColor,
   getColorCustomizationsScope,
+  getColorModel,
   getCommitMode,
   getDataSourceMode,
   getImmediateDebounceMs,
-  getRepresentation,
   getSettingTarget,
   saveSetting,
 }

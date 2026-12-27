@@ -46,9 +46,8 @@ await test('the inline veil repeats the veil stylesheet', async () => {
   const inline = readVeilRule(
     renderPage(
       {
+        colorModel: 'hex',
         cspSource: '',
-        logoSource: '',
-        representation: 'hex',
         scriptSource: '',
         styleSource: [],
       },

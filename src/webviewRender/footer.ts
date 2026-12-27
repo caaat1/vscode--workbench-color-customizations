@@ -12,11 +12,11 @@ import { renderSettingHtml } from './setting.ts'
 type FooterOption = Pick<
   ColorEditorOption,
   | 'about'
+  | 'colorModel'
   | 'commitMode'
   | 'isReadOnly'
   | 'registry'
   | 'registryMeta'
-  | 'representation'
   | 'settingTarget'
 >
 

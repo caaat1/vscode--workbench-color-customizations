@@ -31,10 +31,11 @@ async function runTask(
   }
 }
 
-async function showFeatureMissing(feature: string): Promise<undefined> {
-  await window.showInformationMessage(
-    shownText.information.featureMissing(feature)
-  )
+function readTitle(): string {
+  if (getDataSourceMode() === 'mock') {
+    return shownText.panel.title.mock
+  }
+  return shownText.panel.title.live
 }
 
 export class ColorBranchesPanel {
@@ -55,7 +56,7 @@ export class ColorBranchesPanel {
   public async open(): Promise<undefined> {
     await runTask(async () => {
       await this.#source.load()
-      this.#view.show(shownText.panel.title(getDataSourceMode()))
+      this.#view.show(readTitle())
       this.#render()
     }, shownText.error.loadFailed)
   }
@@ -71,7 +72,7 @@ export class ColorBranchesPanel {
         return
       }
       case 'helpRequested': {
-        await showFeatureMissing(shownText.information.feature.help)
+        await commands.executeCommand('extension.open', this.#host.extension.id)
         return
       }
       case 'importRequested': {

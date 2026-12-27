@@ -7,11 +7,11 @@ import { renderPicker } from './setting/picker.ts'
 
 type SettingOption = Pick<
   ColorEditorOption,
-  'commitMode' | 'isReadOnly' | 'representation' | 'settingTarget'
+  'colorModel' | 'commitMode' | 'isReadOnly' | 'settingTarget'
 >
 
 const {
-  page: { commitMode, representation, setting: text },
+  page: { colorModel, commitMode, setting: text },
 } = message
 
 function writeTitle(target: SettingTarget): string {
@@ -34,26 +34,26 @@ function renderCommitMode(option: SettingOption): string {
   })
 }
 
-function renderRepresentation(option: SettingOption): string {
+function renderColorModel(option: SettingOption): string {
   return renderPicker({
     choice: [
-      { text: representation.choice.hex, value: 'hex' },
-      { text: representation.choice.rgb, value: 'rgb' },
-      { text: representation.choice.hsl, value: 'hsl' },
-      { text: representation.choice.hwb, value: 'hwb' },
+      { text: colorModel.choice.hex, value: 'hex' },
+      { text: colorModel.choice.rgb, value: 'rgb' },
+      { text: colorModel.choice.hsl, value: 'hsl' },
+      { text: colorModel.choice.hwb, value: 'hwb' },
     ],
-    id: 'representation-select',
-    label: representation.label,
-    selected: option.representation,
-    title: writeTitle(option.settingTarget.representation),
+    id: 'color-model-select',
+    label: colorModel.label,
+    selected: option.colorModel,
+    title: writeTitle(option.settingTarget.colorModel),
   })
 }
 
 function listPicker(option: SettingOption): readonly string[] {
   if (option.isReadOnly) {
-    return [renderRepresentation(option)]
+    return [renderColorModel(option)]
   }
-  return [renderCommitMode(option), renderRepresentation(option)]
+  return [renderCommitMode(option), renderColorModel(option)]
 }
 
 function renderButton(): string {

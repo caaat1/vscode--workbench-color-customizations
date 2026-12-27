@@ -9,7 +9,7 @@ import type { ColorEditorOption } from './option.ts'
 
 type PageOption = Pick<
   ColorEditorOption,
-  'cspSource' | 'logoSource' | 'representation' | 'scriptSource' | 'styleSource'
+  'colorModel' | 'cspSource' | 'scriptSource' | 'styleSource'
 >
 
 const nonceByteLength = 16
@@ -66,34 +66,16 @@ function renderVeil(): string {
   )
 }
 
-function renderCover(logoSource: string): string {
-  const {
-    page: { cover: text },
-  } = message
-  const image = renderHtmlVoid('img', {
-    alt: text.logo,
-    class: 'cover-page-logo',
-    src: logoSource,
-  })
-  const hint = renderHtmlElement('p', { class: 'cover-page-hint' }, text.hint)
-  return renderHtmlElement(
-    'div',
-    { class: 'cover-page', id: 'cover-page' },
-    `\n${image}\n${hint}\n`
-  )
-}
-
 export function renderPage(option: PageOption, content: string): string {
   const nonce = randomBytes(nonceByteLength).toString('base64')
   const line = [
     renderVeil(),
-    renderCover(option.logoSource),
     content,
     renderHtmlElement('script', { nonce, src: option.scriptSource }, ''),
   ]
   const body = renderHtmlElement(
     'body',
-    { 'data-representation': option.representation },
+    { 'data-color-model': option.colorModel },
     `\n${line.join('\n')}\n`
   )
   const head = renderHead(option, nonce)

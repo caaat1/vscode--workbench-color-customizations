@@ -236,7 +236,7 @@
   padding-left: calc(14.5em / 0.9);
   row-gap: 0.25em;
 }
-body[data-representation='hex'] .sliders {
+body[data-color-model='hex'] .sliders {
   --channel-width: 8em;
 }
 .channel-pair {
@@ -262,7 +262,7 @@ body[data-representation='hex'] .sliders {
   column-gap: 0.2em;
   display: inline-flex;
 }
-body[data-representation='hex'] .channel-value {
+body[data-color-model='hex'] .channel-value {
   display: none;
 }
 .channel-number {

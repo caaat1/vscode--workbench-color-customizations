@@ -23,6 +23,6 @@ await test('the edit command opens the panel on the live colors', async () => {
   await fake.runCommand(editId)
   assert.deepEqual(
     fake.panelList.map(({ title }) => title),
-    [message.panel.title('live')]
+    [message.panel.title.live]
   )
 })

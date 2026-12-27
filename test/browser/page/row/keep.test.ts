@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test'
 
-import { colorRepresentationList } from '../../../../src/colorData/representation.ts'
+import { colorModelList } from '../../../../src/colorData/model.ts'
 import { message } from '../../../../src/message.ts'
 import { FixturePage } from '../../fixture/page.ts'
 import { fixtureSettleMs } from '../../fixture/settle.ts'
@@ -18,12 +18,12 @@ function writeEdit(hex: string, key = fullKey): object {
   return { command: 'leafEdited', fullKey: key, hex }
 }
 
-for (const representation of colorRepresentationList) {
-  test(`visiting a field changes nothing, shown as ${representation}`, async ({
+for (const colorModel of colorModelList) {
+  test(`visiting a field changes nothing, shown as ${colorModel}`, async ({
     page,
   }) => {
     const source = { [fullKey]: '#28131D' }
-    const fixture = await FixturePage.open(page, { representation, source })
+    const fixture = await FixturePage.open(page, { colorModel, source })
     await fixture.expandAll()
     await fixture.findField(fullKey).click()
     await page.locator(outside).click()

@@ -1,22 +1,22 @@
 import { type Locator, expect, test } from '@playwright/test'
 
 import {
-  type ColorRepresentation,
-  colorRepresentationList,
-} from '../../../src/colorData/representation.ts'
-import { message } from '../../../src/message.ts'
-import { FixturePage } from '../fixture/page.ts'
+  type ColorModel,
+  colorModelList,
+} from '../../../../src/colorData/model.ts'
+import { message } from '../../../../src/message.ts'
+import { FixturePage } from '../../fixture/page.ts'
 
 const fullKey = 'aPrimaryColor'
 const deepKey = 'editor.lineHighlight.background'
-const selectId = '#representation-select'
+const selectId = '#color-model-select'
 const source = { [deepKey]: '#2d5a87cc', [fullKey]: '#2d5a87cc' }
 const {
   page: { row: text },
 } = message
 const { channel } = text
 
-const numberMap = new Map<ColorRepresentation, readonly string[]>([
+const numberMap = new Map<ColorModel, readonly string[]>([
   ['hex', []],
   ['hsl', ['210', '50', '35', '80']],
   ['hwb', ['210', '18', '47', '80']],
@@ -30,26 +30,24 @@ async function readNumber(
   return await Promise.all(list.map(async (each) => await each.inputValue()))
 }
 
-for (const representation of colorRepresentationList) {
-  test(`${representation}: hex field, and its own sliders`, async ({
-    page,
-  }) => {
+for (const colorModel of colorModelList) {
+  test(`${colorModel}: hex field, and its own sliders`, async ({ page }) => {
     const fixture = await FixturePage.open(page, { source })
     await fixture.expandAll()
-    await fixture.choose(selectId, representation)
+    await fixture.choose(selectId, colorModel)
     const field = fixture.findField(fullKey)
     await expect(field).toHaveValue('#2d5a87cc')
     await field.click()
     const row = fixture.findRow(fullKey)
     await expect(row.getByRole('slider')).toHaveCount(4)
-    expect(await readNumber(row)).toEqual(numberMap.get(representation))
+    expect(await readNumber(row)).toEqual(numberMap.get(colorModel))
   })
 
   for (const width of [320, 420, 600, 900, 1100]) {
-    test(`${representation}: all sliders fit ${String(width)} px`, async ({
+    test(`${colorModel}: all sliders fit ${String(width)} px`, async ({
       page,
     }) => {
-      const fixture = await FixturePage.open(page, { representation, source })
+      const fixture = await FixturePage.open(page, { colorModel, source })
       await page.setViewportSize({ height: 640, width })
       await fixture.expandAll()
       await fixture.findField(deepKey).click()
@@ -67,7 +65,7 @@ for (const representation of colorRepresentationList) {
 
 test('a number moves its slider and the hex value', async ({ page }) => {
   const fixture = await FixturePage.open(page, {
-    representation: 'hsl',
+    colorModel: 'hsl',
     source,
   })
   await fixture.expandAll()
@@ -83,7 +81,7 @@ test('a number moves its slider and the hex value', async ({ page }) => {
 
 test('too high a number counts as the highest', async ({ page }) => {
   const fixture = await FixturePage.open(page, {
-    representation: 'hsl',
+    colorModel: 'hsl',
     source,
   })
   await fixture.expandAll()
@@ -103,7 +101,7 @@ test('too high a number counts as the highest', async ({ page }) => {
 
 test('an emptied number changes nothing and comes back', async ({ page }) => {
   const fixture = await FixturePage.open(page, {
-    representation: 'rgb',
+    colorModel: 'rgb',
     source,
   })
   await fixture.expandAll()
@@ -121,7 +119,7 @@ test('an emptied number changes nothing and comes back', async ({ page }) => {
 
 test('Escape in a number gives the color back', async ({ page }) => {
   const fixture = await FixturePage.open(page, {
-    representation: 'hwb',
+    colorModel: 'hwb',
     source,
   })
   await fixture.expandAll()
@@ -139,7 +137,7 @@ test('Escape in a number gives the color back', async ({ page }) => {
 
 test('a grey remembers its hue', async ({ page }) => {
   const fixture = await FixturePage.open(page, {
-    representation: 'hsl',
+    colorModel: 'hsl',
     source,
   })
   await fixture.expandAll()
@@ -165,7 +163,7 @@ test('a grey remembers its hue', async ({ page }) => {
 
 test('another hex value moves every slider', async ({ page }) => {
   const fixture = await FixturePage.open(page, {
-    representation: 'hsl',
+    colorModel: 'hsl',
     source,
   })
   await fixture.expandAll()

@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
 
-import { colorRepresentationList } from '../../../../../src/colorData/representation.ts'
+import { colorModelList } from '../../../../../src/colorData/model.ts'
 import { readPageColorPosition } from '../../../../../src/page/color/position/read.ts'
 import { writePageColorPosition } from '../../../../../src/page/color/position/write.ts'
 
@@ -15,13 +15,13 @@ const hexList = byteList.flatMap((red) =>
 )
 
 await Promise.all(
-  colorRepresentationList.map(async (representation) => {
-    await test(`every color survives its ${representation} sliders`, () => {
+  colorModelList.map(async (colorModel) => {
+    await test(`every color survives its ${colorModel} sliders`, () => {
       const changed = hexList.filter(
         (hex) =>
           writePageColorPosition(
-            readPageColorPosition(hex, representation),
-            representation
+            readPageColorPosition(hex, colorModel),
+            colorModel
           ) !== hex
       )
       assert.deepEqual(changed, [])
@@ -29,9 +29,9 @@ await Promise.all(
   })
 )
 
-await test('the sliders of a color, by representation', () => {
-  const position = colorRepresentationList.map((representation) =>
-    readPageColorPosition('2d5a87cc', representation).map((each) =>
+await test('the sliders of a color, by colorModel', () => {
+  const position = colorModelList.map((colorModel) =>
+    readPageColorPosition('2d5a87cc', colorModel).map((each) =>
       Math.round(each)
     )
   )

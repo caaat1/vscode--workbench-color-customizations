@@ -3,7 +3,7 @@ import { registryMeta } from '@fibber/hwb-workbench/registry'
 import { message } from '../message.ts'
 import { readRecord } from '../record/read.ts'
 
-const defaultName = 'workbench-color-customizations'
+const defaultName = 'Workbench Color Editor'
 
 function readText(value: unknown, fallback: string): string {
   if (typeof value === 'string') {
@@ -21,10 +21,10 @@ function writeDescription(description: string): string {
 
 export function writeAbout(packageJson: unknown): string {
   const { lastVerified, source } = registryMeta
-  const { description, name, version } = readRecord(packageJson)
+  const { description, displayName, version } = readRecord(packageJson)
   return [
     message.about.title(
-      readText(name, defaultName),
+      readText(displayName, defaultName),
       readText(version, message.about.versionUnknown)
     ),
     writeDescription(readText(description, '')),

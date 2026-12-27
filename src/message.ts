@@ -72,25 +72,22 @@ const message = {
   },
   information: {
     exported: 'Copied workbench.colorCustomizations to the clipboard.',
-    feature: { help: 'Help' },
-    featureMissing: (feature: string): string =>
-      `${feature} isn't implemented yet.`,
     fromUser: (key: string): string =>
       `"${key}" comes from your User settings, so the panel shows that color ` +
       'again. To be rid of it, remove it there.',
     imported: 'Imported workbench.colorCustomizations from the clipboard.',
   },
   page: {
+    colorModel: {
+      choice: { hex: 'hex', hsl: 'HSL', hwb: 'HWB', rgb: 'RGB' },
+      label: 'Adjust colors with',
+    },
     commitMode: {
       choice: {
         immediate: 'as you type',
         onBlurOrEnter: 'on Enter or leaving the field',
       },
       label: 'Save',
-    },
-    cover: {
-      hint: 'Click or press a key to continue',
-      logo: 'workbench.colorCustomizations hue-ring logo',
     },
     coverage: {
       known: (count: number, version: string): string =>
@@ -130,10 +127,6 @@ const message = {
     problem: {
       elementMissing: (selector: string): string =>
         `The page has no ${selector}.`,
-    },
-    representation: {
-      choice: { hex: 'hex', hsl: 'HSL', hwb: 'HWB', rgb: 'RGB' },
-      label: 'Adjust colors with',
     },
     row: {
       channel: {
@@ -202,8 +195,10 @@ const message = {
     },
   },
   panel: {
-    title: (dataSource: string): string =>
-      `workbench.colorCustomizations (${dataSource})`,
+    title: {
+      live: 'workbench.colorCustomizations',
+      mock: 'workbench.colorCustomizations (sample)',
+    },
   },
   warning: {
     paletteReadOnly: (palette: string): string =>

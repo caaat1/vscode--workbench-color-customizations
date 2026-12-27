@@ -1,4 +1,4 @@
-import type { ColorRepresentation } from '../../../colorData/representation.ts'
+import type { ColorModel } from '../../../colorData/model.ts'
 import { pageColorByte } from '../byte.ts'
 import { readPageColorByte } from '../byte/read.ts'
 import { pageColorPercent } from '../percent.ts'
@@ -12,12 +12,12 @@ const blueIndex = 2
 
 function convertRgb(
   rgb: PageColorTriple,
-  representation: ColorRepresentation
+  colorModel: ColorModel
 ): PageColorTriple {
-  if (representation === 'hsl') {
+  if (colorModel === 'hsl') {
     return convertPageColorRgbToHsl(rgb)
   }
-  if (representation === 'hwb') {
+  if (colorModel === 'hwb') {
     return convertPageColorRgbToHwb(rgb)
   }
   return rgb
@@ -25,7 +25,7 @@ function convertRgb(
 
 export function readPageColorPosition(
   hex: string,
-  representation: ColorRepresentation
+  colorModel: ColorModel
 ): PageColorPosition {
   const rgb: PageColorTriple = [
     readPageColorByte(hex, 0),
@@ -33,11 +33,11 @@ export function readPageColorPosition(
     readPageColorByte(hex, blueIndex),
   ]
   const alpha = readPageColorByte(hex, alphaIndex)
-  if (representation === 'hex') {
+  if (colorModel === 'hex') {
     return [...rgb, alpha]
   }
   return [
-    ...convertRgb(rgb, representation),
+    ...convertRgb(rgb, colorModel),
     (alpha / pageColorByte.max) * pageColorPercent,
   ]
 }

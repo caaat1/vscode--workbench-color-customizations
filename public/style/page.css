@@ -15,7 +15,6 @@
   );
   --widget-border: var(--vscode-widget-border, oklch(35.6% 0 0deg / 1));
   --z-index--max: 2147483647;
-  --z-index--min: calc(1 - var(--z-index--max));
   color-scheme: light dark;
 }
 body {
@@ -156,7 +155,6 @@ ul {
 }
 .hint {
   --hint-gap-left: 0.5em;
-  --hint-gap-right: 0;
   cursor: help;
   margin-left: var(--hint-gap-left);
 }

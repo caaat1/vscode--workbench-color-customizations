@@ -100,7 +100,7 @@ await test('a failed load shows an error and opens no panel', async () => {
 await test('the first open makes one panel and renders it once', async () => {
   const { panel } = await openPanel()
   assert.equal(fake.panelList.length, 1)
-  assert.equal(panel.title, message.panel.title('mock'))
+  assert.equal(panel.title, message.panel.title.mock)
   assert.equal(
     panel.iconPath?.path,
     `${fake.hostPath}/public/image/logo/hueRing.svg`
@@ -287,6 +287,13 @@ await test('a palette opens the live colors read-only', async () => {
   assert.deepEqual(fake.errorList, [message.error.saveFailed(reason)])
 })
 
+await test('the tab of live colors names the setting alone', async () => {
+  fake.setWorkspace({ folder: '/work' })
+  setLive()
+  const { panel } = await openPanel()
+  assert.equal(panel.title, message.panel.title.live)
+})
+
 await test('the title says where live colors are saved', async () => {
   fake.setWorkspace({ folder: '/work' })
   setLive()
@@ -354,19 +361,19 @@ await test('a failed removal shows an error', async () => {
 await test('About names the extension and the registry check', async () => {
   const { panel } = await openPanel({
     description: 'Test description',
-    name: 'workbench-color-customizations',
+    displayName: 'Shown name',
     version: '0.0.1',
   })
   await panel.webview.receive({ command: 'aboutRequested' })
   assert.deepEqual(fake.informationList, [
-    'workbench-color-customizations v0.0.1 — Test description\n' +
+    'Shown name v0.0.1 — Test description\n' +
       `Color registry last verified: ${registryMeta.lastVerified} ` +
       `(VS Code ${registryMeta.source.version})`,
   ])
 })
 
 await test('the About item shows the same text as its tooltip', async () => {
-  const { panel } = await openPanel({ name: 'named', version: '1.2.3' })
+  const { panel } = await openPanel({ displayName: 'named', version: '1.2.3' })
   await panel.webview.receive({ command: 'aboutRequested' })
   const text = fake.informationList.join('')
   assert.ok(text.startsWith(message.about.title('named', '1.2.3')))
@@ -377,7 +384,7 @@ await test('About does without a description and a version', async () => {
   const { panel } = await openPanel()
   await panel.webview.receive({ command: 'aboutRequested' })
   assert.deepEqual(fake.informationList, [
-    'workbench-color-customizations v?\n' +
+    'Workbench Color Editor v?\n' +
       `Color registry last verified: ${registryMeta.lastVerified} ` +
       `(VS Code ${registryMeta.source.version})`,
   ])
@@ -422,13 +429,10 @@ await test('an import that is not saved is not rendered', async () => {
   assert.equal(panel.webview.renderCount, 1)
 })
 
-await test('help says that it is still missing', async () => {
+await test('help opens the page of the extension in VS Code', async () => {
   const { panel } = await openPanel()
   await panel.webview.receive({ command: 'helpRequested' })
-  const { information: text } = message
-  assert.deepEqual(fake.informationList, [
-    text.featureMissing(text.feature.help),
-  ])
+  assert.deepEqual(fake.executedList, [['extension.open', fake.hostId]])
 })
 
 await test('all settings open in VS Code, filtered to this one', async () => {
@@ -439,15 +443,15 @@ await test('all settings open in VS Code, filtered to this one', async () => {
   ])
 })
 
-await test('a chosen representation is shown at the next opening', async () => {
+await test('a chosen colorModel is shown at the next opening', async () => {
   const { editor, panel } = await openPanel()
   await panel.webview.receive({
     command: 'settingChosen',
-    key: 'representation',
+    key: 'colorModel',
     value: 'hsl',
   })
   await editor.open()
-  assert.match(panel.webview.html, /data-representation="hsl"/v)
+  assert.match(panel.webview.html, /data-color-model="hsl"/v)
 })
 
 const commitChoice = {

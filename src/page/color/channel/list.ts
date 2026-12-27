@@ -1,4 +1,4 @@
-import type { ColorRepresentation } from '../../../colorData/representation.ts'
+import type { ColorModel } from '../../../colorData/model.ts'
 import { message } from '../../../message.ts'
 import { pageColorByte } from '../byte.ts'
 import type { PageColorChannel } from '../channel.ts'
@@ -37,15 +37,15 @@ function listPolar(
 }
 
 export function listPageColorChannel(
-  representation: ColorRepresentation
+  colorModel: ColorModel
 ): readonly PageColorChannel[] {
-  if (representation === 'hsl') {
+  if (colorModel === 'hsl') {
     return listPolar(text.saturation, text.lightness)
   }
-  if (representation === 'hwb') {
+  if (colorModel === 'hwb') {
     return listPolar(text.whiteness, text.blackness)
   }
-  if (representation === 'rgb') {
+  if (colorModel === 'rgb') {
     return [...listRgb(), buildPercent(text.alpha)]
   }
   return [...listRgb(), buildByte(text.alpha)]

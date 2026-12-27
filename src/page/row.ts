@@ -1,6 +1,6 @@
 import type { CommitMode } from '../colorData/commit/mode.ts'
 import { DEFAULT_COLOR_VALUE } from '../colorData/default.ts'
-import type { ColorRepresentation } from '../colorData/representation.ts'
+import type { ColorModel } from '../colorData/model.ts'
 
 import { listPageElement } from './element/list.ts'
 import { requirePageElement } from './element/require.ts'
@@ -66,8 +66,8 @@ export class PageRow {
     this.#savedId = writePageRowValueId(this.#field.showValue())
   }
 
-  public showRepresentation(representation: ColorRepresentation): undefined {
-    this.#field.channel.choose(representation)
+  public showColorModel(colorModel: ColorModel): undefined {
+    this.#field.channel.choose(colorModel)
   }
 
   public watch(): undefined {

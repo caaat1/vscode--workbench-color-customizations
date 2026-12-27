@@ -1,6 +1,6 @@
 import { isRecord } from '../../../record/is.ts'
 import { isCommitMode } from '../../commit/mode/is.ts'
-import { isColorRepresentation } from '../../representation/is.ts'
+import { isColorModel } from '../../model/is.ts'
 import type { SettingChoice } from '../choice.ts'
 
 export function isSettingChoice(choice: unknown): choice is SettingChoice {
@@ -11,5 +11,5 @@ export function isSettingChoice(choice: unknown): choice is SettingChoice {
   if (key === 'commitMode') {
     return isCommitMode(value)
   }
-  return key === 'representation' && isColorRepresentation(value)
+  return key === 'colorModel' && isColorModel(value)
 }

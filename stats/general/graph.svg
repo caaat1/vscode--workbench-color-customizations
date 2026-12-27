@@ -28,7 +28,7 @@
 </style>
 <rect class="surface" width="100%" height="100%" rx="6"/>
 <text class="title" x="16" y="26">workbench-color-customization: lines over time</text>
-<text x="16" y="44">24 snapshots, evenly spaced</text>
+<text x="16" y="44">25 snapshots, evenly spaced</text>
 <path class="grid" d="M56 236H584"/>
 <text x="48" y="240" text-anchor="end">0</text>
 <path class="grid" d="M56 178.7H584"/>
@@ -38,18 +38,18 @@
 <path class="grid" d="M56 64H584"/>
 <text x="48" y="68" text-anchor="end">6,000</text>
 <text x="56" y="256" text-anchor="middle">2026-07-31</text>
-<text x="193.7" y="256" text-anchor="middle">2026-12-27</text>
+<text x="188" y="256" text-anchor="middle">2026-12-27</text>
 <g class="all">
-<path class="area" d="M56 177.3L79 106.8L101.9 105.5L124.9 105.5L147.8 95.8L170.8 95.8L193.7 95.8L216.7 96L239.7 95.4L262.6 94.5L285.6 93.6L308.5 91.1L331.5 90L354.4 90.3L377.4 86.9L400.3 86.8L423.3 86.6L446.3 83.9L469.2 82.9L492.2 82.6L515.1 81L538.1 73.1L561 72.5L584 70.3L584 236L56 236Z"/>
-<path class="line" d="M56 177.3L79 106.8L101.9 105.5L124.9 105.5L147.8 95.8L170.8 95.8L193.7 95.8L216.7 96L239.7 95.4L262.6 94.5L285.6 93.6L308.5 91.1L331.5 90L354.4 90.3L377.4 86.9L400.3 86.8L423.3 86.6L446.3 83.9L469.2 82.9L492.2 82.6L515.1 81L538.1 73.1L561 72.5L584 70.3"/>
-<circle class="dot" cx="584" cy="70.3" r="5"/>
-<path class="key" d="M598 70.3H610"/>
-<text x="616" y="74.3"><tspan class="value">5,781</tspan> with tests</text>
+<path class="area" d="M56 177.3L78 106.8L100 105.5L122 105.5L144 95.8L166 95.8L188 95.8L210 96L232 95.4L254 94.5L276 93.6L298 91.1L320 90L342 90.3L364 86.9L386 86.8L408 86.6L430 83.9L452 82.9L474 82.6L496 81L518 73.1L540 72.5L562 70.3L584 72L584 236L56 236Z"/>
+<path class="line" d="M56 177.3L78 106.8L100 105.5L122 105.5L144 95.8L166 95.8L188 95.8L210 96L232 95.4L254 94.5L276 93.6L298 91.1L320 90L342 90.3L364 86.9L386 86.8L408 86.6L430 83.9L452 82.9L474 82.6L496 81L518 73.1L540 72.5L562 70.3L584 72"/>
+<circle class="dot" cx="584" cy="72" r="5"/>
+<path class="key" d="M598 72H610"/>
+<text x="616" y="76"><tspan class="value">5,721</tspan> with tests</text>
 </g>
 <g class="code">
-<path class="line" d="M79 106.8L101.9 105.5L124.9 105.5L147.8 95.8L170.8 95.8L193.7 95.8L216.7 96L239.7 95.4L262.6 94.5L285.6 93.6L308.5 91.1L331.5 90L354.4 90.3L377.4 86.9L400.3 86.8L423.3 86.6L446.3 83.9L469.2 82.9L492.2 82.6L515.1 81L538.1 73.1L561 72.5L584 70.3"/>
-<circle class="dot" cx="584" cy="70.3" r="5"/>
-<path class="key" d="M598 88.3H610"/>
-<text x="616" y="92.3"><tspan class="value">5,781</tspan> without tests</text>
+<path class="line" d="M78 106.8L100 105.5L122 105.5L144 95.8L166 95.8L188 95.8L210 96L232 95.4L254 94.5L276 93.6L298 91.1L320 90L342 90.3L364 86.9L386 86.8L408 86.6L430 83.9L452 82.9L474 82.6L496 81L518 73.1L540 72.5L562 70.3L584 72"/>
+<circle class="dot" cx="584" cy="72" r="5"/>
+<path class="key" d="M598 90H610"/>
+<text x="616" y="94"><tspan class="value">5,721</tspan> without tests</text>
 </g>
 </svg>

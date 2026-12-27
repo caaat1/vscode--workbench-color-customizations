@@ -21,15 +21,6 @@ async function pressTab(
   await pressTab(page, count - 1, check)
 }
 
-for (const key of ['Enter', 'Space', 'Escape', 'Tab']) {
-  test(`${key} dismisses the cover`, async ({ page }) => {
-    const fixture = await FixturePage.open(page, {}, key)
-    await expect(page.locator('#cover-page')).toHaveClass(/hidden/v)
-    expect(await fixture.countOpen()).toBe(0)
-    expect(fixture.errorList).toEqual([])
-  })
-}
-
 test('Tab never stops on something hidden', async ({ page }) => {
   const fixture = await FixturePage.open(page)
   const lost = page.locator('.hidden:focus, .hidden :focus')

@@ -1,24 +1,16 @@
-# workbench-color-customizations
+# Workbench Color Editor
 
 Edit the colors of VS Code's own interface (title bar, side bar, tabs, status bar and the rest) in a panel, instead of typing hex values into `settings.json`.
 
 The panel lists the colors VS Code lets you set through [`workbench.colorCustomizations`](https://code.visualstudio.com/docs/configure/themes#_customize-a-color-theme), about a thousand of them, each with its description. Change one, and the window takes the new color as soon as it is saved.
 
+![The panel with a color being changed in HSL](image/panel.png)
+
 ## Getting started
 
-The extension isn't on the Marketplace yet, so build it from this repo with Node 24 and [pnpm](https://pnpm.io):
-
-```sh
-pnpm install
-pnpm run package
-```
-
-This writes a `.vsix` file into `vsix/`. In VS Code's Extensions view, open the **…** menu and choose **Install from VSIX…**.
-
-Then:
-
-1. Open the folder or workspace whose colors you want to change.
+1. Install the extension, and open the folder or workspace whose colors you want to change.
 2. Open the Command Palette (`Ctrl+Shift+P` / `Cmd+Shift+P`) and run **Edit workbench.colorCustomizations**.
+3. Find a color, click into its field and move a slider.
 
 ## What the panel does
 
@@ -44,18 +36,22 @@ Colors go into the workspace's settings: `.vscode/settings.json`, or the `.code-
 
 ## Settings
 
-| Setting                   | What it does                                                                                                               |
-| ------------------------- | -------------------------------------------------------------------------------------------------------------------------- |
-| **Data Source**           | `live` (the default) edits your workspace's colors, `mock` a built-in sample to try, never saved                           |
-| **Commit Mode**           | `immediate` (the default) saves as you type or let go of a slider, `onBlurOrEnter` when you press Enter or leave the field |
-| **Immediate Debounce Ms** | How long typing must pause before `immediate` saves, in milliseconds (300 by default)                                      |
-| **Representation**        | What the sliders adjust: `hex` (the default: red, green and blue without numbers), `rgb`, `hsl` or `hwb`                   |
+| Setting                   | What it does                                                                                                             |
+| ------------------------- | ------------------------------------------------------------------------------------------------------------------------ |
+| **Color Model**           | What the sliders adjust: `hex` (the default: red, green and blue without numbers), `rgb`, `hsl` or `hwb`                 |
+| **Commit Mode**           | `immediate` (the default) saves as you type or let go of a slider, `onBlurOrEnter` when you press Enter or leave the row |
+| **Data Source**           | `live` (the default) edits your workspace's colors, `mock` a built-in sample to try, never saved                         |
+| **Immediate Debounce Ms** | How long typing must pause before `immediate` saves, in milliseconds (300 by default)                                    |
 
-The gear button in the panel changes **Commit Mode** and **Representation** too, and opens the rest.
+The gear button in the panel changes **Color Model** and **Commit Mode** too, and opens the rest.
 
 ## Requirements
 
 VS Code 1.125 or later.
+
+## Building from source
+
+With Node 24 and [pnpm](https://pnpm.io), `pnpm install` and `pnpm run package` write a `.vsix` file into `vsix/`.
 
 ## License
 

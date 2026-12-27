@@ -61,14 +61,13 @@ class FixturePage {
 
   public static async open(
     driver: FixtureDriver,
-    option: FixtureOption = {},
-    coverKey?: string
+    option: FixtureOption = {}
   ): Promise<FixturePage> {
     const fixture = new FixturePage(driver)
     fixture.#watchError()
     await fixture.#serve(renderFixtureHtml(origin, option))
     await driver.setViewportSize(viewport)
-    await fixture.#enter(coverKey)
+    await fixture.#enter()
     return fixture
   }
 
@@ -133,16 +132,11 @@ class FixturePage {
     await this.#driver.waitForTimeout(fixtureSettleMs.search)
   }
 
-  async #enter(coverKey: string | undefined): Promise<undefined> {
+  async #enter(): Promise<undefined> {
     await this.#driver.goto(origin)
-    if (coverKey === undefined) {
-      await this.#driver.locator('#cover-page').click()
-    } else {
-      await this.#driver.keyboard.press(coverKey)
-    }
     await this.#driver.waitForFunction(() =>
       globalThis.document
-        .querySelector('#cover-page')
+        .querySelector('#loading-veil')
         ?.classList.contains('hidden')
     )
   }

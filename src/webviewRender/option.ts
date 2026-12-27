@@ -1,7 +1,7 @@
 import type { Registry, RegistryMeta } from '@fibber/hwb-workbench/registry'
 
 import type { CommitMode } from '../colorData/commit/mode.ts'
-import type { ColorRepresentation } from '../colorData/representation.ts'
+import type { ColorModel } from '../colorData/model.ts'
 import type { SettingChoice } from '../colorData/setting/choice.ts'
 import type { SettingTarget } from '../colorData/setting/target.ts'
 
@@ -12,10 +12,9 @@ export type ColorEditorOption = Readonly<{
   headingTitle: string | undefined
   immediateDebounceMs: number
   isReadOnly: boolean
-  logoSource: string
   registry: Registry
   registryMeta: RegistryMeta
-  representation: ColorRepresentation
+  colorModel: ColorModel
   scriptSource: string
   settingTarget: Readonly<Record<SettingChoice['key'], SettingTarget>>
   source: unknown
