@@ -35,17 +35,6 @@ await test('getTierContents: a (base) leaf with no value is unset', () => {
   assert.equal(focusBorder.fullKey, 'focusBorder')
 })
 
-await test('getTierContents: a leaf with a real value sets its branch', () => {
-  const { branchList } = getTierContents(
-    { 'editor.foreground': '#ff0000ff' },
-    REGISTRY,
-    []
-  )
-  const editorBranch = branchList.find((branch) => branch.segment === 'editor')
-  assert.ok(editorBranch !== undefined)
-  assert.equal(editorBranch.isSet, true)
-})
-
 await test('getTierContents: a leaf with a real value splits rgb/alpha from it', () => {
   const { leafList } = getTierContents(
     { 'editor.foreground': '#ff0000ff' },
@@ -73,24 +62,6 @@ await test('getTierContents: a leaf set to the default sentinel', () => {
   assert.equal(foreground.isDefault, true)
   assert.equal(foreground.rgb, '')
   assert.equal(foreground.alpha, '')
-})
-
-await test('getTierContents: a branch is set if any descendant leaf, at any depth, is set', () => {
-  const { branchList } = getTierContents(
-    { 'editor.lineHighlight.background': '#00000080' },
-    REGISTRY,
-    []
-  )
-  const editorBranch = branchList.find((branch) => branch.segment === 'editor')
-  assert.ok(editorBranch !== undefined)
-  assert.equal(editorBranch.isSet, true)
-})
-
-await test('getTierContents: a branch not otherwise set stays unset', () => {
-  const { branchList } = getTierContents({}, REGISTRY, [])
-  const editorBranch = branchList.find((branch) => branch.segment === 'editor')
-  assert.ok(editorBranch !== undefined)
-  assert.equal(editorBranch.isSet, false)
 })
 
 await test('getTierContents: carries requiresTransparency and defaultAlpha from the registry', () => {

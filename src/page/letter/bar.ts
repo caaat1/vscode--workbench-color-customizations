@@ -59,14 +59,11 @@ export class PageLetterBar {
   #fill(): undefined {
     const { bar, group, isBeyond, slot } = this.#option
     const barRect = bar.getBoundingClientRect()
-    slot.replaceChildren()
-    for (const each of group) {
-      if (
-        !each.details.classList.contains('search-hidden') &&
-        isBeyond(each.summary.getBoundingClientRect(), barRect)
-      ) {
-        slot.append(this.#createButton(each))
-      }
-    }
+    const beyond = group.filter(
+      ({ details, summary }) =>
+        !details.classList.contains('search-hidden') &&
+        isBeyond(summary.getBoundingClientRect(), barRect)
+    )
+    slot.replaceChildren(...beyond.map((each) => this.#createButton(each)))
   }
 }

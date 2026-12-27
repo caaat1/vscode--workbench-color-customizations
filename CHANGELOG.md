@@ -1,0 +1,17 @@
+# Changelog
+
+All notable changes to Workbench Color Editor. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
+
+## [0.2.0] - 2026-12-27
+
+The first public version.
+
+### Added
+
+- A panel with every color of VS Code's interface that `workbench.colorCustomizations` can set, each with its description, grouped by name and searchable.
+- A hex field for each color, with a slider for each part of the color, and number fields beside them when the panel is set to RGB, HSL or HWB.
+- Colors are saved into the workspace's settings, one at a time, with every comment kept and a backup made before each save.
+- A warning for colors that hide the content under them.
+- Export to and import from the clipboard.
+
+[0.2.0]: https://github.com/caaat1/vscode--workbench-color-customizations/releases/tag/v0.2.0

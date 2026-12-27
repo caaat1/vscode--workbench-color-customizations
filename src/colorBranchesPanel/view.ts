@@ -1,5 +1,8 @@
 import { Uri, ViewColumn, type WebviewPanel, window } from 'vscode'
 
+import { createLeaf } from '../colorData/leaf/create.ts'
+import { writeLeafText } from '../colorData/leaf/text/write.ts'
+import type { HostMessage } from '../hostMessage.ts'
 import type { ExtensionHost } from '../extension/host.ts'
 import { renderColorEditorHtml } from '../webviewRender/colorEditor.ts'
 
@@ -11,7 +14,6 @@ const logoPath = ['public', 'image', 'logo', 'hueRing.svg']
 
 const styleNameList = [
   'branch.css',
-  'cover.css',
   'leaf.css',
   'page.css',
   'scroll.css',
@@ -39,15 +41,15 @@ export class ColorBranchesView {
     return this.#panel !== undefined
   }
 
-  public render(content: ColorBranchesContent): undefined {
+  public render(content: ColorBranchesContent, about: string): undefined {
     if (this.#panel === undefined) {
       return
     }
     const { webview } = this.#panel
     webview.html = renderColorEditorHtml({
       ...content,
+      about,
       cspSource: webview.cspSource,
-      logoSource: this.#readSource(webview, logoPath),
       scriptSource: this.#readSource(webview, ['out', 'page', 'script.js']),
       styleSource: styleNameList.map((name) =>
         this.#readSource(webview, ['public', 'style', name])
@@ -64,6 +66,16 @@ export class ColorBranchesView {
     }
   }
 
+  public async showLeaf(fullKey: string, value: string): Promise<undefined> {
+    const leaf = createLeaf({ entry: undefined, fullKey, key: fullKey, value })
+    const message: HostMessage = {
+      command: 'leafShown',
+      fullKey,
+      text: writeLeafText(leaf),
+    }
+    await this.#panel?.webview.postMessage(message)
+  }
+
   #create(title: string): WebviewPanel {
     const { extensionUri } = this.#host
     const panel = window.createWebviewPanel(
@@ -76,6 +88,7 @@ export class ColorBranchesView {
           Uri.joinPath(extensionUri, 'out', 'page'),
           Uri.joinPath(extensionUri, 'public'),
         ],
+        retainContextWhenHidden: true,
       }
     )
     panel.iconPath = Uri.joinPath(extensionUri, ...logoPath)

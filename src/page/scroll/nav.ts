@@ -7,13 +7,19 @@ const footerGap = 8
 const pageFraction = 0.85
 
 export class PageScrollNav {
+  readonly #content: HTMLElement
+
   readonly #footer = requirePageElement('.services', HTMLElement)
 
   readonly #glide: Readonly<Pick<PageScrollGlide, 'start'>>
 
   readonly #nav = requirePageElement('.scroll', HTMLElement)
 
-  public constructor(glide: Readonly<Pick<PageScrollGlide, 'start'>>) {
+  public constructor(
+    content: HTMLElement,
+    glide: Readonly<Pick<PageScrollGlide, 'start'>>
+  ) {
+    this.#content = content
     this.#glide = glide
   }
 
@@ -23,17 +29,15 @@ export class PageScrollNav {
   }
 
   public show(): undefined {
-    const {
-      documentElement: { scrollHeight },
-    } = document
-    const below = scrollHeight - window.innerHeight - window.scrollY
-    this.#hide('#scroll-top, #scroll-page-up', window.scrollY <= edgeSlack)
+    const { clientHeight, scrollHeight, scrollTop } = this.#content
+    const below = scrollHeight - clientHeight - scrollTop
+    this.#hide('#scroll-top, #scroll-page-up', scrollTop <= edgeSlack)
     this.#hide('#scroll-bottom, #scroll-page-down', below <= edgeSlack)
   }
 
   public watch(): undefined {
     this.#watch('#scroll-top', () => 0)
-    this.#watch('#scroll-bottom', () => document.documentElement.scrollHeight)
+    this.#watch('#scroll-bottom', () => this.#content.scrollHeight)
     this.#watchPage('#scroll-page-up', -pageFraction)
     this.#watchPage('#scroll-page-down', pageFraction)
     const observer = new ResizeObserver(() => {
@@ -61,7 +65,8 @@ export class PageScrollNav {
     requirePageElement(selector, HTMLButtonElement).addEventListener(
       'click',
       () => {
-        const target = window.scrollY + window.innerHeight * fraction
+        const { clientHeight, scrollTop } = this.#content
+        const target = scrollTop + clientHeight * fraction
         this.#glide.start(() => target)
       }
     )

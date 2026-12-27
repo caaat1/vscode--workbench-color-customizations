@@ -1,63 +1,82 @@
 {
   "activationEvents": [],
-  "author": "",
+  "author": {
+    "name": "KGolov"
+  },
+  "bugs": {
+    "url": "https://github.com/caaat1/vscode--workbench-color-customizations/issues"
+  },
   "categories": [
     "Other"
   ],
   "contributes": {
     "commands": [
       {
-        "command": "workbench-color-customization.helloWorld",
-        "title": "Hello World"
-      },
-      {
-        "command": "workbench-color-customization.editWorkbenchColorCustomizations",
+        "category": "Workbench Color Editor",
+        "command": "workbench-color-customizations.editWorkbenchColorCustomizations",
         "title": "Edit workbench.colorCustomizations"
       }
     ],
     "configuration": {
       "properties": {
-        "workbench-color-customization.commitMode": {
+        "workbench-color-customizations.colorModel": {
+          "default": "hex",
+          "description": "What the sliders of the panel adjust. The color itself is always shown and saved as hex.",
+          "enum": [
+            "hex",
+            "rgb",
+            "hsl",
+            "hwb"
+          ],
+          "enumDescriptions": [
+            "Red, green, blue and opacity, without numbers of their own",
+            "Red, green, blue and opacity, each with its number",
+            "Hue, saturation, lightness and opacity, each with its number",
+            "Hue, whiteness, blackness and opacity, each with its number"
+          ],
+          "type": "string"
+        },
+        "workbench-color-customizations.commitMode": {
           "default": "immediate",
-          "description": "When an edited color value is actually saved. More values may be added later (e.g. an explicit save action) — this is deliberately a mode switch, not a two-way toggle, so trying each is cheap.",
+          "description": "When a changed color is saved.",
           "enum": [
             "immediate",
             "onBlurOrEnter"
           ],
           "enumDescriptions": [
-            "Save shortly after typing settles (see immediateDebounceMs), or the instant a slider is released.",
-            "Only update the local swatch preview while typing or dragging; save when the field loses focus or Enter is pressed."
+            "Shortly after you stop typing (see Immediate Debounce Ms), or as soon as you let go of a slider.",
+            "When you press Enter or leave the row. Until then only the panel shows the change."
           ],
           "type": "string"
         },
-        "workbench-color-customization.dataSource": {
-          "default": "mock",
-          "description": "Which data source the \"Edit workbench.colorCustomizations\" command reads and edits.",
+        "workbench-color-customizations.dataSource": {
+          "default": "live",
+          "description": "Which colors the panel edits.",
           "enum": [
             "mock",
             "live"
           ],
           "enumDescriptions": [
-            "Read/write the bundled color/customizations/mock.json — safe, fast, F5-testable, no effect on real settings.",
-            "Read/write this workspace's actual workbench.colorCustomizations. Only verified via a packaged/installed extension, not the Extension Development Host."
+            "A built-in sample, to try the panel. Changes to it are never saved.",
+            "The colors of this workspace, in its settings."
           ],
           "type": "string"
         },
-        "workbench-color-customization.immediateDebounceMs": {
+        "workbench-color-customizations.immediateDebounceMs": {
           "default": 300,
-          "description": "In immediate commit mode, how long (ms) typing must pause before the hex field's value is saved — 0 saves the instant each keystroke produces a valid value. Only affects typing in the hex field; slider drags always commit on release regardless of this setting.",
+          "description": "With the commit mode \"immediate\": how long typing must pause, in milliseconds, before the color is saved. With 0, every keystroke that makes a valid color saves it.",
           "minimum": 0,
           "type": "number"
         }
       },
-      "title": "workbench-color-customization"
+      "title": "Workbench Color Editor"
     }
   },
   "dependencies": {
     "@fibber/hwb-workbench": "github:caaat1/npm--workbench-color-customizations--hwb#v0.4.0",
     "jsonc-parser": "^3.3.1"
   },
-  "description": "GUI for editing VS Code's workbench.colorCustomizations.",
+  "description": "Change the colors of VS Code's own interface in a panel: search, sliders and a description for each of about a thousand colors.",
   "devDependencies": {
     "@fibber/eslint-config-taut": "github:caaat1/eslint--config--taut#v0.1.15",
     "@playwright/test": "1.62.0",
@@ -76,11 +95,13 @@
     "stylelint-order": "^8.1.1",
     "typescript": "6.0.3"
   },
+  "displayName": "Workbench Color Editor",
   "engines": {
     "node": "^24.15.0 || >=26.0.0",
     "vscode": "^1.125.0"
   },
   "files": [
+    "CHANGELOG.md",
     "LICENSE",
     "NOTICE",
     "color/customizations/mock.json",
@@ -89,7 +110,22 @@
     "public/image/logo",
     "public/style"
   ],
+  "homepage": "https://github.com/caaat1/vscode--workbench-color-customizations#readme",
   "icon": "public/image/logo/hueRing.png",
+  "keywords": [
+    "color",
+    "color customization",
+    "color picker",
+    "colorCustomizations",
+    "customize",
+    "hsl",
+    "hwb",
+    "palette",
+    "status bar",
+    "theme",
+    "title bar",
+    "workbench"
+  ],
   "license": "Apache-2.0",
   "lint-staged": {
     "*.{cjs,cts,js,json,json5,jsonc,md,mjs,mts,ts}": [
@@ -100,9 +136,10 @@
     ]
   },
   "main": "./out/extension.cjs",
-  "name": "workbench-color-customization",
+  "name": "workbench-color-customizations",
   "packageManager": "pnpm@12.30.1",
   "prettier": "@fibber/eslint-config-taut/prettier.json",
+  "publisher": "fibber",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/caaat1/vscode--workbench-color-customizations.git"
@@ -137,5 +174,5 @@
     "watch": "node tool/bundle/script.ts --watch"
   },
   "type": "module",
-  "version": "0.1.53"
+  "version": "0.2.0"
 }

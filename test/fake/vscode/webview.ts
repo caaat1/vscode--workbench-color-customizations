@@ -12,6 +12,8 @@ export class FakeWebview {
 
   public readonly cspSource = 'fake-csp-source'
 
+  public readonly postedList: unknown[] = []
+
   #html = ''
 
   readonly #listenerSet = new Set<FakeMessageListener>()
@@ -42,6 +44,11 @@ export class FakeWebview {
         this.#listenerSet.delete(listener)
       },
     }
+  }
+
+  public async postMessage(message: unknown): Promise<undefined> {
+    await Promise.resolve()
+    this.postedList.push(message)
   }
 
   public async receive(message: unknown): Promise<undefined> {

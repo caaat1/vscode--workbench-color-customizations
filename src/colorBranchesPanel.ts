@@ -1,10 +1,11 @@
-import { window } from 'vscode'
+import { commands, window } from 'vscode'
 
 import { writeAbout } from './about/write.ts'
 import { readColorBranchesContent } from './colorBranchesPanel/content/read.ts'
 import { ColorBranchesSource } from './colorBranchesPanel/source.ts'
 import { ColorBranchesView } from './colorBranchesPanel/view.ts'
-import { getDataSourceMode } from './colorData/settings.ts'
+import { getDataSourceMode, saveSetting } from './colorData/settings.ts'
+import type { SettingChoice } from './colorData/setting/choice.ts'
 import { readErrorText } from './error/text/read.ts'
 import type { ExtensionHost } from './extension/host.ts'
 import { message as shownText } from './message.ts'
@@ -12,7 +13,10 @@ import { type WebviewMessage, isWebviewMessage } from './webviewMessage.ts'
 
 type PanelTask = () => Promise<undefined>
 
-type RequestMessage = Exclude<WebviewMessage, Readonly<{ fullKey: string }>>
+type RequestMessage = Exclude<
+  WebviewMessage,
+  Readonly<{ fullKey: string }> | SettingChoice
+>
 
 type PanelHost = Pick<ExtensionHost, 'extension' | 'extensionUri'>
 
@@ -27,10 +31,11 @@ async function runTask(
   }
 }
 
-async function showFeatureMissing(feature: string): Promise<undefined> {
-  await window.showInformationMessage(
-    shownText.information.featureMissing(feature)
-  )
+function readTitle(): string {
+  if (getDataSourceMode() === 'mock') {
+    return shownText.panel.title.mock
+  }
+  return shownText.panel.title.live
 }
 
 export class ColorBranchesPanel {
@@ -51,7 +56,7 @@ export class ColorBranchesPanel {
   public async open(): Promise<undefined> {
     await runTask(async () => {
       await this.#source.load()
-      this.#view.show(shownText.panel.title(getDataSourceMode()))
+      this.#view.show(readTitle())
       this.#render()
     }, shownText.error.loadFailed)
   }
@@ -67,7 +72,7 @@ export class ColorBranchesPanel {
         return
       }
       case 'helpRequested': {
-        await showFeatureMissing(shownText.information.feature.help)
+        await commands.executeCommand('extension.open', this.#host.extension.id)
         return
       }
       case 'importRequested': {
@@ -77,7 +82,10 @@ export class ColorBranchesPanel {
         return
       }
       case 'settingsRequested': {
-        await showFeatureMissing(shownText.information.feature.settings)
+        await commands.executeCommand(
+          'workbench.action.openSettings',
+          `@ext:${this.#host.extension.id}`
+        )
       }
     }
   }
@@ -93,31 +101,64 @@ export class ColorBranchesPanel {
     await window.showInformationMessage(shownText.information.imported)
   }
 
-  async #receive(message: unknown): Promise<undefined> {
-    if (this.#view.isOpen && isWebviewMessage(message)) {
-      if (message.command === 'leafEdited') {
+  async #handle(message: WebviewMessage): Promise<undefined> {
+    switch (message.command) {
+      case 'leafEdited': {
         await runTask(async () => {
           await this.#source.edit(message.fullKey, message.hex)
         }, shownText.error.saveFailed)
-      } else if (message.command === 'leafRemoved') {
+        return
+      }
+      case 'leafRemoved': {
         await runTask(async () => {
-          await this.#source.remove(message.fullKey)
+          await this.#remove(message.fullKey)
         }, shownText.error.removeFailed)
-      } else {
+        return
+      }
+      case 'settingChosen': {
+        await runTask(async () => {
+          await saveSetting(message)
+        }, shownText.error.settingFailed)
+        return
+      }
+      case 'aboutRequested':
+      case 'exportRequested':
+      case 'helpRequested':
+      case 'importRequested':
+      case 'settingsRequested': {
         await this.#answer(message.command)
       }
     }
   }
 
+  async #receive(message: unknown): Promise<undefined> {
+    if (this.#view.isOpen && isWebviewMessage(message)) {
+      await this.#handle(message)
+    }
+  }
+
+  async #remove(fullKey: string): Promise<undefined> {
+    const inherited = await this.#source.remove(fullKey)
+    if (inherited === undefined) {
+      return
+    }
+
+    await this.#view.showLeaf(fullKey, inherited)
+    await window.showInformationMessage(shownText.information.fromUser(fullKey))
+  }
+
   #render(): undefined {
     this.#view.render(
-      readColorBranchesContent(this.#source.value, this.#source.palette)
+      readColorBranchesContent(this.#source.value, this.#source.readOnlyReason),
+      this.#writeAbout()
     )
   }
 
   async #showAbout(): Promise<undefined> {
-    await window.showInformationMessage(
-      writeAbout(this.#host.extension.packageJSON)
-    )
+    await window.showInformationMessage(this.#writeAbout())
+  }
+
+  #writeAbout(): string {
+    return writeAbout(this.#host.extension.packageJSON)
   }
 }

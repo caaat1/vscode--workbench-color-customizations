@@ -1,10 +1,15 @@
 import type { ExtensionHost } from '../extension/host.ts'
+import { message } from '../message.ts'
 
 import type { ColorChange } from './change.ts'
-import { getDataSourceMode } from './settings.ts'
+import { findUserColor, getDataSourceMode } from './settings.ts'
 import { loadLiveColorData, saveLiveColorData } from './store/live.ts'
-import { loadMockColorData, saveMockColorData } from './store/mock.ts'
-import { findPalette } from './store/target.ts'
+import { loadMockColorData } from './store/mock.ts'
+import {
+  findPalette,
+  findSettingsTarget,
+  readMissingReason,
+} from './store/target.ts'
 
 type StoreHost = Pick<ExtensionHost, 'extensionUri'>
 
@@ -15,22 +20,31 @@ async function loadColorData(host: StoreHost): Promise<unknown> {
   return await loadMockColorData(host)
 }
 
-async function saveColorData(
-  host: StoreHost,
-  change: ColorChange
-): Promise<undefined> {
+async function saveColorData(change: ColorChange): Promise<undefined> {
   if (getDataSourceMode() === 'live') {
     await saveLiveColorData(change)
-  } else {
-    await saveMockColorData(host, change.next)
   }
 }
 
-async function findReadOnlyPalette(): Promise<string | undefined> {
+async function findReadOnlyReason(): Promise<string | undefined> {
+  if (getDataSourceMode() === 'mock') {
+    return undefined
+  }
+  if (findSettingsTarget() === undefined) {
+    return message.warning.unsavable(readMissingReason())
+  }
+  const palette = await findPalette()
+  if (palette === undefined) {
+    return undefined
+  }
+  return message.warning.paletteReadOnly(palette)
+}
+
+function findInheritedColor(fullKey: string): string | undefined {
   if (getDataSourceMode() === 'live') {
-    return await findPalette()
+    return findUserColor(fullKey)
   }
   return undefined
 }
 
-export { findReadOnlyPalette, loadColorData, saveColorData }
+export { findInheritedColor, findReadOnlyReason, loadColorData, saveColorData }

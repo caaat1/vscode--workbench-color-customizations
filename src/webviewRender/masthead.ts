@@ -2,12 +2,19 @@ import { renderHtmlElement } from '../html/element/render.ts'
 import { escapeHtml } from '../html/escape.ts'
 import { message } from '../message.ts'
 
-function renderWarning(warning: string | undefined): string {
-  if (warning === undefined) {
-    return ''
-  }
-  const text = renderHtmlElement('p', { class: 'warning' }, escapeHtml(warning))
-  return `${text}\n`
+import type { ColorEditorOption } from './option.ts'
+
+function renderWarning(warning: readonly string[]): string {
+  return warning
+    .map((each) => {
+      const text = renderHtmlElement(
+        'p',
+        { class: 'warning' },
+        escapeHtml(each)
+      )
+      return `${text}\n`
+    })
+    .join('')
 }
 
 function renderToggleList(hasEntry: boolean): string {
@@ -22,7 +29,7 @@ function renderToggleList(hasEntry: boolean): string {
         id: 'toggle-button-1',
         type: 'button',
       },
-      message.page.tree.expandPartially
+      message.page.tree.expandToPrevious
     ),
     renderHtmlElement(
       'button',
@@ -39,10 +46,17 @@ function renderToggleList(hasEntry: boolean): string {
 }
 
 export function renderMastheadHtml(
-  warning: string | undefined,
+  {
+    headingTitle,
+    warning,
+  }: Pick<ColorEditorOption, 'headingTitle' | 'warning'>,
   hasEntry: boolean
 ): string {
-  const heading = renderHtmlElement('h2', {}, escapeHtml(message.page.heading))
+  const heading = renderHtmlElement(
+    'h2',
+    { title: headingTitle },
+    escapeHtml(message.page.heading)
+  )
   const auxiliary = renderHtmlElement('div', { class: 'field-auxiliary' }, '')
   const toggle = renderToggleList(hasEntry)
   return renderHtmlElement(

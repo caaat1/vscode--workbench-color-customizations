@@ -1,7 +1,9 @@
+import { watchPageCommitMode } from '../commit/mode/watch.ts'
 import { listPageElement } from '../element/list.ts'
+import { watchPageHost } from '../host/watch.ts'
 import { readPageOption } from '../option/read.ts'
 import type { PagePost } from '../post.ts'
-import { watchPageRepresentation } from '../representation/watch.ts'
+import { watchPageColorModel } from '../color/model/watch.ts'
 import { PageRow } from '../row.ts'
 
 export function watchPageRow(post: PagePost): undefined {
@@ -12,5 +14,7 @@ export function watchPageRow(post: PagePost): undefined {
   for (const each of row) {
     each.watch()
   }
-  watchPageRepresentation(row)
+  watchPageCommitMode(row, post)
+  watchPageHost(row)
+  watchPageColorModel(row, post)
 }

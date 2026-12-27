@@ -4,7 +4,11 @@ import { Uri as HostUri } from 'vscode'
 import type { ExtensionHost } from '../../../src/extension/host.ts'
 
 import type { FakePanel } from './panel.ts'
-import { type FakeSetting, writeSettingId } from './setting.ts'
+import {
+  type FakeSetting,
+  type FakeSettingValue,
+  writeSettingId,
+} from './setting.ts'
 import { FakeState } from './state.ts'
 import { Uri } from './uri.ts'
 
@@ -12,13 +16,15 @@ type FakeWorkspacePath = Readonly<{
   dirty?: string
   file?: string
   folder?: string
+  untitled?: string
 }>
 
+const hostId = 'fibber.test'
 const hostPath = '/extension'
 
 function createHost(packageJson: unknown = {}): ExtensionHost {
   return {
-    extension: { packageJSON: packageJson },
+    extension: { id: hostId, packageJSON: packageJson },
     extensionUri: HostUri.file(hostPath),
     subscriptions: { push: () => 0 },
   }
@@ -36,6 +42,10 @@ function readFile(filePath: string): string | undefined {
   return FakeState.current.fileMap.get(filePath)
 }
 
+function readSetting(setting: Omit<FakeSetting, 'value'>): FakeSettingValue {
+  return FakeState.current.settingMap.get(writeSettingId(setting))
+}
+
 function writeFile(filePath: string, text: string): undefined {
   FakeState.current.fileMap.set(filePath, text)
 }
@@ -44,10 +54,28 @@ function setSetting(setting: FakeSetting): undefined {
   FakeState.current.settingMap.set(writeSettingId(setting), setting.value)
 }
 
-function setWorkspace({ dirty, file, folder }: FakeWorkspacePath): undefined {
+function findFile({
+  file,
+  untitled,
+}: Pick<FakeWorkspacePath, 'file' | 'untitled'>): Uri | undefined {
+  if (untitled !== undefined) {
+    return Uri.untitled(untitled)
+  }
+  if (file !== undefined) {
+    return Uri.file(file)
+  }
+  return undefined
+}
+
+function setWorkspace({
+  dirty,
+  folder,
+  ...place
+}: FakeWorkspacePath): undefined {
+  const file = findFile(place)
   FakeState.current.workspace = {
     ...(dirty !== undefined && { dirty: Uri.file(dirty) }),
-    ...(file !== undefined && { file: Uri.file(file) }),
+    ...(file !== undefined && { file }),
     ...(folder !== undefined && { folder: Uri.file(folder) }),
   }
 }
@@ -68,6 +96,10 @@ export const fake = {
   get errorList(): readonly string[] {
     return FakeState.current.errorList
   },
+  get executedList(): readonly (readonly string[])[] {
+    return FakeState.current.executedList
+  },
+  hostId,
   hostPath,
   get informationList(): readonly string[] {
     return FakeState.current.informationList
@@ -77,6 +109,7 @@ export const fake = {
     return FakeState.current.panelList
   },
   readFile,
+  readSetting,
   reset: (): undefined => {
     FakeState.reset()
   },

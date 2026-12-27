@@ -7,6 +7,7 @@ import { escapeHtml } from '../html/escape.ts'
 import { message } from '../message.ts'
 import { compareText } from '../text/compare.ts'
 
+import { writeBranchContent } from './branch/content/write.ts'
 import { readBranchPreview } from './branch/preview/read.ts'
 import { renderNonStandardHint } from './hint.ts'
 import { renderLeafRow } from './leaf.ts'
@@ -15,6 +16,7 @@ type ColorSource = Readonly<{ registry: Registry; source: unknown }>
 
 type SortedEntry = Readonly<{
   html: string
+  label: string
   name: string
 }>
 
@@ -23,34 +25,35 @@ type LetterGroup = Readonly<{
   letter: string
 }>
 
-function readBranchClass(isSet: boolean): string {
-  if (isSet) {
-    return 'clickable entry branch'
-  }
-  return 'clickable entry branch unset'
+function joinHtml(entry: readonly SortedEntry[]): string {
+  return entry.map(({ html }) => html).join('\n')
 }
 
-function renderBranch(branch: TierBranch, childHtml: string): string {
+function listLabel(entry: readonly SortedEntry[]): readonly string[] {
+  return entry.map(({ label }) => label)
+}
+
+function renderBranch(
+  branch: TierBranch,
+  child: readonly SortedEntry[]
+): string {
+  const content = writeBranchContent(listLabel(child), branch.hint)
   const name = renderHtmlElement(
     'span',
-    { class: 'entry-name branch', title: branch.hint },
+    { class: 'entry-name branch' },
     `${escapeHtml(branch.segment)}.`
   )
   const summary = renderHtmlElement(
     'summary',
-    { class: readBranchClass(branch.isSet) },
+    { class: 'clickable entry branch', title: content },
     name + renderNonStandardHint(branch.hasNonStandard)
   )
   const details = renderHtmlElement(
     'details',
     { class: 'branch-details' },
-    `\n${summary}\n<ul>\n${childHtml}\n</ul>\n`
+    `\n${summary}\n<ul>\n${joinHtml(child)}\n</ul>\n`
   )
   return renderHtmlElement('li', {}, details)
-}
-
-function joinHtml(entry: readonly SortedEntry[]): string {
-  return entry.map(({ html }) => html).join('\n')
 }
 
 function listEntry(
@@ -59,14 +62,13 @@ function listEntry(
 ): readonly SortedEntry[] {
   const tier = getTierContents(color.source, color.registry, path)
   const branch = tier.branchList.map((each) => ({
-    html: renderBranch(
-      each,
-      joinHtml(listEntry(color, [...path, each.segment]))
-    ),
+    html: renderBranch(each, listEntry(color, [...path, each.segment])),
+    label: `${each.segment}.`,
     name: each.segment,
   }))
   const leaf = tier.leafList.map((each) => ({
     html: renderLeafRow(each),
+    label: each.key,
     name: each.key,
   }))
   return [...branch, ...leaf].toSorted((left, right) =>
@@ -113,10 +115,15 @@ function renderLetterGroup(
     { class: 'letter-group-header' },
     header.join('')
   )
+  const heading = renderHtmlElement(
+    'summary',
+    { title: writeBranchContent(listLabel(entry)) },
+    summary
+  )
   return renderHtmlElement(
     'details',
     { class: 'letter-group' },
-    `\n<summary>${summary}</summary>\n<ul>\n${joinHtml(entry)}\n</ul>\n`
+    `\n${heading}\n<ul>\n${joinHtml(entry)}\n</ul>\n`
   )
 }
 

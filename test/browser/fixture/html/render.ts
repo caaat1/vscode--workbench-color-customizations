@@ -1,3 +1,5 @@
+import { registryMeta } from '@fibber/hwb-workbench/registry'
+
 import { renderColorEditorHtml } from '../../../../src/webviewRender/colorEditor.ts'
 import type { ColorEditorOption } from '../../../../src/webviewRender/option.ts'
 import { buildFixtureRegistry } from '../registry.ts'
@@ -9,7 +11,6 @@ const immediateDebounceMs = 300
 
 const styleNameList = [
   'branch.css',
-  'cover.css',
   'leaf.css',
   'page.css',
   'scroll.css',
@@ -20,16 +21,20 @@ const styleNameList = [
 
 function renderFixtureHtml(origin: string, option: FixtureOption): string {
   return renderColorEditorHtml({
+    about: 'About text',
+    colorModel: 'hex',
     commitMode: 'immediate',
     cspSource: origin,
+    headingTitle: undefined,
     immediateDebounceMs,
     isReadOnly: false,
-    logoSource: `${origin}/public/image/logo/hueRing.svg`,
     registry: buildFixtureRegistry(),
+    registryMeta,
     scriptSource: `${origin}/out/page/script.js`,
+    settingTarget: { colorModel: 'user', commitMode: 'user' },
     source: fixtureSource,
     styleSource: styleNameList.map((name) => `${origin}/public/style/${name}`),
-    warning: undefined,
+    warning: [],
     ...option,
   })
 }

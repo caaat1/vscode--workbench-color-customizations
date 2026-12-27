@@ -4,6 +4,9 @@ import { message } from '../message.ts'
 import type { WebviewMessage } from '../webviewMessage.ts'
 
 import { renderExportIcon, renderImportIcon } from './icon.ts'
+import type { ColorEditorOption } from './option.ts'
+
+type MenuOption = Pick<ColorEditorOption, 'about' | 'isReadOnly'>
 
 const {
   page: { menu: text },
@@ -28,21 +31,6 @@ function renderItem(
   return renderHtmlElement('li', { role: 'none' }, button)
 }
 
-function renderSettingsButton(): string {
-  return renderHtmlElement(
-    'button',
-    {
-      'aria-label': text.settings,
-      class: 'settings-button',
-      'data-command': 'settingsRequested',
-      id: 'settings-button',
-      title: text.settings,
-      type: 'button',
-    },
-    '&#9881;'
-  )
-}
-
 function renderMenuButton(): string {
   return renderHtmlElement(
     'button',
@@ -50,6 +38,7 @@ function renderMenuButton(): string {
       'aria-controls': 'menu-dropdown',
       'aria-expanded': 'false',
       'aria-haspopup': 'true',
+      'aria-label': text.title,
       class: 'menu-button',
       id: 'menu-button',
       title: text.title,
@@ -59,7 +48,7 @@ function renderMenuButton(): string {
   )
 }
 
-function renderDropdown(isReadOnly: boolean): string {
+function renderDropdown({ about, isReadOnly }: MenuOption): string {
   const item = [
     renderItem('helpRequested', text.help),
     renderItem('importRequested', renderImportIcon() + text.importing, {
@@ -69,7 +58,7 @@ function renderDropdown(isReadOnly: boolean): string {
     renderItem('exportRequested', renderExportIcon() + text.exporting, {
       title: text.exportingTitle,
     }),
-    renderItem('aboutRequested', text.about),
+    renderItem('aboutRequested', text.about, { title: about }),
   ]
   return renderHtmlElement(
     'ul',
@@ -83,11 +72,10 @@ function renderDropdown(isReadOnly: boolean): string {
   )
 }
 
-export function renderMenuHtml(isReadOnly: boolean): string {
-  const menu = renderHtmlElement(
+export function renderMenuHtml(option: MenuOption): string {
+  return renderHtmlElement(
     'span',
     { class: 'menu-wrapper' },
-    `\n${renderMenuButton()}\n${renderDropdown(isReadOnly)}\n`
+    `\n${renderMenuButton()}\n${renderDropdown(option)}\n`
   )
-  return `${renderSettingsButton()}\n${menu}`
 }

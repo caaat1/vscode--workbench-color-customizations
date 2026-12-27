@@ -1,16 +1,23 @@
-import { DEFAULT_COLOR_VALUE } from '../colorData/default.ts'
+import { writeLeafText } from '../colorData/leaf/text/write.ts'
 import type { LeafColor } from '../colorData/leaf.ts'
+import type { ColorOpacity } from '../colorData/opacity.ts'
+import { readColorOpacity } from '../colorData/opacity/read.ts'
+import { writeSwatchTitle } from '../colorData/swatch/title/write.ts'
 import { renderHtmlElement } from '../html/element/render.ts'
 import { escapeHtml } from '../html/escape.ts'
 import { renderHtmlVoid } from '../html/void/render.ts'
 import { message } from '../message.ts'
 
 import { renderHint, renderNonStandardHint } from './hint.ts'
+import {
+  renderOpacityNoteList,
+  renderOpacitySignList,
+} from './leaf/opacity/render.ts'
 import { renderSliderList } from './leaf/slider/list/render.ts'
 
 const opaqueAlpha = 'ff'
 const transparentAlpha = '80'
-const inputMaxLength = 9
+const hexPattern = /^[\da-f]{8}$/iv
 const {
   page: { row: text },
 } = message
@@ -25,11 +32,12 @@ function readFallbackAlpha({
   return opaqueAlpha
 }
 
-function readValue({ alpha, isDefault, rgb }: LeafColor): string {
-  if (isDefault) {
-    return DEFAULT_COLOR_VALUE
+function writeFieldText(leaf: LeafColor): string {
+  const value = writeLeafText(leaf)
+  if (hexPattern.test(value)) {
+    return `#${value}`
   }
-  return rgb + alpha
+  return value
 }
 
 function readRowClass({ isDefault, isSet }: LeafColor): string {
@@ -42,17 +50,58 @@ function readRowClass({ isDefault, isSet }: LeafColor): string {
   return 'entry leaf unset'
 }
 
-function renderSwatch(leaf: LeafColor): string {
+function writeSwatchStyle(leaf: LeafColor): string | undefined {
   if (leaf.isSet && !leaf.isDefault) {
-    const style = `--swatch-color: #${readValue(leaf)};`
-    return renderHtmlElement('span', { class: 'swatch', style }, '')
+    return `--swatch-color: #${writeLeafText(leaf)};`
   }
-  return renderHtmlElement('span', { class: 'swatch' }, '')
+  return undefined
 }
 
-function renderTransparencyHint({ requiresTransparency }: LeafColor): string {
+function readSwatchKind({
+  isDefault,
+  isSet,
+}: LeafColor): 'default' | 'set' | 'unset' {
+  if (isDefault) {
+    return 'default'
+  }
+  if (isSet) {
+    return 'set'
+  }
+  return 'unset'
+}
+
+function renderSwatch(leaf: LeafColor): string {
+  return renderHtmlElement(
+    'button',
+    {
+      'aria-label': text.label(text.openTitle, leaf.fullKey),
+      class: 'swatch',
+      style: writeSwatchStyle(leaf),
+      tabindex: -1,
+      title: writeSwatchTitle(readSwatchKind(leaf), leaf.alpha),
+      type: 'button',
+    },
+    ''
+  )
+}
+
+function readOpacity(leaf: LeafColor): ColorOpacity | undefined {
+  if (leaf.requiresTransparency) {
+    return readColorOpacity(leaf.alpha)
+  }
+  return undefined
+}
+
+function renderOpacitySign({ requiresTransparency }: LeafColor): string {
   if (requiresTransparency) {
-    return renderHint('transparent', 'ⓘ', text.transparencyHint)
+    return renderOpacitySignList()
+  }
+  return ''
+}
+
+function renderOpacityNote({ requiresTransparency }: LeafColor): string {
+  if (requiresTransparency) {
+    return renderOpacityNoteList()
   }
   return ''
 }
@@ -66,23 +115,23 @@ function renderDeprecationHint({ deprecationMessage }: LeafColor): string {
 
 function renderHintList(leaf: LeafColor): string {
   return [
-    renderTransparencyHint(leaf),
+    renderOpacitySign(leaf),
     renderDeprecationHint(leaf),
     renderNonStandardHint(leaf.isNonStandard),
-    renderHint('hash', '[#]', text.hashHint),
   ].join('')
 }
 
 function renderInput(leaf: LeafColor): string {
   return renderHtmlVoid('input', {
+    'aria-label': leaf.fullKey,
     class: 'rgb-input',
     'data-full-key': leaf.fullKey,
     'data-unset-alpha': readFallbackAlpha(leaf),
-    maxlength: inputMaxLength,
-    placeholder: text.placeholder.hex,
+    placeholder: text.placeholder,
     spellcheck: 'false',
+    title: text.fieldHint,
     type: 'text',
-    value: readValue(leaf),
+    value: writeFieldText(leaf),
   })
 }
 
@@ -94,6 +143,7 @@ function renderButton(
   return renderHtmlElement(
     'button',
     {
+      'aria-label': text.label(title, fullKey),
       class: `${kind}-button`,
       'data-full-key': fullKey,
       title,
@@ -105,10 +155,11 @@ function renderButton(
 
 export function renderLeafRow(leaf: LeafColor): string {
   const { description, fullKey, key } = leaf
+  const slider = renderSliderList(fullKey)
   const name = renderHtmlElement(
     'span',
     { class: 'entry-name leaf', title: description },
-    `${escapeHtml(key)}:`
+    escapeHtml(key)
   )
   const buttonForDefault = renderButton('default', leaf, {
     sign: '↺',
@@ -118,17 +169,33 @@ export function renderLeafRow(leaf: LeafColor): string {
     sign: '✕',
     title: text.removeTitle,
   })
-  const field = renderInput(leaf) + buttonForDefault
+  const head = renderHtmlElement(
+    'span',
+    { class: 'leaf-head' },
+    name + renderHintList(leaf)
+  )
+  const value = renderHtmlElement(
+    'span',
+    { class: 'leaf-value' },
+    [
+      renderSwatch(leaf),
+      renderInput(leaf),
+      buttonForDefault,
+      buttonForRemoval,
+    ].join('')
+  )
   return renderHtmlElement(
     'li',
     {
       class: readRowClass(leaf),
+      'data-opacity': readOpacity(leaf),
       'data-search-text': `${fullKey} ${description ?? ''}`.toLowerCase(),
     },
     `
-  ${renderSwatch(leaf)}${name}${renderHintList(leaf)}${field}
-  ${renderSliderList(readValue(leaf), readFallbackAlpha(leaf))}
-  ${buttonForRemoval}
+  ${head}
+  ${value}
+  ${slider}
+  ${renderOpacityNote(leaf)}
 `
   )
 }

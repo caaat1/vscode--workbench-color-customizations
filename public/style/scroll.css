@@ -34,12 +34,12 @@
 .scroll-button.hidden {
   opacity: 0;
   pointer-events: none;
+  transition-property: opacity, visibility;
+  visibility: hidden;
 }
-.scroll-button:focus,
 .scroll-button:hover {
   background-color: var(
     --vscode-button-secondaryHoverBackground,
     var(--vscode-button-secondaryBackground, oklch(0% 0 0deg / 0))
   );
-  outline-style: none;
 }

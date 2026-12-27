@@ -35,3 +35,26 @@ test('a letter button scrolls to its letter', async ({ page }) => {
   expect(await fixture.readScroll()).toBeLessThan(before)
   expect(fixture.errorList).toEqual([])
 })
+
+for (const { bar, fullKey, top } of [
+  { bar: mastheadBar, fullKey: 'dPrimaryColor', top: 600 },
+  { bar: footerBar, fullKey: 'bPrimaryColor', top: 0 },
+]) {
+  test(`a press held in ${bar} jumps from a focused field`, async ({
+    page,
+  }) => {
+    const fixture = await FixturePage.open(page)
+    await fixture.expandAll()
+    await fixture.scrollTo(top)
+    await fixture.findField(fullKey).click()
+    await page.waitForTimeout(fixtureSettleMs.letterJumpRebuild)
+    const before = await fixture.readScroll()
+    await page
+      .locator(`${bar} .letter-jump-button`)
+      .first()
+      .click({ delay: fixtureSettleMs.letterJumpRebuild })
+    await page.waitForTimeout(fixtureSettleMs.scrollAnimation)
+    expect(await fixture.readScroll()).not.toBe(before)
+    expect(fixture.errorList).toEqual([])
+  })
+}

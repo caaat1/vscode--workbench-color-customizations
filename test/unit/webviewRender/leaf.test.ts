@@ -30,7 +30,7 @@ await test('renderLeafRow: a set leaf renders its hex value and swatch color', (
     makeLeaf({ alpha: 'ff', isSet: true, rgb: 'ff0000' })
   )
   assert.match(html, /class="entry leaf"/v)
-  assert.match(html, /value="ff0000ff"/v)
+  assert.match(html, /value="#ff0000ff"/v)
   assert.match(html, /--swatch-color: #ff0000ff;/v)
 })
 
@@ -44,6 +44,28 @@ await test('renderLeafRow: a leaf set to the default sentinel', () => {
 await test('renderLeafRow: needsTransparency shows the transparency hint', () => {
   const html = renderLeafRow(makeLeaf({ requiresTransparency: true }))
   assert.match(html, /class="hint transparent"/v)
+})
+
+await Promise.all(
+  [
+    { alpha: '', level: 'fine' },
+    { alpha: 'cc', level: 'fine' },
+    { alpha: 'cd', level: 'near' },
+    { alpha: 'fe', level: 'near' },
+    { alpha: 'ff', level: 'full' },
+    { alpha: 'FF', level: 'full' },
+  ].map(async ({ alpha, level }) => {
+    await test(`renderLeafRow: opacity "${alpha}" is ${level}`, () => {
+      const leaf = makeLeaf({ alpha, isSet: true, requiresTransparency: true })
+      const html = renderLeafRow(leaf)
+      assert.ok(html.includes(`data-opacity="${level}"`))
+    })
+  })
+)
+
+await test('renderLeafRow: any other color may be opaque', () => {
+  const html = renderLeafRow(makeLeaf({ alpha: 'ff', isSet: true }))
+  assert.doesNotMatch(html, /data-opacity/v)
 })
 
 await test('renderLeafRow: no transparency hint when not needed', () => {
@@ -88,19 +110,10 @@ await test('renderLeafRow: search text combines the full key and description, lo
   assert.match(html, /data-search-text="editor\.foreground some text"/v)
 })
 
-await test('renderLeafRow: renders exactly four sliders, in R/G/B/A order', () => {
-  const html = renderLeafRow(
-    makeLeaf({ alpha: '80', isSet: true, rgb: '10203f' })
-  )
-  const slider = html.matchAll(
-    /class="slider (?<channel>\w)" max="255" min="0"[^>]* value="(?<value>\d+)"/gv
-  )
-  assert.deepEqual(
-    [...slider].map(
-      ({ groups }) => `${groups?.['channel'] ?? ''}${groups?.['value'] ?? ''}`
-    ),
-    ['r16', 'g32', 'b63', 'a128']
-  )
+await test('renderLeafRow: renders exactly four sliders, each with a number', () => {
+  const html = renderLeafRow(makeLeaf())
+  assert.equal(html.matchAll(/class="slider"/gv).toArray().length, 4)
+  assert.equal(html.matchAll(/class="channel-number"/gv).toArray().length, 4)
 })
 
 await test('renderLeafRow: data-full-key round-trips the exact full dotted key', () => {

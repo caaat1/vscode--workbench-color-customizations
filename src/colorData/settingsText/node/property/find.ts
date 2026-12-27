@@ -4,7 +4,7 @@ export function findPropertyNode(
   node: SettingsNode | undefined,
   key: string
 ): SettingsNode | undefined {
-  return node?.children?.find(
+  return node?.children?.findLast(
     ({ children: part, type }) =>
       type === 'property' && part?.at(0)?.value === key
   )

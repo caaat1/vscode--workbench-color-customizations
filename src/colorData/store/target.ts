@@ -2,6 +2,8 @@ import { Uri, workspace } from 'vscode'
 
 import { palettePath } from '@fibber/hwb-workbench/palette'
 
+import { message } from '../../message.ts'
+
 import { readFileIfPresent } from './file.ts'
 
 type SettingsTarget = Readonly<{
@@ -10,9 +12,14 @@ type SettingsTarget = Readonly<{
   uri: Readonly<Uri>
 }>
 
+const untitledScheme = 'untitled'
+
 function findSettingsTarget(): SettingsTarget | undefined {
   const { workspaceFile, workspaceFolders } = workspace
-  if (workspaceFile?.scheme === 'file') {
+  if (workspaceFile?.scheme === untitledScheme) {
+    return undefined
+  }
+  if (workspaceFile !== undefined) {
     return { folder: undefined, path: ['settings'], uri: workspaceFile }
   }
   const folder = workspaceFolders?.at(0)?.uri
@@ -21,6 +28,13 @@ function findSettingsTarget(): SettingsTarget | undefined {
   }
   const uri = Uri.joinPath(folder, '.vscode', 'settings.json')
   return { folder, path: [], uri }
+}
+
+function readMissingReason(): string {
+  if (workspace.workspaceFile === undefined) {
+    return message.error.folderMissing
+  }
+  return message.error.workspaceUntitled
 }
 
 async function findPalette(): Promise<string | undefined> {
@@ -35,5 +49,5 @@ async function findPalette(): Promise<string | undefined> {
   return palettePath
 }
 
-export { findPalette, findSettingsTarget }
+export { findPalette, findSettingsTarget, readMissingReason }
 export type { SettingsTarget }

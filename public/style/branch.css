@@ -1,19 +1,11 @@
-.entry-name.branch[title] {
-  cursor: help;
-}
-.entry.branch {
-  padding-left: calc(var(--padding-left--base) + var(--swatch-displacement));
-}
 .branch-details > summary::before {
   left: var(--padding-left--base);
 }
 .clickable {
   cursor: pointer;
 }
-.clickable:focus,
 .clickable:hover {
   color: var(--vscode-textLink-activeForeground);
-  outline-style: none;
 }
 .branch-details > ul {
   margin-left: var(--branch-indent);

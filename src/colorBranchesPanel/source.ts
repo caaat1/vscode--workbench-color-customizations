@@ -6,10 +6,12 @@ import {
   importColorDataFromClipboard,
 } from '../colorData/store/clipboard.ts'
 import {
-  findReadOnlyPalette,
+  findInheritedColor,
+  findReadOnlyReason,
   loadColorData,
   saveColorData,
 } from '../colorData/store.ts'
+import { readRecord } from '../record/read.ts'
 import type { ExtensionHost } from '../extension/host.ts'
 
 type SourceHost = Pick<ExtensionHost, 'extensionUri'>
@@ -23,7 +25,7 @@ export class ColorBranchesSource {
 
   #lastSave: Promise<undefined> | undefined
 
-  #palette: string | undefined
+  #readOnlyReason: string | undefined
 
   #value: unknown
 
@@ -31,8 +33,8 @@ export class ColorBranchesSource {
     this.#host = host
   }
 
-  public get palette(): string | undefined {
-    return this.#palette
+  public get readOnlyReason(): string | undefined {
+    return this.#readOnlyReason
   }
 
   public get value(): unknown {
@@ -59,16 +61,21 @@ export class ColorBranchesSource {
   }
 
   public async load(): Promise<undefined> {
-    const [value, palette] = await Promise.all([
+    const [value, reason] = await Promise.all([
       loadColorData(this.#host),
-      findReadOnlyPalette(),
+      findReadOnlyReason(),
     ])
     this.#value = value
-    this.#palette = palette
+    this.#readOnlyReason = reason
   }
 
-  public async remove(fullKey: string): Promise<undefined> {
+  public async remove(fullKey: string): Promise<string | undefined> {
+    const inherited = findInheritedColor(fullKey)
     await this.#save((source) => withRemovedLeaf(source, fullKey))
+    if (inherited !== undefined) {
+      this.#value = { ...readRecord(this.#value), [fullKey]: inherited }
+    }
+    return inherited
   }
 
   async #save(change: SourceChange): Promise<undefined> {
@@ -85,7 +92,7 @@ export class ColorBranchesSource {
   ): Promise<undefined> {
     await wait()
     const next = change(this.#value)
-    await saveColorData(this.#host, { next, previous: this.#value })
+    await saveColorData({ next, previous: this.#value })
     this.#value = next
   }
 }

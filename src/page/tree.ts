@@ -12,6 +12,7 @@ const secondSelector = '#toggle-button-2'
 const {
   page: { tree: text },
 } = message
+const { previousTitle } = text
 
 type PageTreeEnd = Exclude<PageTreeState, 'partial'>
 
@@ -34,6 +35,20 @@ export class PageTree {
   )
 
   #remembered: ReadonlySet<PageDisclosure> | undefined
+
+  public refresh(): undefined {
+    const state = readPageTreeState(this.#branch)
+    this.#showButton(firstSelector, {
+      isRecalling: state === 'collapsed',
+      otherwise: text.collapseAll,
+      recalling: text.expandToPrevious,
+    })
+    this.#showButton(secondSelector, {
+      isRecalling: state === 'expanded',
+      otherwise: text.expandAll,
+      recalling: text.collapseToPrevious,
+    })
+  }
 
   public watch(): undefined {
     for (const each of this.#branch) {
@@ -59,20 +74,10 @@ export class PageTree {
   }
 
   #settle(): undefined {
-    const state = readPageTreeState(this.#branch)
-    if (state === 'partial') {
+    if (readPageTreeState(this.#branch) === 'partial') {
       this.#remembered = new Set(this.#branch.filter(({ isOpen }) => isOpen))
     }
-    this.#showButton(firstSelector, {
-      isRecalling: state === 'collapsed',
-      otherwise: text.collapseAll,
-      recalling: text.expandPartially,
-    })
-    this.#showButton(secondSelector, {
-      isRecalling: state === 'expanded',
-      otherwise: text.expandAll,
-      recalling: text.collapsePartially,
-    })
+    this.refresh()
   }
 
   #showAll(isOpen: boolean): undefined {
@@ -87,8 +92,10 @@ export class PageTree {
   ): undefined {
     for (const button of listPageElement(selector, HTMLButtonElement)) {
       button.textContent = otherwise
+      button.title = ''
       if (isRecalling) {
         button.textContent = recalling
+        button.title = previousTitle
       }
       button.classList.toggle(
         'hidden',

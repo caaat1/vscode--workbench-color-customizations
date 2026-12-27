@@ -2,30 +2,30 @@
 
 ## files · entries · lines · bytes
 
-| unit                           | with tests | trend | without tests | trend |
-| ------------------------------ | ---------: | ----: | ------------: | ----: |
-| byte                           |    126,794 |  −8 ▼ |       126,794 |  −8 ▼ |
-| byte allocated (nominal 4 KiB) |    528,384 |       |       528,384 |       |
-| line                           |      4,554 |       |         4,554 |       |
-| file                           |        126 |       |           126 |       |
-| entry                          |        195 |       |           195 |       |
+| unit                           | with tests |  trend | without tests |  trend |
+| ------------------------------ | ---------: | -----: | ------------: | -----: |
+| byte                           |    160,766 | +107 ▲ |       160,766 | +107 ▲ |
+| byte allocated (nominal 4 KiB) |    671,744 |        |       671,744 |        |
+| line                           |      5,796 |   +2 ▲ |         5,796 |   +2 ▲ |
+| file                           |        157 |        |           157 |        |
+| entry                          |        245 |        |           245 |        |
 
 ## bytes / file
 
 | ratio        | with tests | trend | without tests | trend |
 | ------------ | ---------: | ----: | ------------: | ----: |
-| byte / file  |      1,006 |       |         1,006 |       |
-| byte / entry |        650 |       |           650 |       |
+| byte / file  |      1,024 |  +1 ▲ |         1,024 |  +1 ▲ |
+| byte / entry |        656 |       |           656 |       |
 
 ## lines / file
 
-| ratio        | with tests | trend | without tests | trend |
-| ------------ | ---------: | ----: | ------------: | ----: |
-| line / file  |       36.1 |       |          36.1 |       |
-| line / entry |       23.4 |       |          23.4 |       |
+| ratio        | with tests |  trend | without tests |  trend |
+| ------------ | ---------: | -----: | ------------: | -----: |
+| line / file  |       36.9 |        |          36.9 |        |
+| line / entry |       23.7 | +0.1 ▲ |          23.7 | +0.1 ▲ |
 
 ## bytes / line
 
 | ratio       | with tests | trend | without tests | trend |
 | ----------- | ---------: | ----: | ------------: | ----: |
-| byte / line |       27.8 |       |          27.8 |       |
+| byte / line |       27.7 |       |          27.7 |       |

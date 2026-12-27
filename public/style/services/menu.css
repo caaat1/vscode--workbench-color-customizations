@@ -31,17 +31,12 @@
   transition-duration: 0.1s;
   transition-property: opacity;
   transition-timing-function: ease-out;
-  z-index: calc(var(--z-index--max) - 1);
 }
 .menu-dropdown.hidden {
   opacity: 0;
   pointer-events: none;
-}
-.menu-dropdown.flip-down {
-  bottom: auto;
-  margin-bottom: 0;
-  margin-top: 0.4em;
-  top: 100%;
+  transition-property: opacity, visibility;
+  visibility: hidden;
 }
 .menu-item {
   align-items: center;
@@ -59,10 +54,8 @@
   white-space: nowrap;
   width: 100%;
 }
-.menu-item:focus,
 .menu-item:hover {
   background-color: var(--vscode-list-hoverBackground, oklch(0% 0 0deg / 0.1));
-  outline-style: none;
 }
 .menu-item-icon {
   color: var(--muted-foreground);

@@ -3,15 +3,19 @@ import { requirePageElement } from './element/require.ts'
 import { PageLetterBar } from './letter/bar.ts'
 import type { PageLetterGroup } from './letter/group.ts'
 import { listPageLetterGroup } from './letter/group/list.ts'
+import { PagePress } from './press.ts'
 import { PageScrollGlide } from './scroll/glide.ts'
 import { PageScrollNav } from './scroll/nav.ts'
+import { PageScrollReveal } from './scroll/reveal.ts'
 
 const settleMs = 50
 
 export class PageScroll {
+  readonly #content = requirePageElement('.content', HTMLElement)
+
   readonly #footer = requirePageElement('.services', HTMLElement)
 
-  readonly #glide = new PageScrollGlide(() => {
+  readonly #glide = new PageScrollGlide(this.#content, () => {
     this.#renderLetter()
   })
 
@@ -21,7 +25,14 @@ export class PageScroll {
 
   readonly #letter = this.#listLetterBar()
 
-  readonly #nav = new PageScrollNav(this.#glide)
+  readonly #nav = new PageScrollNav(this.#content, this.#glide)
+
+  readonly #press = new PagePress(() => {
+    this.#update()
+    this.#reveal.release()
+  })
+
+  readonly #reveal = new PageScrollReveal(this.#press)
 
   #timer: number | undefined
 
@@ -34,6 +45,8 @@ export class PageScroll {
     }
     this.#renderLetter()
     this.#nav.place()
+    this.#press.watch()
+    this.#reveal.watch()
     this.#watchSize()
   }
 
@@ -41,8 +54,8 @@ export class PageScroll {
     this.#glide.start(
       () =>
         summary.getBoundingClientRect().top +
-        window.scrollY -
-        this.#masthead.getBoundingClientRect().height
+        this.#content.scrollTop -
+        this.#content.getBoundingClientRect().top
     )
   }
 
@@ -74,8 +87,10 @@ export class PageScroll {
   }
 
   #renderLetter(): undefined {
-    for (const each of this.#letter) {
-      each.render()
+    if (!this.#press.isHeld) {
+      for (const each of this.#letter) {
+        each.render()
+      }
     }
   }
 
@@ -94,7 +109,8 @@ export class PageScroll {
   #watchSize(): undefined {
     const update = this.#update.bind(this)
     const observer = new ResizeObserver(update)
-    observer.observe(document.documentElement)
-    window.addEventListener('scroll', update, { passive: true })
+    observer.observe(this.#content)
+    observer.observe(requirePageElement('#property-list', HTMLElement))
+    this.#content.addEventListener('scroll', update, { passive: true })
   }
 }

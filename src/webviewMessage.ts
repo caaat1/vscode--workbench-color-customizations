@@ -1,4 +1,9 @@
+import type { SettingChoice } from './colorData/setting/choice.ts'
+import { isSettingChoice } from './colorData/setting/choice/is.ts'
 import { isRecord } from './record/is.ts'
+
+type SettingChosenMessage = Readonly<{ command: 'settingChosen' }> &
+  SettingChoice
 
 type LeafEditedMessage = Readonly<{
   command: 'leafEdited'
@@ -38,6 +43,7 @@ export type WebviewMessage =
   | ImportRequestedMessage
   | LeafEditedMessage
   | LeafRemovedMessage
+  | SettingChosenMessage
   | SettingsRequestedMessage
 
 export function isWebviewMessage(value: unknown): value is WebviewMessage {
@@ -51,8 +57,8 @@ export function isWebviewMessage(value: unknown): value is WebviewMessage {
   if (command === 'leafRemoved') {
     return typeof fullKey === 'string'
   }
-  if (typeof command !== 'string') {
-    return false
+  if (command === 'settingChosen') {
+    return isSettingChoice(value)
   }
   return [
     'aboutRequested',
@@ -60,5 +66,5 @@ export function isWebviewMessage(value: unknown): value is WebviewMessage {
     'helpRequested',
     'importRequested',
     'settingsRequested',
-  ].includes(command)
+  ].some((each) => each === command)
 }

@@ -1,3 +1,5 @@
+import { createScanner } from 'jsonc-parser'
+
 import { message } from '../message.ts'
 import type { UnknownRecord } from '../record.ts'
 
@@ -80,25 +82,44 @@ function setValue(text: string, target: SettingsValue): string {
   )
 }
 
+function findProperty(
+  text: string,
+  path: readonly string[],
+  key: string
+): SettingsNode | undefined {
+  let node: SettingsNode | undefined = parseSettingsNode(text)
+  for (const segment of path) {
+    node = findPropertyNode(node, segment)?.children?.at(1)
+  }
+  return findPropertyNode(node, key)
+}
+
 function removeValue(
   text: string,
   path: readonly string[],
   key: string
 ): string {
-  let node: SettingsNode | undefined = parseSettingsNode(text)
-  for (const segment of path) {
-    node = findPropertyNode(node, segment)?.children?.at(1)
+  let left = text
+  let property = findProperty(left, path, key)
+  while (property !== undefined) {
+    left = removeProperty(left, property)
+    property = findProperty(left, path, key)
   }
-  const property = findPropertyNode(node, key)
-  if (property === undefined) {
-    return text
-  }
-  return removeProperty(text, property)
+  return left
+}
+
+function isBlank(text: string): boolean {
+  const scanner = createScanner(text, true)
+  scanner.scan()
+  return scanner.getTokenOffset() === text.length
 }
 
 function fillEmpty(text: string): string {
   if (text.trim() === '') {
     return '{}\n'
+  }
+  if (isBlank(text)) {
+    return `${text.trimEnd()}\n{}\n`
   }
   return text
 }
@@ -108,6 +129,9 @@ export function writeColorEdits({
   path,
   text,
 }: SettingsTextOptions): string {
+  if (edits.every(({ value }) => value === undefined) && isBlank(text)) {
+    return text
+  }
   let written = fillEmpty(text)
   for (const { key, value } of edits) {
     if (value === undefined) {

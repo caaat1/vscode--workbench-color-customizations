@@ -5,15 +5,16 @@
   border-top-color: var(--widget-border);
   border-top-style: solid;
   border-top-width: var(--border-width);
-  bottom: 0;
   display: flex;
   flex-direction: column;
+  flex-shrink: 0;
   padding-bottom: var(--padding--vertical);
   padding-left: var(--padding--horizontal);
   padding-right: var(--padding--horizontal);
   padding-top: var(--padding--vertical);
-  position: sticky;
+  position: relative;
   row-gap: 0.4em;
+  z-index: calc(var(--z-index--max) - 1);
 }
 .services-controls {
   align-items: flex-start;
@@ -72,10 +73,8 @@
 .search-clear.hidden {
   display: none;
 }
-.search-clear:focus,
 .search-clear:hover {
   color: var(--vscode-foreground);
-  outline-style: none;
 }
 .search-result-count {
   color: var(--muted-foreground);
@@ -86,7 +85,19 @@
 .search-result-count.hidden {
   display: none;
 }
-.representation-picker select {
+.setting-picker {
+  align-items: center;
+  column-gap: 1em;
+  display: flex;
+  font-size: smaller;
+  justify-content: space-between;
+  padding-bottom: 0.3em;
+  padding-left: 0.75em;
+  padding-right: 0.75em;
+  padding-top: 0.3em;
+  white-space: nowrap;
+}
+.setting-picker select {
   background-color: var(
     --vscode-dropdown-background,
     var(--vscode-input-background)
@@ -99,8 +110,6 @@
   border-style: solid;
   border-width: var(--border-width);
   color: var(--vscode-dropdown-foreground, var(--vscode-input-foreground));
-  font-variant-caps: small-caps;
-  margin-left: 0.3em;
 }
 .search-wrapper {
   flex-grow: 1;

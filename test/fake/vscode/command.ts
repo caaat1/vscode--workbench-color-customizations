@@ -1,10 +1,15 @@
 import type { FakeDisposable } from './disposable.ts'
 import { FakeState } from './state.ts'
 
-export function registerCommand(
+async function executeCommand(
   id: string,
-  run: () => unknown
-): FakeDisposable {
+  ...argument: readonly string[]
+): Promise<undefined> {
+  await Promise.resolve()
+  FakeState.current.executedList.push([id, ...argument])
+}
+
+function registerCommand(id: string, run: () => unknown): FakeDisposable {
   const {
     current: { commandMap },
   } = FakeState
@@ -15,3 +20,5 @@ export function registerCommand(
     },
   }
 }
+
+export { executeCommand, registerCommand }

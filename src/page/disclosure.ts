@@ -1,4 +1,5 @@
 import { pageDisclosureMs } from './disclosure/duration.ts'
+import { readPageMotionDuration } from './motion/duration/read.ts'
 import { requirePageElement } from './element/require.ts'
 
 export class PageDisclosure {
@@ -50,14 +51,15 @@ export class PageDisclosure {
   }
 
   #move(from: number, to: number, finish?: () => undefined): undefined {
+    const duration = readPageMotionDuration(pageDisclosureMs)
     this.#animation = this.#content.animate(
       [{ height: `${String(from)}px` }, { height: `${String(to)}px` }],
-      { duration: pageDisclosureMs, easing: 'ease-out', fill: 'forwards' }
+      { duration, easing: 'ease-out', fill: 'forwards' }
     )
     this.#timer = setTimeout(() => {
       this.#rest()
       finish?.()
-    }, pageDisclosureMs)
+    }, duration)
   }
 
   #open(): undefined {

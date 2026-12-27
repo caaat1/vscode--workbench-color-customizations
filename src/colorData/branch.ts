@@ -39,12 +39,11 @@ function readValueMap(source: unknown): KnownColor['value'] {
 
 function createBranch(
   path: readonly string[],
-  { hasNonStandard, isSet }: Pick<TierBranch, 'hasNonStandard' | 'isSet'>
+  { hasNonStandard }: Pick<TierBranch, 'hasNonStandard'>
 ): TierBranch {
   const hint = readBranchHint(path.join('.'))
   return {
     hasNonStandard,
-    isSet,
     segment: path.at(-1) ?? '',
     ...(hint !== undefined && { hint }),
   }
@@ -71,7 +70,6 @@ function getTierContents(
       .map(([segment, inner]) =>
         createBranch([...path, segment], {
           hasNonStandard: inner.some((key) => !known.entry.has(prefix + key)),
-          isSet: inner.some((key) => known.value.has(prefix + key)),
         })
       ),
     leafList: keyList

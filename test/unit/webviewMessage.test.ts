@@ -34,6 +34,17 @@ await test('isWebviewMessage: rejects leafEdited with a non-string hex', () => {
   )
 })
 
+await test('isWebviewMessage: a chosen setting must be known', () => {
+  const command = 'settingChosen'
+  const mode = { command, key: 'commitMode' }
+  const colorModel = { command, key: 'colorModel' }
+  assert.ok(isWebviewMessage({ ...mode, value: 'onBlurOrEnter' }))
+  assert.ok(isWebviewMessage({ ...colorModel, value: 'hsl' }))
+  assert.equal(isWebviewMessage({ ...mode, value: 'hsl' }), false)
+  assert.equal(isWebviewMessage(colorModel), false)
+  assert.equal(isWebviewMessage({ command, key: 'other', value: 1 }), false)
+})
+
 await test('isWebviewMessage: accepts a valid leafRemoved message', () => {
   assert.equal(
     isWebviewMessage({

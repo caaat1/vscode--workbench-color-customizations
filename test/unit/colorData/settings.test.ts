@@ -7,6 +7,7 @@ import {
   getDataSourceMode,
   getImmediateDebounceMs,
 } from '../../../src/colorData/settings.ts'
+import packageJson from '../../../package.json' with { type: 'json' }
 import { fake } from '../../fake/vscode/control.ts'
 
 const defaultMs = 300
@@ -18,12 +19,20 @@ afterEach(() => {
   fake.reset()
 })
 
-await test('the data source is mock unless live is set', () => {
-  assert.equal(getDataSourceMode(), 'mock')
-  fake.setSetting({ key: 'dataSource', value: 'live' })
+await test('the data source is live unless mock is set', () => {
   assert.equal(getDataSourceMode(), 'live')
-  fake.setSetting({ key: 'dataSource', value: 'garbage' })
+  fake.setSetting({ key: 'dataSource', value: 'mock' })
   assert.equal(getDataSourceMode(), 'mock')
+  fake.setSetting({ key: 'dataSource', value: 'garbage' })
+  assert.equal(getDataSourceMode(), 'live')
+})
+
+await test('the manifest offers the same default data source', () => {
+  const { contributes } = packageJson
+  const { configuration } = contributes
+  const { properties } = configuration
+  const { 'workbench-color-customizations.dataSource': source } = properties
+  assert.equal(source.default, getDataSourceMode())
 })
 
 await test('the commit mode is immediate unless onBlurOrEnter is set', () => {

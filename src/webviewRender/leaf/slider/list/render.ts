@@ -1,32 +1,43 @@
 import { renderHtmlElement } from '../../../../html/element/render.ts'
 import { renderHtmlVoid } from '../../../../html/void/render.ts'
 
-const channelList = ['R', 'G', 'B', 'A']
-const hexPattern = /^[\da-f]{8}$/iv
-const maxByte = 255
+const pairCount = 2
 
-function readHex(value: string, fallbackAlpha: string): string {
-  if (hexPattern.test(value)) {
-    return value
-  }
-  return `000000${fallbackAlpha}`
-}
-
-function renderSlider(channel: string, byte: string): string {
+function renderChannel(): string {
+  const number = renderHtmlVoid('input', {
+    class: 'channel-number',
+    min: 0,
+    type: 'number',
+  })
+  const unit = renderHtmlElement('span', { class: 'channel-unit' }, '')
   const slider = renderHtmlVoid('input', {
-    class: `slider ${channel.toLowerCase()}`,
-    max: maxByte,
+    class: 'slider',
     min: 0,
     type: 'range',
-    value: Number(`0x${byte}`),
   })
-  return renderHtmlElement('label', {}, channel + slider)
+  return renderHtmlElement(
+    'span',
+    { class: 'channel' },
+    [
+      renderHtmlElement('span', { class: 'channel-letter' }, ''),
+      renderHtmlElement('span', { class: 'channel-value' }, number + unit),
+      slider,
+    ].join('')
+  )
 }
 
-export function renderSliderList(value: string, fallbackAlpha: string): string {
-  const byteList = readHex(value, fallbackAlpha).match(/[\da-f]{2}/giv) ?? []
-  const slider = channelList
-    .map((channel, index) => renderSlider(channel, byteList.at(index) ?? ''))
-    .join('\n    ')
-  return renderHtmlElement('span', { class: 'sliders' }, `\n    ${slider}\n  `)
+function renderPair(): string {
+  return renderHtmlElement(
+    'span',
+    { class: 'channel-pair' },
+    renderChannel() + renderChannel()
+  )
+}
+
+export function renderSliderList(label: string): string {
+  return renderHtmlElement(
+    'span',
+    { 'aria-label': label, class: 'sliders', role: 'group' },
+    `\n    ${renderPair().repeat(pairCount)}\n  `
+  )
 }

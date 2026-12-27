@@ -5,6 +5,8 @@ import { compareText } from '../../../text/compare.ts'
 const folderName = '.workbench-color-customization-backup'
 const rollingLimit = 3
 const genesisPrefix = 'genesis-'
+const ignoreName = '.gitignore'
+const ignoreText = '*\n'
 
 function writeTimestamp(): string {
   const now = new Date()
@@ -31,12 +33,21 @@ async function writeGenesis(
   }
 }
 
+async function writeIgnore(folder: Readonly<Uri>): Promise<undefined> {
+  await workspace.fs.writeFile(
+    Uri.joinPath(folder, ignoreName),
+    Buffer.from(ignoreText, 'utf8')
+  )
+}
+
 async function removeExcess(folder: Readonly<Uri>): Promise<undefined> {
   const entry = await workspace.fs.readDirectory(folder)
   const rolling = entry
     .filter(
       ([name, type]) =>
-        type === FileType.File && !name.startsWith(genesisPrefix)
+        type === FileType.File &&
+        name !== ignoreName &&
+        !name.startsWith(genesisPrefix)
     )
     .map(([name]) => name)
     .toSorted(compareText)
@@ -52,6 +63,7 @@ export async function writeBackup(
 ): Promise<undefined> {
   const folder = Uri.joinPath(settingsUri, '..', folderName)
   await workspace.fs.createDirectory(folder)
+  await writeIgnore(folder)
   await writeGenesis(settingsUri, folder)
   await copyTo(settingsUri, Uri.joinPath(folder, `${writeTimestamp()}.json`))
   await removeExcess(folder)

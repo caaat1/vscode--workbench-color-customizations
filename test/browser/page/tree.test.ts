@@ -32,7 +32,8 @@ test('a partly open tree is remembered and given back', async ({ page }) => {
     await page.waitForTimeout(fixtureSettleMs.bulkToggle)
     const count = await page.locator('details').count()
     expect(await fixture.countOpen()).toBe(count)
-    await expect(second).toHaveText(text.collapsePartially)
+    await expect(second).toHaveText(text.collapseToPrevious)
+    await expect(second).toHaveAttribute('title', text.previousTitle)
     await second.click()
     await page.waitForTimeout(fixtureSettleMs.bulkToggle)
     expect(await fixture.countOpen()).toBe(1)
@@ -41,7 +42,7 @@ test('a partly open tree is remembered and given back', async ({ page }) => {
     await first.click()
     await page.waitForTimeout(fixtureSettleMs.bulkToggle)
     expect(await fixture.countOpen()).toBe(0)
-    await expect(first).toHaveText(text.expandPartially)
+    await expect(first).toHaveText(text.expandToPrevious)
     await first.click()
     await page.waitForTimeout(fixtureSettleMs.bulkToggle)
     expect(await fixture.countOpen()).toBe(1)
@@ -68,5 +69,20 @@ test('an empty page opens without errors', async ({ page }) => {
   const fixture = await FixturePage.open(page, { registry: [], source: {} })
   await expect(page.locator('#loading-veil')).toHaveClass(/hidden/v)
   await expect(page.locator('#toggle-button-1')).toHaveCount(0)
+  expect(fixture.errorList).toEqual([])
+})
+
+test('letters and groups tell what is in them', async ({ page }) => {
+  const fixture = await FixturePage.open(page)
+  const letter = page.locator('.letter-group > summary').first()
+  await expect(letter).toHaveAttribute(
+    'title',
+    'aPrimaryColor\naSecondaryColor'
+  )
+  const group = page.locator('.branch-details > summary').first()
+  await expect(group).toHaveAttribute(
+    'title',
+    'background\nforeground\nlineHighlight.'
+  )
   expect(fixture.errorList).toEqual([])
 })
