@@ -1,0 +1,16 @@
+{
+  "test": {
+    "byte": 0,
+    "byteAllocated": 0,
+    "directory": 0,
+    "file": 0,
+    "line": 0
+  },
+  "total": {
+    "byte": 160659,
+    "byteAllocated": 671744,
+    "directory": 88,
+    "file": 157,
+    "line": 5794
+  }
+}

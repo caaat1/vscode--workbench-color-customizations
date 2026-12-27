@@ -692,6 +692,8 @@ const raw = [
     },
   },
   {
+    commit:
+      "da536d1 Keep the footer at the bottom, and enlarge the icon's knob",
     label: '12/27 16:41',
     withTest: {
       bytePerEntry: 650,
@@ -716,6 +718,33 @@ const raw = [
       file: 156,
       line: 5710,
       linePerFile: 36.6,
+    },
+  },
+  {
+    label: '12/27 17:05',
+    withTest: {
+      bytePerEntry: 656,
+      entry: 245,
+      linePerEntry: 23.6,
+      byteAllocated: 671744,
+      byte: 160659,
+      bytePerFile: 1023,
+      bytePerLine: 27.7,
+      file: 157,
+      line: 5794,
+      linePerFile: 36.9,
+    },
+    withoutTest: {
+      bytePerEntry: 656,
+      entry: 245,
+      linePerEntry: 23.6,
+      byteAllocated: 671744,
+      byte: 160659,
+      bytePerFile: 1023,
+      bytePerLine: 27.7,
+      file: 157,
+      line: 5794,
+      linePerFile: 36.9,
     },
   },
 ]

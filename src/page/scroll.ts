@@ -6,6 +6,7 @@ import { listPageLetterGroup } from './letter/group/list.ts'
 import { PagePress } from './press.ts'
 import { PageScrollGlide } from './scroll/glide.ts'
 import { PageScrollNav } from './scroll/nav.ts'
+import { PageScrollReveal } from './scroll/reveal.ts'
 
 const settleMs = 50
 
@@ -26,6 +27,12 @@ export class PageScroll {
 
   readonly #press = new PagePress(() => {
     this.#update()
+    this.#reveal.release()
+  })
+
+  readonly #reveal = new PageScrollReveal({
+    glide: this.#glide,
+    press: this.#press,
   })
 
   #timer: number | undefined
@@ -40,6 +47,7 @@ export class PageScroll {
     this.#renderLetter()
     this.#nav.place()
     this.#press.watch()
+    this.#reveal.watch()
     this.#watchSize()
   }
 
