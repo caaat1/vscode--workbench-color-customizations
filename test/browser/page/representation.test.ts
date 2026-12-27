@@ -8,7 +8,7 @@ test('another representation rewrites every field', async ({ page }) => {
   const fixture = await FixturePage.open(page)
   await fixture.expandAll()
   const field = fixture.findField('aPrimaryColor')
-  await expect(field).toHaveValue('ff0000ff')
+  await expect(field).toHaveValue('#ff0000ff')
 
   await test.step('there and back', async () => {
     await page.selectOption(selectId, 'rgb')
@@ -16,7 +16,7 @@ test('another representation rewrites every field', async ({ page }) => {
     await page.selectOption(selectId, 'hsl')
     await expect(field).toHaveValue('hsl(0, 100%, 50%)')
     await page.selectOption(selectId, 'hex')
-    await expect(field).toHaveValue('ff0000ff')
+    await expect(field).toHaveValue('#ff0000ff')
   })
   expect(fixture.errorList).toEqual([])
 })

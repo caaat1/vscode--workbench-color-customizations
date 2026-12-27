@@ -7,14 +7,12 @@ import { findPageSearchRange } from './range/find.ts'
 
 type PageSearchScope = Readonly<{ path: string; query: string }>
 
-const leafEnd = /:$/v
-
 function nameItem(
   item: HTMLElement,
   { path: parent, query }: PageSearchScope
 ): PageSearchScope {
   const name = requirePageElement('.entry-name', HTMLElement, item)
-  const path = parent + name.textContent.replace(leafEnd, '')
+  const path = parent + name.textContent
   markPageSearch(
     name,
     findPageSearchRange({ path, start: parent.length }, query)

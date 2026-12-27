@@ -2,7 +2,22 @@
   cursor: help;
 }
 .entry.leaf {
-  padding-left: var(--padding-left--base);
+  align-items: center;
+  column-gap: 0.5em;
+  display: flex;
+  flex-wrap: wrap;
+  row-gap: 0.25em;
+}
+.leaf-head {
+  flex-basis: 14em;
+  flex-grow: 0;
+  flex-shrink: 0;
+  overflow-wrap: anywhere;
+}
+.leaf-value {
+  align-items: center;
+  column-gap: 0.4em;
+  display: inline-flex;
 }
 .entry.leaf.search-description-match {
   background-color: color-mix(
@@ -15,14 +30,6 @@
   --hint-deprecation-gap-right: 0.2em;
   color: var(--warning-color);
   margin-right: var(--hint-deprecation-gap-right);
-}
-.hint.hash {
-  --hint-hash-gap-right: 0;
-  color: var(--muted-foreground);
-  margin-right: var(--hint-hash-gap-right);
-}
-.hint.hash.hidden {
-  display: none;
 }
 .hint.transparent {
   --hint-transparent-gap-right: 0.2em;
@@ -49,7 +56,7 @@
   transition-timing-function: ease-out;
 }
 body[data-representation='hex'] .rgb-input {
-  width: 10ch;
+  width: 9.5ch;
 }
 body[data-representation='rgb'] .rgb-input {
   width: 27ch;
@@ -85,7 +92,6 @@ body[data-representation='hsl'] .rgb-input {
   cursor: pointer;
   font-size: smaller;
   line-height: 1;
-  margin-left: 0.3em;
   padding-bottom: var(--default-button-padding-vertical);
   padding-left: var(--default-button-padding-horizontal);
   padding-right: var(--default-button-padding-horizontal);
@@ -110,6 +116,7 @@ body[data-representation='hsl'] .rgb-input {
   color: var(--warning-color);
 }
 .swatch {
+  background-color: oklch(0% 0 0deg / 0);
   border-color: var(--widget-border);
   border-radius: var(--border-radius);
   border-style: solid;
@@ -117,10 +124,15 @@ body[data-representation='hsl'] .rgb-input {
   box-shadow:
     0 0 0 var(--base-unit) oklch(100% 0 0deg / 0.5),
     0 0 0 calc(var(--base-unit) * 2) oklch(0% 0 0deg / 0.6);
+  box-sizing: content-box;
+  cursor: pointer;
   display: inline-block;
+  flex-shrink: 0;
   height: var(--swatch-size);
-  margin-right: var(--swatch-gap);
-  vertical-align: middle;
+  padding-bottom: 0;
+  padding-left: 0;
+  padding-right: 0;
+  padding-top: 0;
   width: var(--swatch-size);
 }
 .entry:not(.unset, .default) .swatch {
@@ -222,6 +234,12 @@ body[data-representation='hsl'] .rgb-input {
 }
 li:focus-within > .sliders {
   display: inline-flex;
+}
+
+@media (width <= 36em) {
+  .leaf-head {
+    flex-basis: 100%;
+  }
 }
 
 @keyframes rgb-input-shake {

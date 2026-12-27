@@ -16,7 +16,7 @@ test('a read-only page shows every color and edits none', async ({ page }) => {
 
   await test.step('the row is locked', async () => {
     const row = fixture.findRow('aPrimaryColor')
-    await expect(field).toHaveValue('ff0000ff')
+    await expect(field).toHaveValue('#ff0000ff')
     await expect(field).not.toBeEditable()
     await field.click()
     await expect(row.locator('.slider').first()).toBeDisabled()

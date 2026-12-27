@@ -1,9 +1,6 @@
 .entry-name.branch[title] {
   cursor: help;
 }
-.entry.branch {
-  padding-left: calc(var(--padding-left--base) + var(--swatch-displacement));
-}
 .branch-details > summary::before {
   left: var(--padding-left--base);
 }

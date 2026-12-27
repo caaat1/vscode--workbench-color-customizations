@@ -15,8 +15,6 @@ const blackRgb = '000000'
 export class PageRowField {
   #exact: PageRowExact | undefined
 
-  readonly #hashHint: HTMLElement
-
   readonly #input: HTMLInputElement
 
   readonly #item: HTMLElement
@@ -29,7 +27,6 @@ export class PageRowField {
 
   public constructor(item: HTMLElement) {
     this.#item = item
-    this.#hashHint = requirePageElement('.hint.hash', HTMLElement, item)
     this.#input = requirePageElement('.rgb-input', HTMLInputElement, item)
     this.#slider = listPageElement('.slider', HTMLInputElement, item)
     this.#swatch = requirePageElement('.swatch', HTMLElement, item)
@@ -79,7 +76,6 @@ export class PageRowField {
     representation: PageColorRepresentation
   ): undefined {
     this.#representation = representation
-    this.#hashHint.classList.toggle('hidden', representation !== 'hex')
     this.#input.placeholder = readPageRowPlaceholder(representation)
     if (document.activeElement !== this.#input) {
       this.format()

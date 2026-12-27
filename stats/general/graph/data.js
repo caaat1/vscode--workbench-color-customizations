@@ -183,6 +183,7 @@ const raw = [
     },
   },
   {
+    commit: "31b8c89 Edit the workspace's own colors by default",
     label: '12/27 13:14',
     withTest: {
       bytePerEntry: 659,
@@ -207,6 +208,33 @@ const raw = [
       file: 133,
       line: 4882,
       linePerFile: 36.7,
+    },
+  },
+  {
+    label: '12/27 13:20',
+    withTest: {
+      bytePerEntry: 660,
+      entry: 206,
+      linePerEntry: 23.8,
+      byteAllocated: 557056,
+      byte: 135986,
+      bytePerFile: 1022,
+      bytePerLine: 27.7,
+      file: 133,
+      line: 4903,
+      linePerFile: 36.9,
+    },
+    withoutTest: {
+      bytePerEntry: 660,
+      entry: 206,
+      linePerEntry: 23.8,
+      byteAllocated: 557056,
+      byte: 135986,
+      bytePerFile: 1022,
+      bytePerLine: 27.7,
+      file: 133,
+      line: 4903,
+      linePerFile: 36.9,
     },
   },
 ]

@@ -38,7 +38,7 @@ export function formatPageColor(
   representation: PageColorRepresentation
 ): string {
   if (representation === 'hex') {
-    return hex
+    return `#${hex}`
   }
   const rgb: PageColorTriple = [
     readPageColorByte(hex, 0),

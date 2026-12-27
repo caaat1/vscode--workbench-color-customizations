@@ -4,8 +4,8 @@ import { test } from 'node:test'
 import { formatPageColor } from '../../../../src/page/color/format.ts'
 import { parsePageColor } from '../../../../src/page/color/parse.ts'
 
-await test('formatPageColor: hex is a bare pass-through, no leading #', () => {
-  assert.equal(formatPageColor('ff0000ff', 'hex'), 'ff0000ff')
+await test('formatPageColor: hex as settings.json has it, with its #', () => {
+  assert.equal(formatPageColor('ff0000ff', 'hex'), '#ff0000ff')
 })
 
 await test('formatPageColor: rgb, opaque', () => {

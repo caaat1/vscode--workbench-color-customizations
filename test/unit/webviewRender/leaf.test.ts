@@ -30,7 +30,7 @@ await test('renderLeafRow: a set leaf renders its hex value and swatch color', (
     makeLeaf({ alpha: 'ff', isSet: true, rgb: 'ff0000' })
   )
   assert.match(html, /class="entry leaf"/v)
-  assert.match(html, /value="ff0000ff"/v)
+  assert.match(html, /value="#ff0000ff"/v)
   assert.match(html, /--swatch-color: #ff0000ff;/v)
 })
 

@@ -48,13 +48,6 @@ export class PageRow {
     return this.#option.commitMode === 'immediate'
   }
 
-  get #watched(): HTMLElement {
-    if (this.#isImmediate) {
-      return this.#input
-    }
-    return this.#item
-  }
-
   public show(text: string): undefined {
     clearTimeout(this.#timer)
     this.#field.write(text)
@@ -214,7 +207,7 @@ export class PageRow {
   }
 
   #watchLeave(): undefined {
-    this.#watched.addEventListener('focusout', ({ relatedTarget }) => {
+    this.#item.addEventListener('focusout', ({ relatedTarget }) => {
       if (relatedTarget instanceof Node && this.#item.contains(relatedTarget)) {
         return
       }

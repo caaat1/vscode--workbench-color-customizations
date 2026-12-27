@@ -8,7 +8,6 @@
     --vscode-descriptionForeground,
     oklch(68.3% 0 0deg / 1)
   );
-  --swatch-gap: 0.5em;
   --swatch-size: calc(var(--base-unit) * 14);
   --warning-color: var(
     --vscode-inputValidation-warningBorder,
@@ -118,13 +117,13 @@ ul {
 }
 .entry {
   --li-padding-vertical: 0.25em;
+  --marker-gap: 1.5em;
   --padding-left--base: 2em;
-  --swatch-displacement: var(--border-width) * 2 + var(--swatch-gap) +
-    var(--swatch-size);
   border-bottom-color: var(--widget-border);
   border-bottom-style: solid;
   border-bottom-width: var(--border-width);
   padding-bottom: var(--li-padding-vertical);
+  padding-left: calc(var(--padding-left--base) + var(--marker-gap));
   padding-right: 0;
   padding-top: var(--li-padding-vertical);
 }

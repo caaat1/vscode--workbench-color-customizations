@@ -10,6 +10,7 @@ import { renderSliderList } from './leaf/slider/list/render.ts'
 
 const opaqueAlpha = 'ff'
 const transparentAlpha = '80'
+const hexPattern = /^[\da-f]{8}$/iv
 const {
   page: { row: text },
 } = message
@@ -24,6 +25,14 @@ function readFallbackAlpha({
   return opaqueAlpha
 }
 
+function writeFieldText(leaf: LeafColor): string {
+  const value = writeLeafText(leaf)
+  if (hexPattern.test(value)) {
+    return `#${value}`
+  }
+  return value
+}
+
 function readRowClass({ isDefault, isSet }: LeafColor): string {
   if (isDefault) {
     return 'entry leaf default'
@@ -34,12 +43,26 @@ function readRowClass({ isDefault, isSet }: LeafColor): string {
   return 'entry leaf unset'
 }
 
-function renderSwatch(leaf: LeafColor): string {
+function writeSwatchStyle(leaf: LeafColor): string | undefined {
   if (leaf.isSet && !leaf.isDefault) {
-    const style = `--swatch-color: #${writeLeafText(leaf)};`
-    return renderHtmlElement('span', { class: 'swatch', style }, '')
+    return `--swatch-color: #${writeLeafText(leaf)};`
   }
-  return renderHtmlElement('span', { class: 'swatch' }, '')
+  return undefined
+}
+
+function renderSwatch(leaf: LeafColor): string {
+  return renderHtmlElement(
+    'button',
+    {
+      'aria-label': text.label(text.openTitle, leaf.fullKey),
+      class: 'swatch',
+      style: writeSwatchStyle(leaf),
+      tabindex: -1,
+      title: text.openTitle,
+      type: 'button',
+    },
+    ''
+  )
 }
 
 function renderTransparencyHint({ requiresTransparency }: LeafColor): string {
@@ -61,7 +84,6 @@ function renderHintList(leaf: LeafColor): string {
     renderTransparencyHint(leaf),
     renderDeprecationHint(leaf),
     renderNonStandardHint(leaf.isNonStandard),
-    renderHint('hash', '[#]', text.hashHint),
   ].join('')
 }
 
@@ -73,8 +95,9 @@ function renderInput(leaf: LeafColor): string {
     'data-unset-alpha': readFallbackAlpha(leaf),
     placeholder: text.placeholder.hex,
     spellcheck: 'false',
+    title: text.fieldHint,
     type: 'text',
-    value: writeLeafText(leaf),
+    value: writeFieldText(leaf),
   })
 }
 
@@ -106,7 +129,7 @@ export function renderLeafRow(leaf: LeafColor): string {
   const name = renderHtmlElement(
     'span',
     { class: 'entry-name leaf', title: description },
-    `${escapeHtml(key)}:`
+    escapeHtml(key)
   )
   const buttonForDefault = renderButton('default', leaf, {
     sign: '↺',
@@ -116,7 +139,16 @@ export function renderLeafRow(leaf: LeafColor): string {
     sign: '✕',
     title: text.removeTitle,
   })
-  const field = renderInput(leaf) + buttonForDefault
+  const head = renderHtmlElement(
+    'span',
+    { class: 'leaf-head' },
+    name + renderHintList(leaf)
+  )
+  const value = renderHtmlElement(
+    'span',
+    { class: 'leaf-value' },
+    renderSwatch(leaf) + renderInput(leaf) + buttonForDefault
+  )
   return renderHtmlElement(
     'li',
     {
@@ -124,7 +156,8 @@ export function renderLeafRow(leaf: LeafColor): string {
       'data-search-text': `${fullKey} ${description ?? ''}`.toLowerCase(),
     },
     `
-  ${renderSwatch(leaf)}${name}${renderHintList(leaf)}${field}
+  ${head}
+  ${value}
   ${slider}
   ${buttonForRemoval}
 `

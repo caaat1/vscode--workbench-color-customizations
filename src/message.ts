@@ -125,14 +125,15 @@ const message = {
     },
     row: {
       defaultTitle: 'Set to default',
-      hashHint: 'A leading # is optional here',
+      fieldHint: 'Hex, RGB or HSL; the # of a hex color can be left out',
       label: (action: string, fullKey: string): string =>
         `${action}: ${fullKey}`,
       nonStandardHint:
         "Not in this tool's known color registry — could be from an " +
         'installed extension, a newer VS Code version, or a typo',
+      openTitle: 'Show the sliders',
       placeholder: {
-        hex: 'rrggbbaa',
+        hex: '#rrggbbaa',
         hsl: 'hsl(h, s%, l%)',
         rgb: 'rgb(r, g, b)',
       },
