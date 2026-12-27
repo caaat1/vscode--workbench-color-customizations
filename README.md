@@ -8,7 +8,7 @@ Change the colors of VS Code's own interface (title bar, side bar, tabs, status 
 
 1. Install the extension, and open the folder or workspace whose colors you want to change.
 2. Open the Command Palette (`Ctrl+Shift+P` / `Cmd+Shift+P`) and run **Edit workbench.colorCustomizations**.
-3. Find a color, click into its field and move a slider. The window takes the new color as soon as it is saved.
+3. Find a color, click on its line and move a slider. The window takes the new color as soon as it is saved.
 
 What you get:
 
@@ -36,7 +36,7 @@ A color marked ❓ isn't in the extension's list. It may come from another exten
 
 ## Changing a color
 
-Click into a color's hex field, or on the square beside it, and its sliders open below.
+Click anywhere on a color's line, and its sliders open below, with the cursor in its hex field.
 
 - **Type** a hex color, with or without `#`. Short forms such as `#fc0` work too.
 - **Paste** an `rgb()`, `hsl()` or `hwb()` color, and it turns into hex.

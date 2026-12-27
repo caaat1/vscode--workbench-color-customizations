@@ -190,6 +190,7 @@ export function renderLeafRow(leaf: LeafColor): string {
       class: readRowClass(leaf),
       'data-opacity': readOpacity(leaf),
       'data-search-text': `${fullKey} ${description ?? ''}`.toLowerCase(),
+      tabindex: -1,
     },
     `
   ${head}

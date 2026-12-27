@@ -204,6 +204,7 @@ ul {
 .letter-group > summary:hover {
   background-color: var(--vscode-list-hoverBackground, oklch(50% 0 0deg / 0.15));
 }
+.entry.leaf:hover:not(:has(button:hover, input:hover)) .entry-name,
 .letter-group > summary:hover {
   color: var(--vscode-textLink-activeForeground);
 }

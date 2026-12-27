@@ -6,6 +6,7 @@ import type { PagePost } from '../post.ts'
 import { watchPageColorModel } from '../color/model/watch.ts'
 import { PageRow } from '../row.ts'
 
+import { watchPageRowLine } from './line.ts'
 import { PageRowOpener } from './opener.ts'
 
 export function watchPageRow(post: PagePost): undefined {
@@ -18,6 +19,7 @@ export function watchPageRow(post: PagePost): undefined {
     each.watch()
   }
   opener.watch()
+  watchPageRowLine()
   watchPageCommitMode(row, post)
   watchPageHost(row)
   watchPageColorModel(row, post)

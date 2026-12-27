@@ -33,7 +33,7 @@ The extension reads VS Code's color ids, descriptions, transparency flags and de
 - `"type": "module"` is set (required — `verbatimModuleSyntax` + `NodeNext` forbid `import`/`export` in a file TS treats as CommonJS). The bundled output is still CommonJS at runtime: `tool/bundle/script.ts` emits `out/extension.cjs` (the `.cjs` extension forces CommonJS interpretation regardless of the package's own `"type"`), and `main` points there — the extension host needs a CommonJS entry.
 - `tsc` here is type-check only (`noEmit`); `tool/bundle/script.ts` is the sole bundler/emitter: `out/extension.cjs` for the extension host, `out/page/script.js` for the page.
 - Relative imports name the `.ts` file (`./app.ts`): Node runs the sources in tests as they are.
-- `out/` is transpiled/bundled JS (`tool/bundle/script.ts`'s output); `vsix/` is packaged distributables, one `<version>.vsix` per version — same layout as the sibling extensions. Neither is committed.
+- `out/` is transpiled/bundled JS (`tool/bundle/script.ts`'s output); `vsix/` is packaged distributables, one `<version>.vsix` per version — same layout as the sibling extensions. A build made for trying out is `<version>.trial.vsix`, with a dot: Windows then sorts it ahead of the released `<version>.vsix`, where a hyphen puts it after. Neither is committed.
 
 ## CSS Conventions
 
@@ -68,7 +68,7 @@ The code carries no comments. What the code can't show on its own:
 - **Only `.content` scrolls**, between the heading and the footer, so nothing lies under either. Its `scroll-padding-bottom` is the gap that `scrollIntoView` leaves below an opened row. The page itself scrolls only in a window too low for all three.
 - **The target of a glide is measured on every frame**: the letter buttons can wrap to another row on the way, and the list gets lower.
 - **A line moves away from the pointer when it opens near the bottom**, so the second press of a double click is dropped when it lands on anything but the line of the first (`PageTreeSlip`).
-- **A row's sliders follow the focus only once the mouse button is up** (`PageRowOpener`, the class `open`, never `:focus-within`): closing them on the press moves the lines below, and the click misses its target.
+- **A row's sliders follow the focus only once the mouse button is up** (`PageRowOpener`, the class `open`, never `:focus-within`): closing them on the press moves the lines below, and the click misses its target. The row itself takes the focus too (`tabindex="-1"`), so a press on its empty part doesn't leave it; only a click opens it, so a name can still be selected.
 - **The remove button cancels focus on `mousedown`**: focus would open the sliders and move the button away before the click lands.
 - **Hidden menu and scroll buttons keep their layout** (`opacity`, `pointer-events` and `visibility`, never `display`): the menu is measured while hidden. `visibility` also keeps `Tab` out of them; it is animated on hiding only, else an opened menu refuses the focus for a moment.
 - **The letter buttons are swapped in one step**: a row emptied first shrinks the page for a moment, and a scroll at its very end slips back.
