@@ -24,12 +24,20 @@ function readWarning(palette: string | undefined): string | undefined {
   return undefined
 }
 
+function readHeadingTitle(palette: string | undefined): string | undefined {
+  if (palette === undefined && getDataSourceMode() === 'live') {
+    return message.page.headingTitle
+  }
+  return undefined
+}
+
 export function readColorBranchesContent(
   source: unknown,
   palette: string | undefined
 ): ColorBranchesContent {
   return {
     commitMode: getCommitMode(),
+    headingTitle: readHeadingTitle(palette),
     immediateDebounceMs: getImmediateDebounceMs(),
     isReadOnly: palette !== undefined,
     registry,

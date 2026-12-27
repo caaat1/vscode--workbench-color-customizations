@@ -238,6 +238,27 @@ await test('a palette opens the live colors read-only', async () => {
   assert.deepEqual(fake.errorList, [message.error.saveFailed(reason)])
 })
 
+await test('the title says where live colors are saved', async () => {
+  fake.setWorkspace({ folder: '/work' })
+  setLive()
+  const { panel } = await openPanel()
+  const title = escapeHtml(message.page.headingTitle)
+  assert.ok(panel.webview.html.includes(`<h2 title="${title}">`))
+})
+
+await test('the title promises no saving of the mock colors', async () => {
+  const { panel } = await openPanel()
+  assert.ok(panel.webview.html.includes('<h2>'))
+})
+
+await test('the title promises no saving where a palette rules', async () => {
+  fake.writeFile(`/work/${palettePath}`, '')
+  fake.setWorkspace({ folder: '/work' })
+  setLive()
+  const { panel } = await openPanel()
+  assert.ok(panel.webview.html.includes('<h2>'))
+})
+
 await test('a removed color leaves the file', async () => {
   const { panel } = await openPanel()
   await panel.webview.receive(removal)

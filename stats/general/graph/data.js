@@ -578,6 +578,8 @@ const raw = [
     },
   },
   {
+    commit:
+      'd33b55e Always show the hex, let the sliders follow the color model',
     label: '12/27 16:04',
     withTest: {
       bytePerEntry: 649,
@@ -602,6 +604,33 @@ const raw = [
       file: 156,
       line: 5683,
       linePerFile: 36.4,
+    },
+  },
+  {
+    label: '12/27 16:08',
+    withTest: {
+      bytePerEntry: 651,
+      entry: 244,
+      linePerEntry: 23.4,
+      byteAllocated: 667648,
+      byte: 158837,
+      bytePerFile: 1018,
+      bytePerLine: 27.9,
+      file: 156,
+      line: 5703,
+      linePerFile: 36.6,
+    },
+    withoutTest: {
+      bytePerEntry: 651,
+      entry: 244,
+      linePerEntry: 23.4,
+      byteAllocated: 667648,
+      byte: 158837,
+      bytePerFile: 1018,
+      bytePerLine: 27.9,
+      file: 156,
+      line: 5703,
+      linePerFile: 36.6,
     },
   },
 ]

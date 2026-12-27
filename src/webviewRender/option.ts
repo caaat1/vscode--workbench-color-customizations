@@ -9,6 +9,7 @@ export type ColorEditorOption = Readonly<{
   about: string
   commitMode: CommitMode
   cspSource: string
+  headingTitle: string | undefined
   immediateDebounceMs: number
   isReadOnly: boolean
   logoSource: string

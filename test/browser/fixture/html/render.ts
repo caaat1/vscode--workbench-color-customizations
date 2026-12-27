@@ -25,6 +25,7 @@ function renderFixtureHtml(origin: string, option: FixtureOption): string {
     about: 'About text',
     commitMode: 'immediate',
     cspSource: origin,
+    headingTitle: undefined,
     immediateDebounceMs,
     isReadOnly: false,
     logoSource: `${origin}/public/image/logo/hueRing.svg`,

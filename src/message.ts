@@ -102,6 +102,8 @@ const message = {
       before: 'No ',
     },
     heading: 'workbench.colorCustomizations',
+    headingTitle:
+      "Colors are saved in this workspace's settings, for this project only",
     letter: {
       jump: (letter: string): string => `Jump to ${letter}`,
       probe: 'A',

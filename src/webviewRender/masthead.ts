@@ -2,6 +2,8 @@ import { renderHtmlElement } from '../html/element/render.ts'
 import { escapeHtml } from '../html/escape.ts'
 import { message } from '../message.ts'
 
+import type { ColorEditorOption } from './option.ts'
+
 function renderWarning(warning: string | undefined): string {
   if (warning === undefined) {
     return ''
@@ -39,10 +41,17 @@ function renderToggleList(hasEntry: boolean): string {
 }
 
 export function renderMastheadHtml(
-  warning: string | undefined,
+  {
+    headingTitle,
+    warning,
+  }: Pick<ColorEditorOption, 'headingTitle' | 'warning'>,
   hasEntry: boolean
 ): string {
-  const heading = renderHtmlElement('h2', {}, escapeHtml(message.page.heading))
+  const heading = renderHtmlElement(
+    'h2',
+    { title: headingTitle },
+    escapeHtml(message.page.heading)
+  )
   const auxiliary = renderHtmlElement('div', { class: 'field-auxiliary' }, '')
   const toggle = renderToggleList(hasEntry)
   return renderHtmlElement(

@@ -24,7 +24,7 @@ export function renderColorEditorHtml(option: ColorEditorOption): string {
       'data-read-only': String(option.isReadOnly),
       id: 'color-editor',
     },
-    `\n${renderMastheadHtml(option.warning, hasEntry)}\n${list}\n`
+    `\n${renderMastheadHtml(option, hasEntry)}\n${list}\n`
   )
   return renderPage(
     option,
