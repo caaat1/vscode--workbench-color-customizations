@@ -437,6 +437,8 @@ const raw = [
     },
   },
   {
+    commit:
+      '2f74eac Say what the toggle buttons bring back, and drop the # hint',
     label: '12/27 14:54',
     withTest: {
       bytePerEntry: 649,
@@ -460,6 +462,33 @@ const raw = [
       bytePerLine: 27.9,
       file: 145,
       line: 5210,
+      linePerFile: 35.9,
+    },
+  },
+  {
+    label: '12/27 15:07',
+    withTest: {
+      bytePerEntry: 646,
+      entry: 229,
+      linePerEntry: 23.2,
+      byteAllocated: 630784,
+      byte: 147825,
+      bytePerFile: 999,
+      bytePerLine: 27.9,
+      file: 148,
+      line: 5307,
+      linePerFile: 35.9,
+    },
+    withoutTest: {
+      bytePerEntry: 646,
+      entry: 229,
+      linePerEntry: 23.2,
+      byteAllocated: 630784,
+      byte: 147825,
+      bytePerFile: 999,
+      bytePerLine: 27.9,
+      file: 148,
+      line: 5307,
       linePerFile: 35.9,
     },
   },

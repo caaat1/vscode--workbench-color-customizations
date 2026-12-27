@@ -136,6 +136,11 @@ const message = {
       nonStandardHint:
         "Not in this tool's known color registry — could be from an " +
         'installed extension, a newer VS Code version, or a typo',
+      opacity: {
+        fine: 'This color must be transparent or it will obscure content',
+        full: 'Fully opaque: this hides the content under it',
+        near: 'Nearly opaque: this may hide the content under it',
+      },
       openTitle: 'Show the sliders',
       placeholder: {
         hex: 'rrggbbaa',
@@ -143,8 +148,6 @@ const message = {
         rgb: 'rgb(r, g, b)',
       },
       removeTitle: 'Remove this customization',
-      transparencyHint:
-        'This color must be transparent or it will obscure content',
     },
     scroll: {
       bottom: 'Scroll to bottom',

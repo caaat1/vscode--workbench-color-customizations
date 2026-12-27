@@ -1,11 +1,17 @@
 import { writeLeafText } from '../colorData/leaf/text/write.ts'
 import type { LeafColor } from '../colorData/leaf.ts'
+import type { ColorOpacity } from '../colorData/opacity.ts'
+import { readColorOpacity } from '../colorData/opacity/read.ts'
 import { renderHtmlElement } from '../html/element/render.ts'
 import { escapeHtml } from '../html/escape.ts'
 import { renderHtmlVoid } from '../html/void/render.ts'
 import { message } from '../message.ts'
 
 import { renderHint, renderNonStandardHint } from './hint.ts'
+import {
+  renderOpacityNoteList,
+  renderOpacitySignList,
+} from './leaf/opacity/render.ts'
 import { renderSliderList } from './leaf/slider/list/render.ts'
 
 const opaqueAlpha = 'ff'
@@ -65,9 +71,23 @@ function renderSwatch(leaf: LeafColor): string {
   )
 }
 
-function renderTransparencyHint({ requiresTransparency }: LeafColor): string {
+function readOpacity(leaf: LeafColor): ColorOpacity | undefined {
+  if (leaf.requiresTransparency) {
+    return readColorOpacity(leaf.alpha)
+  }
+  return undefined
+}
+
+function renderOpacitySign({ requiresTransparency }: LeafColor): string {
   if (requiresTransparency) {
-    return renderHint('transparent', 'ⓘ', text.transparencyHint)
+    return renderOpacitySignList()
+  }
+  return ''
+}
+
+function renderOpacityNote({ requiresTransparency }: LeafColor): string {
+  if (requiresTransparency) {
+    return renderOpacityNoteList()
   }
   return ''
 }
@@ -81,7 +101,7 @@ function renderDeprecationHint({ deprecationMessage }: LeafColor): string {
 
 function renderHintList(leaf: LeafColor): string {
   return [
-    renderTransparencyHint(leaf),
+    renderOpacitySign(leaf),
     renderDeprecationHint(leaf),
     renderNonStandardHint(leaf.isNonStandard),
   ].join('')
@@ -158,12 +178,14 @@ export function renderLeafRow(leaf: LeafColor): string {
     'li',
     {
       class: readRowClass(leaf),
+      'data-opacity': readOpacity(leaf),
       'data-search-text': `${fullKey} ${description ?? ''}`.toLowerCase(),
     },
     `
   ${head}
   ${value}
   ${slider}
+  ${renderOpacityNote(leaf)}
 `
   )
 }

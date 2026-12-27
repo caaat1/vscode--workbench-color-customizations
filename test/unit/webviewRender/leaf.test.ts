@@ -46,6 +46,28 @@ await test('renderLeafRow: needsTransparency shows the transparency hint', () =>
   assert.match(html, /class="hint transparent"/v)
 })
 
+await Promise.all(
+  [
+    { alpha: '', level: 'fine' },
+    { alpha: 'cc', level: 'fine' },
+    { alpha: 'cd', level: 'near' },
+    { alpha: 'fe', level: 'near' },
+    { alpha: 'ff', level: 'full' },
+    { alpha: 'FF', level: 'full' },
+  ].map(async ({ alpha, level }) => {
+    await test(`renderLeafRow: opacity "${alpha}" is ${level}`, () => {
+      const leaf = makeLeaf({ alpha, isSet: true, requiresTransparency: true })
+      const html = renderLeafRow(leaf)
+      assert.ok(html.includes(`data-opacity="${level}"`))
+    })
+  })
+)
+
+await test('renderLeafRow: any other color may be opaque', () => {
+  const html = renderLeafRow(makeLeaf({ alpha: 'ff', isSet: true }))
+  assert.doesNotMatch(html, /data-opacity/v)
+})
+
 await test('renderLeafRow: no transparency hint when not needed', () => {
   const html = renderLeafRow(makeLeaf({ requiresTransparency: false }))
   assert.doesNotMatch(html, /class="hint transparent"/v)

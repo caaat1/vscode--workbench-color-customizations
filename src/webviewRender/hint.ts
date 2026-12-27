@@ -2,7 +2,7 @@ import { escapeHtml } from '../html/escape.ts'
 import { renderHtmlElement } from '../html/element/render.ts'
 import { message } from '../message.ts'
 
-type HintKind = 'deprecation' | 'non-standard' | 'transparent'
+type HintKind = 'deprecation' | 'non-standard'
 
 function renderHint(kind: HintKind, sign: string, title: string): string {
   return renderHtmlElement(

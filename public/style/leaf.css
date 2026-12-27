@@ -34,8 +34,27 @@
 }
 .hint.transparent {
   --hint-transparent-gap-right: 0.2em;
-  color: var(--muted-foreground);
+  color: var(--warning-color);
+  display: none;
   margin-right: var(--hint-transparent-gap-right);
+}
+.hint.transparent[data-level='fine'] {
+  color: var(--muted-foreground);
+}
+[data-opacity='fine'] .hint.transparent[data-level='fine'],
+[data-opacity='full'] .hint.transparent[data-level='full'],
+[data-opacity='near'] .hint.transparent[data-level='near'] {
+  display: inline;
+}
+.opacity-note {
+  color: var(--warning-color);
+  display: none;
+  flex-basis: 100%;
+  padding-left: 14.5em;
+}
+[data-opacity='full']:focus-within .opacity-note[data-level='full'],
+[data-opacity='near']:focus-within .opacity-note[data-level='near'] {
+  display: block;
 }
 .rgb-input {
   --rgb-input-padding-horizontal: 0.3em;
@@ -222,6 +241,7 @@ body[data-representation='hsl'] .rgb-input {
   --gap: 0.5em;
   column-gap: var(--gap);
   display: none;
+  flex-wrap: wrap;
   margin-left: 0.5em;
   row-gap: var(--gap);
 }
@@ -241,6 +261,9 @@ li:focus-within > .sliders {
 @media (width <= 36em) {
   .leaf-head {
     flex-basis: 100%;
+  }
+  .opacity-note {
+    padding-left: 0;
   }
 }
 

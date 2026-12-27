@@ -1,3 +1,4 @@
+import { readColorOpacity } from '../../colorData/opacity/read.ts'
 import { readPageColorByte } from '../color/byte/read.ts'
 import { writePageColorByte } from '../color/byte/write.ts'
 import { formatPageColor } from '../color/format.ts'
@@ -11,6 +12,7 @@ import type { PageRowValue } from './value.ts'
 import { readPageRowValue } from './value/read.ts'
 
 const blackRgb = '000000'
+const { length: alphaStart } = blackRgb
 
 export class PageRowField {
   #exact: PageRowExact | undefined
@@ -90,6 +92,7 @@ export class PageRowField {
   public showValue(): PageRowValue {
     const value = this.readValue()
     this.#showKind(value.kind)
+    this.#showOpacity(value)
     if (value.kind === 'set') {
       this.#swatch.style.setProperty('--swatch-color', `#${value.hex}`)
     } else {
@@ -120,6 +123,18 @@ export class PageRowField {
     this.#input.classList.toggle('invalid', isInvalid)
     this.#item.classList.toggle('default', kind === 'default')
     this.#item.classList.toggle('unset', isInvalid || kind === 'unset')
+  }
+
+  #showOpacity(value: PageRowValue): undefined {
+    if (this.#item.dataset['opacity'] === undefined) {
+      return
+    }
+    this.#item.dataset['opacity'] = 'fine'
+    if (value.kind === 'set') {
+      this.#item.dataset['opacity'] = readColorOpacity(
+        value.hex.slice(alphaStart)
+      )
+    }
   }
 
   #write(hex: string): undefined {

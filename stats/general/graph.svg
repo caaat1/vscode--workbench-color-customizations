@@ -28,7 +28,7 @@
 </style>
 <rect class="surface" width="100%" height="100%" rx="6"/>
 <text class="title" x="16" y="26">workbench-color-customization: lines over time</text>
-<text x="16" y="44">17 snapshots, evenly spaced</text>
+<text x="16" y="44">18 snapshots, evenly spaced</text>
 <path class="grid" d="M56 236H584"/>
 <text x="48" y="240" text-anchor="end">0</text>
 <path class="grid" d="M56 178.7H584"/>
@@ -38,18 +38,18 @@
 <path class="grid" d="M56 64H584"/>
 <text x="48" y="68" text-anchor="end">6,000</text>
 <text x="56" y="256" text-anchor="middle">2026-07-31</text>
-<text x="188" y="256" text-anchor="middle">2026-12-27</text>
+<text x="180.2" y="256" text-anchor="middle">2026-12-27</text>
 <g class="all">
-<path class="area" d="M56 177.3L89 106.8L122 105.5L155 105.5L188 95.8L221 95.8L254 95.8L287 96L320 95.4L353 94.5L386 93.6L419 91.1L452 90L485 90.3L518 86.9L551 86.8L584 86.6L584 236L56 236Z"/>
-<path class="line" d="M56 177.3L89 106.8L122 105.5L155 105.5L188 95.8L221 95.8L254 95.8L287 96L320 95.4L353 94.5L386 93.6L419 91.1L452 90L485 90.3L518 86.9L551 86.8L584 86.6"/>
-<circle class="dot" cx="584" cy="86.6" r="5"/>
-<path class="key" d="M598 86.6H610"/>
-<text x="616" y="90.6"><tspan class="value">5,210</tspan> with tests</text>
+<path class="area" d="M56 177.3L87.1 106.8L118.1 105.5L149.2 105.5L180.2 95.8L211.3 95.8L242.4 95.8L273.4 96L304.5 95.4L335.5 94.5L366.6 93.6L397.6 91.1L428.7 90L459.8 90.3L490.8 86.9L521.9 86.8L552.9 86.6L584 83.9L584 236L56 236Z"/>
+<path class="line" d="M56 177.3L87.1 106.8L118.1 105.5L149.2 105.5L180.2 95.8L211.3 95.8L242.4 95.8L273.4 96L304.5 95.4L335.5 94.5L366.6 93.6L397.6 91.1L428.7 90L459.8 90.3L490.8 86.9L521.9 86.8L552.9 86.6L584 83.9"/>
+<circle class="dot" cx="584" cy="83.9" r="5"/>
+<path class="key" d="M598 83.9H610"/>
+<text x="616" y="87.9"><tspan class="value">5,307</tspan> with tests</text>
 </g>
 <g class="code">
-<path class="line" d="M89 106.8L122 105.5L155 105.5L188 95.8L221 95.8L254 95.8L287 96L320 95.4L353 94.5L386 93.6L419 91.1L452 90L485 90.3L518 86.9L551 86.8L584 86.6"/>
-<circle class="dot" cx="584" cy="86.6" r="5"/>
-<path class="key" d="M598 104.6H610"/>
-<text x="616" y="108.6"><tspan class="value">5,210</tspan> without tests</text>
+<path class="line" d="M87.1 106.8L118.1 105.5L149.2 105.5L180.2 95.8L211.3 95.8L242.4 95.8L273.4 96L304.5 95.4L335.5 94.5L366.6 93.6L397.6 91.1L428.7 90L459.8 90.3L490.8 86.9L521.9 86.8L552.9 86.6L584 83.9"/>
+<circle class="dot" cx="584" cy="83.9" r="5"/>
+<path class="key" d="M598 101.9H610"/>
+<text x="616" y="105.9"><tspan class="value">5,307</tspan> without tests</text>
 </g>
 </svg>
