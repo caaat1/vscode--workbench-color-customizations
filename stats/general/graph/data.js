@@ -352,6 +352,8 @@ const raw = [
     },
   },
   {
+    commit:
+      'e8606b5 Dim the letters and groups that hold no set color, as colors change',
     label: '12/27 14:31',
     withTest: {
       bytePerEntry: 654,
@@ -376,6 +378,33 @@ const raw = [
       file: 140,
       line: 5084,
       linePerFile: 36.3,
+    },
+  },
+  {
+    label: '12/27 14:44',
+    withTest: {
+      bytePerEntry: 648,
+      entry: 224,
+      linePerEntry: 23.2,
+      byteAllocated: 610304,
+      byte: 145083,
+      bytePerFile: 1001,
+      bytePerLine: 27.9,
+      file: 145,
+      line: 5202,
+      linePerFile: 35.9,
+    },
+    withoutTest: {
+      bytePerEntry: 648,
+      entry: 224,
+      linePerEntry: 23.2,
+      byteAllocated: 610304,
+      byte: 145083,
+      bytePerFile: 1001,
+      bytePerLine: 27.9,
+      file: 145,
+      line: 5202,
+      linePerFile: 35.9,
     },
   },
 ]

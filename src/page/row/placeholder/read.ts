@@ -1,8 +1,8 @@
 import { message } from '../../../message.ts'
-import type { PageColorRepresentation } from '../../color/representation.ts'
+import type { ColorRepresentation } from '../../../colorData/representation.ts'
 
 export function readPageRowPlaceholder(
-  representation: PageColorRepresentation
+  representation: ColorRepresentation
 ): string {
   if (representation === 'hsl') {
     return message.page.row.placeholder.hsl

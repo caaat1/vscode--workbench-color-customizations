@@ -17,6 +17,8 @@ class FakeState {
 
   public readonly errorList: string[] = []
 
+  public readonly executedList: (readonly string[])[] = []
+
   public readonly fileMap = new Map<string, string>()
 
   public readonly folderSet = new Set<string>()

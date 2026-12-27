@@ -13,6 +13,6 @@ export function watchPageCommitMode(
     for (const each of row) {
       each.chooseCommitMode(commitMode)
     }
-    post({ command: 'commitModeChosen', commitMode })
+    post({ command: 'settingChosen', key: 'commitMode', value: commitMode })
   })
 }

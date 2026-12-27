@@ -1,23 +1,24 @@
-import type { PageColorRepresentation } from '../color/representation.ts'
-import { findPageElement } from '../element/find.ts'
+import { readColorRepresentation } from '../../colorData/representation/read.ts'
+import { requirePageElement } from '../element/require.ts'
+import type { PagePost } from '../post.ts'
 import type { PageRow } from '../row.ts'
 
-function readRepresentation(value: string): PageColorRepresentation {
-  if (value === 'hsl' || value === 'rgb') {
-    return value
-  }
-  return 'hex'
-}
-
 export function watchPageRepresentation(
-  row: readonly Readonly<Pick<PageRow, 'showRepresentation'>>[]
+  row: readonly Readonly<Pick<PageRow, 'showRepresentation'>>[],
+  post: PagePost
 ): undefined {
-  const select = findPageElement('#representation-select', HTMLSelectElement)
-  select?.addEventListener('change', () => {
-    const representation = readRepresentation(select.value)
+  const select = requirePageElement('#representation-select', HTMLSelectElement)
+  function show(): undefined {
+    const representation = readColorRepresentation(select.value)
     document.body.dataset['representation'] = representation
     for (const each of row) {
       each.showRepresentation(representation)
     }
+  }
+  show()
+  select.addEventListener('change', () => {
+    show()
+    const value = readColorRepresentation(select.value)
+    post({ command: 'settingChosen', key: 'representation', value })
   })
 }

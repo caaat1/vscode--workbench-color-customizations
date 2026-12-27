@@ -3,9 +3,10 @@ import { registry, registryMeta } from '@fibber/hwb-workbench/registry'
 import {
   getColorCustomizationsScope,
   getCommitMode,
-  getCommitModeTarget,
   getDataSourceMode,
   getImmediateDebounceMs,
+  getRepresentation,
+  getSettingTarget,
 } from '../../colorData/settings.ts'
 import { message } from '../../message.ts'
 import type { ColorBranchesContent } from '../content.ts'
@@ -29,11 +30,15 @@ export function readColorBranchesContent(
 ): ColorBranchesContent {
   return {
     commitMode: getCommitMode(),
-    commitModeTarget: getCommitModeTarget(),
     immediateDebounceMs: getImmediateDebounceMs(),
     isReadOnly: palette !== undefined,
     registry,
     registryMeta,
+    representation: getRepresentation(),
+    settingTarget: {
+      commitMode: getSettingTarget('commitMode'),
+      representation: getSettingTarget('representation'),
+    },
     source,
     warning: readWarning(palette),
   }

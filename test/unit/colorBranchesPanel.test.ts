@@ -290,7 +290,8 @@ await test('About names the extension and the registry check', async () => {
   await panel.webview.receive({ command: 'aboutRequested' })
   assert.deepEqual(fake.informationList, [
     'workbench-color-customizations v0.0.1 — Test description\n' +
-      `Color registry last verified: ${registryMeta.lastVerified}`,
+      `Color registry last verified: ${registryMeta.lastVerified} ` +
+      `(VS Code ${registryMeta.source.version})`,
   ])
 })
 
@@ -299,7 +300,8 @@ await test('About does without a description and a version', async () => {
   await panel.webview.receive({ command: 'aboutRequested' })
   assert.deepEqual(fake.informationList, [
     'workbench-color-customizations v?\n' +
-      `Color registry last verified: ${registryMeta.lastVerified}`,
+      `Color registry last verified: ${registryMeta.lastVerified} ` +
+      `(VS Code ${registryMeta.source.version})`,
   ])
 })
 
@@ -342,34 +344,48 @@ await test('an import that is not saved is not rendered', async () => {
   assert.equal(panel.webview.renderCount, 1)
 })
 
-const featureList = ['help', 'settings'] as const
-await Promise.all(
-  featureList.map(async (feature) => {
-    await test(`${feature} says that it is still missing`, async () => {
-      const { panel } = await openPanel()
-      await panel.webview.receive({ command: `${feature}Requested` })
-      assert.deepEqual(fake.informationList, [
-        message.information.featureMissing(
-          message.information.feature[feature]
-        ),
-      ])
-    })
+await test('help says that it is still missing', async () => {
+  const { panel } = await openPanel()
+  await panel.webview.receive({ command: 'helpRequested' })
+  const { information: text } = message
+  assert.deepEqual(fake.informationList, [
+    text.featureMissing(text.feature.help),
+  ])
+})
+
+await test('all settings open in VS Code, filtered to this one', async () => {
+  const { panel } = await openPanel()
+  await panel.webview.receive({ command: 'settingsRequested' })
+  assert.deepEqual(fake.executedList, [
+    ['workbench.action.openSettings', `@ext:${fake.hostId}`],
+  ])
+})
+
+await test('a chosen representation is shown at the next opening', async () => {
+  const { editor, panel } = await openPanel()
+  await panel.webview.receive({
+    command: 'settingChosen',
+    key: 'representation',
+    value: 'hsl',
   })
-)
+  await editor.open()
+  assert.match(panel.webview.html, /data-representation="hsl"/v)
+})
 
 const commitChoice = {
-  command: 'commitModeChosen',
-  commitMode: 'onBlurOrEnter',
+  command: 'settingChosen',
+  key: 'commitMode',
+  value: 'onBlurOrEnter',
 }
 const {
-  page: { commitMode: commitText, coverage: coverageText },
+  page: { coverage: coverageText, setting: settingText },
 } = message
 const commitSetting = { key: 'commitMode', value: 'immediate' }
 
 await test('a chosen commit mode goes into the User settings', async () => {
   const { panel } = await openPanel()
   await panel.webview.receive(commitChoice)
-  assertShown(panel.webview.html, commitText.title.user)
+  assertShown(panel.webview.html, settingText.kept.user)
   assert.equal(fake.readSetting({ key: 'commitMode' }), 'onBlurOrEnter')
   assert.equal(getCommitMode(), 'onBlurOrEnter')
   assert.equal(panel.webview.renderCount, 1)
@@ -381,7 +397,7 @@ await test('a commit mode set in the workspace is changed there', async () => {
   fake.setSetting({ ...commitSetting, target })
   const { panel } = await openPanel()
   await panel.webview.receive(commitChoice)
-  assertShown(panel.webview.html, commitText.title.workspace)
+  assertShown(panel.webview.html, settingText.kept.workspace)
   assert.equal(fake.readSetting({ key: 'commitMode' }), 'immediate')
   assert.equal(fake.readSetting({ key: 'commitMode', target }), 'onBlurOrEnter')
 })

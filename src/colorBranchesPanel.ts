@@ -1,10 +1,11 @@
-import { window } from 'vscode'
+import { commands, window } from 'vscode'
 
 import { writeAbout } from './about/write.ts'
 import { readColorBranchesContent } from './colorBranchesPanel/content/read.ts'
 import { ColorBranchesSource } from './colorBranchesPanel/source.ts'
 import { ColorBranchesView } from './colorBranchesPanel/view.ts'
-import { getDataSourceMode, saveCommitMode } from './colorData/settings.ts'
+import { getDataSourceMode, saveSetting } from './colorData/settings.ts'
+import type { SettingChoice } from './colorData/setting/choice.ts'
 import { readErrorText } from './error/text/read.ts'
 import type { ExtensionHost } from './extension/host.ts'
 import { message as shownText } from './message.ts'
@@ -14,7 +15,7 @@ type PanelTask = () => Promise<undefined>
 
 type RequestMessage = Exclude<
   WebviewMessage,
-  Readonly<{ commitMode: string }> | Readonly<{ fullKey: string }>
+  Readonly<{ fullKey: string }> | SettingChoice
 >
 
 type PanelHost = Pick<ExtensionHost, 'extension' | 'extensionUri'>
@@ -80,7 +81,10 @@ export class ColorBranchesPanel {
         return
       }
       case 'settingsRequested': {
-        await showFeatureMissing(shownText.information.feature.settings)
+        await commands.executeCommand(
+          'workbench.action.openSettings',
+          `@ext:${this.#host.extension.id}`
+        )
       }
     }
   }
@@ -98,12 +102,6 @@ export class ColorBranchesPanel {
 
   async #handle(message: WebviewMessage): Promise<undefined> {
     switch (message.command) {
-      case 'commitModeChosen': {
-        await runTask(async () => {
-          await saveCommitMode(message.commitMode)
-        }, shownText.error.settingFailed)
-        return
-      }
       case 'leafEdited': {
         await runTask(async () => {
           await this.#source.edit(message.fullKey, message.hex)
@@ -114,6 +112,12 @@ export class ColorBranchesPanel {
         await runTask(async () => {
           await this.#remove(message.fullKey)
         }, shownText.error.removeFailed)
+        return
+      }
+      case 'settingChosen': {
+        await runTask(async () => {
+          await saveSetting(message)
+        }, shownText.error.settingFailed)
         return
       }
       case 'aboutRequested':

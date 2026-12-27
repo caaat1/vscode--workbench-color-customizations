@@ -23,14 +23,15 @@ const styleNameList = [
 function renderFixtureHtml(origin: string, option: FixtureOption): string {
   return renderColorEditorHtml({
     commitMode: 'immediate',
-    commitModeTarget: 'user',
     cspSource: origin,
     immediateDebounceMs,
     isReadOnly: false,
     logoSource: `${origin}/public/image/logo/hueRing.svg`,
     registry: buildFixtureRegistry(),
     registryMeta,
+    representation: 'hex',
     scriptSource: `${origin}/out/page/script.js`,
+    settingTarget: { commitMode: 'user', representation: 'user' },
     source: fixtureSource,
     styleSource: styleNameList.map((name) => `${origin}/public/style/${name}`),
     warning: undefined,

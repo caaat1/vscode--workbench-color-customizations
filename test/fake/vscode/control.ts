@@ -18,11 +18,12 @@ type FakeWorkspacePath = Readonly<{
   folder?: string
 }>
 
+const hostId = 'fibber.test'
 const hostPath = '/extension'
 
 function createHost(packageJson: unknown = {}): ExtensionHost {
   return {
-    extension: { packageJSON: packageJson },
+    extension: { id: hostId, packageJSON: packageJson },
     extensionUri: HostUri.file(hostPath),
     subscriptions: { push: () => 0 },
   }
@@ -76,6 +77,10 @@ export const fake = {
   get errorList(): readonly string[] {
     return FakeState.current.errorList
   },
+  get executedList(): readonly (readonly string[])[] {
+    return FakeState.current.executedList
+  },
+  hostId,
   hostPath,
   get informationList(): readonly string[] {
     return FakeState.current.informationList

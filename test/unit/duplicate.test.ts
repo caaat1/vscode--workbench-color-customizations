@@ -45,7 +45,13 @@ await test('the disclosure script and its style last equally long', async () => 
 await test('the inline veil repeats the veil stylesheet', async () => {
   const inline = readVeilRule(
     renderPage(
-      { cspSource: '', logoSource: '', scriptSource: '', styleSource: [] },
+      {
+        cspSource: '',
+        logoSource: '',
+        representation: 'hex',
+        scriptSource: '',
+        styleSource: [],
+      },
       ''
     )
   )

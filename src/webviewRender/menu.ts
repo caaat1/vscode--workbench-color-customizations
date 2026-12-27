@@ -28,21 +28,6 @@ function renderItem(
   return renderHtmlElement('li', { role: 'none' }, button)
 }
 
-function renderSettingsButton(): string {
-  return renderHtmlElement(
-    'button',
-    {
-      'aria-label': text.settings,
-      class: 'settings-button',
-      'data-command': 'settingsRequested',
-      id: 'settings-button',
-      title: text.settings,
-      type: 'button',
-    },
-    '&#9881;'
-  )
-}
-
 function renderMenuButton(): string {
   return renderHtmlElement(
     'button',
@@ -85,10 +70,9 @@ function renderDropdown(isReadOnly: boolean): string {
 }
 
 export function renderMenuHtml(isReadOnly: boolean): string {
-  const menu = renderHtmlElement(
+  return renderHtmlElement(
     'span',
     { class: 'menu-wrapper' },
     `\n${renderMenuButton()}\n${renderDropdown(isReadOnly)}\n`
   )
-  return `${renderSettingsButton()}\n${menu}`
 }

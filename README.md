@@ -39,11 +39,14 @@ Colors go into the workspace's settings: `.vscode/settings.json`, or the `.code-
 
 ## Settings
 
-| Setting                   | What it does                                                                                                                                                      |
-| ------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Data Source**           | `live` (the default) edits your workspace's colors, `mock` a built-in sample to try                                                                               |
-| **Commit Mode**           | `immediate` (the default) saves as you type or let go of a slider, `onBlurOrEnter` when you press Enter or leave the field; the panel's **Save** list sets it too |
-| **Immediate Debounce Ms** | How long typing must pause before `immediate` saves, in milliseconds (300 by default)                                                                             |
+| Setting                   | What it does                                                                                                               |
+| ------------------------- | -------------------------------------------------------------------------------------------------------------------------- |
+| **Data Source**           | `live` (the default) edits your workspace's colors, `mock` a built-in sample to try                                        |
+| **Commit Mode**           | `immediate` (the default) saves as you type or let go of a slider, `onBlurOrEnter` when you press Enter or leave the field |
+| **Immediate Debounce Ms** | How long typing must pause before `immediate` saves, in milliseconds (300 by default)                                      |
+| **Representation**        | Whether colors are shown as `hex` (the default), `rgb` or `hsl`                                                            |
+
+The gear button in the panel changes **Commit Mode** and **Representation** too, and opens the rest.
 
 ## Requirements
 

@@ -72,6 +72,13 @@ class FixturePage {
     return fixture
   }
 
+  public async choose(select: string, value: string): Promise<undefined> {
+    const button = this.#driver.locator('#settings-button')
+    await button.click()
+    await this.#driver.locator(select).selectOption(value)
+    await button.click()
+  }
+
   public async countOpen(): Promise<number> {
     return await this.#driver.locator('details[open]').count()
   }

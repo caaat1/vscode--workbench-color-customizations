@@ -1,7 +1,7 @@
 import { readPageColorByte } from '../color/byte/read.ts'
 import { writePageColorByte } from '../color/byte/write.ts'
 import { formatPageColor } from '../color/format.ts'
-import type { PageColorRepresentation } from '../color/representation.ts'
+import type { ColorRepresentation } from '../../colorData/representation.ts'
 import { listPageElement } from '../element/list.ts'
 import { requirePageElement } from '../element/require.ts'
 
@@ -19,7 +19,7 @@ export class PageRowField {
 
   readonly #item: HTMLElement
 
-  #representation: PageColorRepresentation = 'hex'
+  #representation: ColorRepresentation = 'hex'
 
   readonly #slider: readonly HTMLInputElement[]
 
@@ -72,9 +72,7 @@ export class PageRowField {
     this.#input.classList.add('shake')
   }
 
-  public showRepresentation(
-    representation: PageColorRepresentation
-  ): undefined {
+  public showRepresentation(representation: ColorRepresentation): undefined {
     this.#representation = representation
     this.#input.placeholder = readPageRowPlaceholder(representation)
     if (document.activeElement !== this.#input) {

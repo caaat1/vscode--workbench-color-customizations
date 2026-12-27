@@ -13,14 +13,13 @@ function writeEdit(hex: string, key = fullKey): object {
   return { command: 'leafEdited', fullKey: key, hex }
 }
 
-for (const representation of ['hex', 'rgb', 'hsl']) {
+for (const representation of ['hex', 'rgb', 'hsl'] as const) {
   test(`visiting a field changes nothing, shown as ${representation}`, async ({
     page,
   }) => {
     const source = { [fullKey]: '#28131D' }
-    const fixture = await FixturePage.open(page, { source })
+    const fixture = await FixturePage.open(page, { representation, source })
     await fixture.expandAll()
-    await page.selectOption(selectId, representation)
     await fixture.findField(fullKey).click()
     await page.locator(outside).click()
     await fixture.findField(otherKey).click()
@@ -34,17 +33,16 @@ test('a color survives a round trip through HSL', async ({ page }) => {
   const source = { [fullKey]: `#${plum}` }
   const fixture = await FixturePage.open(page, { source })
   await fixture.expandAll()
-  await page.selectOption(selectId, 'hsl')
-  await page.selectOption(selectId, 'hex')
+  await fixture.choose(selectId, 'hsl')
+  await fixture.choose(selectId, 'hex')
   await expect(fixture.findField(fullKey)).toHaveValue(`#${plum}`)
   expect(fixture.errorList).toEqual([])
 })
 
 test('a color can be typed in RGB and HSL', async ({ page }) => {
-  const fixture = await FixturePage.open(page)
+  const fixture = await FixturePage.open(page, { representation: 'hsl' })
   await fixture.expandAll()
   const field = fixture.findField(otherKey)
-  await page.selectOption(selectId, 'hsl')
   await field.pressSequentially('hsl(120, 100%, 50%)')
   await expect(field).toHaveValue('hsl(120, 100%, 50%)')
   await field.press('Enter')

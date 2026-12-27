@@ -14,7 +14,7 @@ liftPageVeilOnceLoaded()
 watchPageCover()
 
 const host = connectPageHost()
-const menu = new PageMenu()
+const menuList = [new PageMenu('menu'), new PageMenu('settings')]
 const scroll = new PageScroll()
 const tree = new PageTree()
 const search = new PageSearch(() => {
@@ -27,9 +27,13 @@ function post(message: WebviewMessage): undefined {
 
 watchPageRow(post)
 watchPageCommand(post, () => {
-  menu.close()
+  for (const menu of menuList) {
+    menu.close()
+  }
 })
-menu.watch()
+for (const menu of menuList) {
+  menu.watch()
+}
 tree.watch()
 scroll.watch()
 search.watch()

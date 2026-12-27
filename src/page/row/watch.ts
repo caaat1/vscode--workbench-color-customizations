@@ -16,5 +16,5 @@ export function watchPageRow(post: PagePost): undefined {
   }
   watchPageCommitMode(row, post)
   watchPageHost(row)
-  watchPageRepresentation(row)
+  watchPageRepresentation(row, post)
 }

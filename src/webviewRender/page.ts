@@ -9,7 +9,7 @@ import type { ColorEditorOption } from './option.ts'
 
 type PageOption = Pick<
   ColorEditorOption,
-  'cspSource' | 'logoSource' | 'scriptSource' | 'styleSource'
+  'cspSource' | 'logoSource' | 'representation' | 'scriptSource' | 'styleSource'
 >
 
 const nonceByteLength = 16
@@ -93,7 +93,7 @@ export function renderPage(option: PageOption, content: string): string {
   ]
   const body = renderHtmlElement(
     'body',
-    { 'data-representation': 'hex' },
+    { 'data-representation': option.representation },
     `\n${line.join('\n')}\n`
   )
   const head = renderHead(option, nonce)

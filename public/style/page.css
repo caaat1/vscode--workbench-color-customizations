@@ -241,9 +241,6 @@ ul {
   margin-right: 0;
   margin-top: 0;
 }
-.tier-caption.setting {
-  color: var(--vscode-textPreformat-foreground, var(--muted-foreground));
-}
 .warning {
   --warning-padding-horizontal: 0.75em;
   --warning-padding-vertical: 0.5em;

@@ -26,7 +26,8 @@ test('a read-only page shows every color and edits none', async ({ page }) => {
   await test.step('the representation still changes', async () => {
     await field.press('Enter')
     await page.locator('#search-input').click()
-    await page.selectOption('#representation-select', 'rgb')
+    await expect(page.locator('#commit-mode-select')).toHaveCount(0)
+    await fixture.choose('#representation-select', 'rgb')
     await expect(field).toHaveValue('rgb(255, 0, 0)')
   })
   await test.step('the menu exports only', async () => {
@@ -36,6 +37,8 @@ test('a read-only page shows every color and edits none', async ({ page }) => {
     await expect(importing).toBeDisabled()
     await expect(exporting).toBeEnabled()
   })
-  expect(await fixture.readPosted()).toEqual([])
+  expect(await fixture.readPosted()).toEqual([
+    { command: 'settingChosen', key: 'representation', value: 'rgb' },
+  ])
   expect(fixture.errorList).toEqual([])
 })

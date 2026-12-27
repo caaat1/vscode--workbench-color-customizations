@@ -20,6 +20,7 @@ function writeDescription(description: string): string {
 }
 
 export function writeAbout(packageJson: unknown): string {
+  const { lastVerified, source } = registryMeta
   const { description, name, version } = readRecord(packageJson)
   return [
     message.about.title(
@@ -27,6 +28,6 @@ export function writeAbout(packageJson: unknown): string {
       readText(version, message.about.versionUnknown)
     ),
     writeDescription(readText(description, '')),
-    message.about.registry(registryMeta.lastVerified),
+    message.about.registry(lastVerified, source.version),
   ].join('')
 }

@@ -1,11 +1,9 @@
-import type { CommitMode } from './colorData/commit/mode.ts'
-import { isCommitMode } from './colorData/commit/mode/is.ts'
+import type { SettingChoice } from './colorData/setting/choice.ts'
+import { isSettingChoice } from './colorData/setting/choice/is.ts'
 import { isRecord } from './record/is.ts'
 
-type CommitModeChosenMessage = Readonly<{
-  command: 'commitModeChosen'
-  commitMode: CommitMode
-}>
+type SettingChosenMessage = Readonly<{ command: 'settingChosen' }> &
+  SettingChoice
 
 type LeafEditedMessage = Readonly<{
   command: 'leafEdited'
@@ -40,27 +38,27 @@ type ExportRequestedMessage = Readonly<{
 
 export type WebviewMessage =
   | AboutRequestedMessage
-  | CommitModeChosenMessage
   | ExportRequestedMessage
   | HelpRequestedMessage
   | ImportRequestedMessage
   | LeafEditedMessage
   | LeafRemovedMessage
+  | SettingChosenMessage
   | SettingsRequestedMessage
 
 export function isWebviewMessage(value: unknown): value is WebviewMessage {
   if (!isRecord(value)) {
     return false
   }
-  const { command, commitMode, fullKey, hex } = value
+  const { command, fullKey, hex } = value
   if (command === 'leafEdited') {
     return typeof fullKey === 'string' && typeof hex === 'string'
   }
   if (command === 'leafRemoved') {
     return typeof fullKey === 'string'
   }
-  if (command === 'commitModeChosen') {
-    return isCommitMode(commitMode)
+  if (command === 'settingChosen') {
+    return isSettingChoice(value)
   }
   return [
     'aboutRequested',

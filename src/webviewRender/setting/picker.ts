@@ -7,7 +7,7 @@ type PickerOption = Readonly<{
   id: string
   label: string
   selected: string
-  title?: string
+  title: string
 }>
 
 export function renderPicker({
@@ -21,10 +21,9 @@ export function renderPicker({
     renderHtmlElement('option', { selected: value === selected, value }, text)
   )
   const select = renderHtmlElement('select', { id }, option.join(''))
-  const picker = renderHtmlElement(
+  return renderHtmlElement(
     'label',
-    { class: 'tier-caption setting setting-picker', title },
+    { class: 'setting-picker', title },
     label + select
   )
-  return `${picker}\n`
 }

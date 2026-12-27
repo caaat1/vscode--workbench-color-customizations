@@ -1,6 +1,7 @@
+import type { ColorRepresentation } from '../../colorData/representation.ts'
+
 import { pageColorByte } from './byte.ts'
 import { readPageColorByte } from './byte/read.ts'
-import type { PageColorRepresentation } from './representation.ts'
 import { convertPageColorRgbToHsl } from './rgb/to/hsl.ts'
 import type { PageColorTriple } from './triple.ts'
 
@@ -35,7 +36,7 @@ function writeHsl(rgb: PageColorTriple, alpha: number): string {
 
 export function formatPageColor(
   hex: string,
-  representation: PageColorRepresentation
+  representation: ColorRepresentation
 ): string {
   if (representation === 'hex') {
     return `#${hex}`

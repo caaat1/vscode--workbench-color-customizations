@@ -11,11 +11,11 @@ test('another representation rewrites every field', async ({ page }) => {
   await expect(field).toHaveValue('#ff0000ff')
 
   await test.step('there and back', async () => {
-    await page.selectOption(selectId, 'rgb')
+    await fixture.choose(selectId, 'rgb')
     await expect(field).toHaveValue('rgb(255, 0, 0)')
-    await page.selectOption(selectId, 'hsl')
+    await fixture.choose(selectId, 'hsl')
     await expect(field).toHaveValue('hsl(0, 100%, 50%)')
-    await page.selectOption(selectId, 'hex')
+    await fixture.choose(selectId, 'hex')
     await expect(field).toHaveValue('#ff0000ff')
   })
   expect(fixture.errorList).toEqual([])
@@ -24,7 +24,7 @@ test('another representation rewrites every field', async ({ page }) => {
 test('a slider previews in the chosen representation', async ({ page }) => {
   const fixture = await FixturePage.open(page)
   await fixture.expandAll()
-  await page.selectOption(selectId, 'rgb')
+  await fixture.choose(selectId, 'rgb')
   const row = fixture.findRow('bPrimaryColor')
   const field = row.locator('input.rgb-input')
   await expect(field).toHaveValue('rgb(0, 255, 0)')
@@ -44,8 +44,29 @@ test('a focused field keeps what is typed in it', async ({ page }) => {
   const field = fixture.findField('dPrimaryColor')
   await field.click()
   await field.fill('112233')
-  await page.selectOption(selectId, 'rgb')
+  await page.evaluate((selector) => {
+    const select =
+      globalThis.document.querySelector<HTMLSelectElement>(selector)
+    select?.options.item(1)?.setAttribute('selected', '')
+    select?.dispatchEvent(new Event('change'))
+  }, selectId)
   await expect(field).toBeFocused()
   await expect(field).toHaveValue('112233')
+  expect(fixture.errorList).toEqual([])
+})
+
+test('the representation kept in the settings is shown at once', async ({
+  page,
+}) => {
+  const fixture = await FixturePage.open(page, { representation: 'hsl' })
+  await fixture.expandAll()
+  const field = fixture.findField('aPrimaryColor')
+  await expect(field).toHaveValue('hsl(0, 100%, 50%)')
+  expect(await fixture.readPosted()).toEqual([])
+  await fixture.choose(selectId, 'rgb')
+  await expect(field).toHaveValue('rgb(255, 0, 0)')
+  expect(await fixture.readPosted()).toEqual([
+    { command: 'settingChosen', key: 'representation', value: 'rgb' },
+  ])
   expect(fixture.errorList).toEqual([])
 })

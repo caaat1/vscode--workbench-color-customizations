@@ -46,6 +46,21 @@
           "description": "In immediate commit mode, how long (ms) typing must pause before the hex field's value is saved — 0 saves the instant each keystroke produces a valid value. Only affects typing in the hex field; slider drags always commit on release regardless of this setting.",
           "minimum": 0,
           "type": "number"
+        },
+        "workbench-color-customizations.representation": {
+          "default": "hex",
+          "description": "How the panel shows colors. They are always saved as hex.",
+          "enum": [
+            "hex",
+            "rgb",
+            "hsl"
+          ],
+          "enumDescriptions": [
+            "Hex, like #ff0000ff",
+            "RGB, like rgb(255, 0, 0)",
+            "HSL, like hsl(0, 100%, 50%)"
+          ],
+          "type": "string"
         }
       },
       "title": "workbench-color-customizations"

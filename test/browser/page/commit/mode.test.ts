@@ -12,7 +12,7 @@ const {
 } = message
 
 function writeChoice(commitMode: string): object {
-  return { command: 'commitModeChosen', commitMode }
+  return { command: 'settingChosen', key: 'commitMode', value: commitMode }
 }
 
 test('the list shows the mode in force', async ({ page }) => {
@@ -30,7 +30,7 @@ test('a chosen mode holds at once', async ({ page }) => {
   const late = writeChoice('onBlurOrEnter')
 
   await test.step('saving waits for the field to be left', async () => {
-    await page.selectOption(selectId, 'onBlurOrEnter')
+    await fixture.choose(selectId, 'onBlurOrEnter')
     await field.fill('112233ff')
     await page.waitForTimeout(fixtureSettleMs.commitDebounce)
     expect(await fixture.readPosted()).toEqual([late])
@@ -38,7 +38,7 @@ test('a chosen mode holds at once', async ({ page }) => {
     expect(await fixture.readPosted()).toEqual([late, edit])
   })
   await test.step('back to saving while typing', async () => {
-    await page.selectOption(selectId, 'immediate')
+    await fixture.choose(selectId, 'immediate')
     await field.fill('445566ff')
     await page.waitForTimeout(fixtureSettleMs.commitDebounce)
     expect(await fixture.readPosted()).toEqual([

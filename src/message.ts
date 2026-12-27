@@ -17,8 +17,8 @@ function writeFound(total: number, byName: number): string {
 const message = {
   about: {
     description: (text: string): string => ` — ${text}`,
-    registry: (lastVerified: string): string =>
-      `\nColor registry last verified: ${lastVerified}`,
+    registry: (lastVerified: string, version: string): string =>
+      `\nColor registry last verified: ${lastVerified} (VS Code ${version})`,
     title: (name: string, version: string): string => `${name} v${version}`,
     versionUnknown: '?',
   },
@@ -67,7 +67,7 @@ const message = {
   },
   information: {
     exported: 'Copied workbench.colorCustomizations to the clipboard.',
-    feature: { help: 'Help', settings: 'Settings' },
+    feature: { help: 'Help' },
     featureMissing: (feature: string): string =>
       `${feature} isn't implemented yet.`,
     fromUser: (key: string): string =>
@@ -81,11 +81,7 @@ const message = {
         immediate: 'as you type',
         onBlurOrEnter: 'on Enter or leaving the field',
       },
-      label: 'Save ',
-      title: {
-        user: 'Kept in your User settings, for every project in this profile',
-        workspace: "Kept in this workspace's settings, for this project only",
-      },
+      label: 'Save',
     },
     cover: {
       hint: 'Click or press a key to continue',
@@ -122,7 +118,6 @@ const message = {
         'Replace workbench.colorCustomizations with JSON from the clipboard ' +
         '— paste only that object itself, not a whole settings.json',
       label: 'More options',
-      settings: 'Settings',
       title: 'Menu',
     },
     problem: {
@@ -131,7 +126,7 @@ const message = {
     },
     representation: {
       choice: { hex: 'hex', hsl: 'HSL', rgb: 'RGB' },
-      label: 'Show colors as ',
+      label: 'Show colors as',
     },
     row: {
       defaultTitle: 'Set to default',
@@ -163,6 +158,15 @@ const message = {
       found: writeFound,
       label: 'Search properties by name or description',
       placeholder: 'Search properties by name or description…',
+    },
+    setting: {
+      all: 'All settings…',
+      allTitle: "Open this extension's settings in VS Code",
+      kept: {
+        user: 'Kept in your User settings, for every project in this profile',
+        workspace: "Kept in this workspace's settings, for this project only",
+      },
+      title: 'Settings',
     },
     tree: {
       collapseAll: 'Collapse all',

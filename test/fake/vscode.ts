@@ -1,4 +1,4 @@
-import { registerCommand } from './vscode/command.ts'
+import { executeCommand, registerCommand } from './vscode/command.ts'
 import { readText, writeText } from './vscode/clipboard.ts'
 import {
   createWebviewPanel,
@@ -6,7 +6,7 @@ import {
   showInformationMessage,
 } from './vscode/window.ts'
 
-const commands = { registerCommand }
+const commands = { executeCommand, registerCommand }
 
 const environment = { clipboard: { readText, writeText } }
 

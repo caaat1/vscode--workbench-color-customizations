@@ -84,6 +84,18 @@
 .search-result-count.hidden {
   display: none;
 }
+.setting-picker {
+  align-items: center;
+  column-gap: 1em;
+  display: flex;
+  font-size: smaller;
+  justify-content: space-between;
+  padding-bottom: 0.3em;
+  padding-left: 0.75em;
+  padding-right: 0.75em;
+  padding-top: 0.3em;
+  white-space: nowrap;
+}
 .setting-picker select {
   background-color: var(
     --vscode-dropdown-background,
@@ -97,7 +109,6 @@
   border-style: solid;
   border-width: var(--border-width);
   color: var(--vscode-dropdown-foreground, var(--vscode-input-foreground));
-  margin-left: 0.3em;
 }
 .search-wrapper {
   flex-grow: 1;

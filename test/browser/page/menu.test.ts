@@ -59,3 +59,38 @@ test('Escape and a click outside both close the menu', async ({ page }) => {
   })
   expect(fixture.errorList).toEqual([])
 })
+
+test('the gear and the menu are never open together', async ({ page }) => {
+  const fixture = await FixturePage.open(page)
+  const menu = page.locator('#menu-dropdown')
+  const setting = page.locator('#settings-dropdown')
+
+  await test.step('the gear first', async () => {
+    await page.locator('#settings-button').click()
+    await expect(setting).not.toHaveClass(/hidden/v)
+  })
+  await test.step('then the menu', async () => {
+    await page.locator('#menu-button').click()
+    await expect(setting).toHaveClass(/hidden/v)
+    await expect(menu).not.toHaveClass(/hidden/v)
+  })
+  await test.step('and the gear again', async () => {
+    await page.locator('#settings-button').click()
+    await expect(menu).toHaveClass(/hidden/v)
+  })
+  expect(fixture.errorList).toEqual([])
+})
+
+test('all settings are asked of VS Code', async ({ page }) => {
+  const fixture = await FixturePage.open(page)
+  await page.locator('#settings-button').click()
+  const box = await fixture.readBox('#settings-dropdown')
+  expect(box.x).toBeGreaterThanOrEqual(0)
+  const {
+    page: { setting: text },
+  } = message
+  await page.getByRole('button', { name: text.all }).click()
+  await expect(page.locator('#settings-dropdown')).toHaveClass(/hidden/v)
+  expect(await fixture.readPosted()).toEqual([{ command: 'settingsRequested' }])
+  expect(fixture.errorList).toEqual([])
+})

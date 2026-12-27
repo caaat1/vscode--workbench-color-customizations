@@ -1,7 +1,7 @@
 import type { Disposable, Uri } from 'vscode'
 
 export type ExtensionHost = Readonly<{
-  extension: Readonly<{ packageJSON: unknown }>
+  extension: Readonly<{ id: string; packageJSON: unknown }>
   extensionUri: Readonly<Uri>
   subscriptions: Readonly<{
     push: (disposable: Readonly<Disposable>) => number
