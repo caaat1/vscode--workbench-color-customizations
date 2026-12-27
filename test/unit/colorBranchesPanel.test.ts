@@ -275,12 +275,12 @@ await test('a failed removal shows an error', async () => {
 await test('About names the extension and the registry check', async () => {
   const { panel } = await openPanel({
     description: 'Test description',
-    name: 'workbench-color-customization',
+    name: 'workbench-color-customizations',
     version: '0.0.1',
   })
   await panel.webview.receive({ command: 'aboutRequested' })
   assert.deepEqual(fake.informationList, [
-    'workbench-color-customization v0.0.1 — Test description\n' +
+    'workbench-color-customizations v0.0.1 — Test description\n' +
       `Color registry last verified: ${registryMeta.lastVerified}`,
   ])
 })
@@ -289,7 +289,7 @@ await test('About does without a description and a version', async () => {
   const { panel } = await openPanel()
   await panel.webview.receive({ command: 'aboutRequested' })
   assert.deepEqual(fake.informationList, [
-    'workbench-color-customization v?\n' +
+    'workbench-color-customizations v?\n' +
       `Color registry last verified: ${registryMeta.lastVerified}`,
   ])
 })

@@ -3,7 +3,7 @@ import { registryMeta } from '@fibber/hwb-workbench/registry'
 import { message } from '../message.ts'
 import { readRecord } from '../record/read.ts'
 
-const defaultName = 'workbench-color-customization'
+const defaultName = 'workbench-color-customizations'
 
 function readText(value: unknown, fallback: string): string {
   if (typeof value === 'string') {

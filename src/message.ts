@@ -71,7 +71,7 @@ const message = {
     fromUser: (key: string): string =>
       `"${key}" comes from your User settings, so the panel shows that color ` +
       'again. To be rid of it, remove it there.',
-    greeting: 'Hello from workbench-color-customization!',
+    greeting: 'Hello from workbench-color-customizations!',
     imported: 'Imported workbench.colorCustomizations from the clipboard.',
   },
   page: {

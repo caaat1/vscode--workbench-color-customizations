@@ -5,8 +5,8 @@ import { activate } from '../../src/extension.ts'
 import { message } from '../../src/message.ts'
 import { fake } from '../fake/vscode/control.ts'
 
-const helloId = 'workbench-color-customization.helloWorld'
-const editId = 'workbench-color-customization.editWorkbenchColorCustomizations'
+const helloId = 'workbench-color-customizations.helloWorld'
+const editId = 'workbench-color-customizations.editWorkbenchColorCustomizations'
 
 afterEach(() => {
   fake.reset()

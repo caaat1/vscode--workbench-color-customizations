@@ -8,7 +8,7 @@ type DataSourceMode = 'live' | 'mock'
 type ColorCustomizationsScope = 'unset' | 'userOnly' | 'workspace'
 
 const defaultImmediateDebounceMs = 300
-const section = 'workbench-color-customization'
+const section = 'workbench-color-customizations'
 
 function getDataSourceMode(): DataSourceMode {
   if (workspace.getConfiguration(section).get('dataSource') === 'live') {
