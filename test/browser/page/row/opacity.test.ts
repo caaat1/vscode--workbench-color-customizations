@@ -5,7 +5,6 @@ import { FixturePage } from '../../fixture/page.ts'
 
 const fullKey = 'editorOverviewRuler.errorForeground'
 const outside = '#search-input'
-const narrow = { height: 640, width: 320 }
 const {
   page: { row: text },
 } = message
@@ -29,7 +28,9 @@ test('the mark and the note follow the opacity', async ({ page }) => {
     await expect(note).toHaveText(text.opacity.near)
   })
   await test.step('fully opaque', async () => {
-    await row.locator('.slider.a').press('End')
+    await row
+      .getByRole('slider', { name: text.channel.alpha.name })
+      .press('End')
     await expect(mark).toHaveAttribute('title', text.opacity.full)
     await expect(note).toHaveText(text.opacity.full)
   })
@@ -58,15 +59,4 @@ test('a color typed without its alpha gives no warning', async ({ page }) => {
   await fixture.findField(fullKey).fill('112233')
   const mark = fixture.findRow(fullKey).locator('.hint.transparent:visible')
   await expect(mark).toHaveAttribute('title', text.opacity.fine)
-})
-
-test('every slider fits a narrow panel', async ({ page }) => {
-  const fixture = await FixturePage.open(page)
-  await page.setViewportSize(narrow)
-  await fixture.expandAll()
-  const key = 'editor.lineHighlight.background'
-  await fixture.findField(key).click()
-  const slider = fixture.findRow(key).locator('.slider.a')
-  const box = await slider.boundingBox()
-  expect((box?.x ?? 0) + (box?.width ?? 0)).toBeLessThan(narrow.width)
 })

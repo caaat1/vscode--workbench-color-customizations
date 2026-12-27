@@ -40,6 +40,7 @@ function renderRepresentation(option: SettingOption): string {
       { text: representation.choice.hex, value: 'hex' },
       { text: representation.choice.rgb, value: 'rgb' },
       { text: representation.choice.hsl, value: 'hsl' },
+      { text: representation.choice.hwb, value: 'hwb' },
     ],
     id: 'representation-select',
     label: representation.label,

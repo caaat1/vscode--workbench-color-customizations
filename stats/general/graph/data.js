@@ -550,6 +550,7 @@ const raw = [
     },
   },
   {
+    commit: "6a089ca Let the swatch's tooltip say what it shows",
     label: '12/27 15:25',
     withTest: {
       bytePerEntry: 643,
@@ -574,6 +575,33 @@ const raw = [
       file: 150,
       line: 5407,
       linePerFile: 36,
+    },
+  },
+  {
+    label: '12/27 16:04',
+    withTest: {
+      bytePerEntry: 649,
+      entry: 244,
+      linePerEntry: 23.3,
+      byteAllocated: 667648,
+      byte: 158311,
+      bytePerFile: 1015,
+      bytePerLine: 27.9,
+      file: 156,
+      line: 5683,
+      linePerFile: 36.4,
+    },
+    withoutTest: {
+      bytePerEntry: 649,
+      entry: 244,
+      linePerEntry: 23.3,
+      byteAllocated: 667648,
+      byte: 158311,
+      bytePerFile: 1015,
+      bytePerLine: 27.9,
+      file: 156,
+      line: 5683,
+      linePerFile: 36.4,
     },
   },
 ]

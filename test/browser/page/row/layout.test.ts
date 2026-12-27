@@ -1,5 +1,6 @@
 import { expect, test } from '@playwright/test'
 
+import { colorRepresentationList } from '../../../../src/colorData/representation.ts'
 import { FixturePage } from '../../fixture/page.ts'
 
 const shortKey = 'statusBar.background'
@@ -59,7 +60,7 @@ async function readGap(
   }
 }
 
-for (const representation of ['hex', 'rgb', 'hsl'] as const) {
+for (const representation of colorRepresentationList) {
   test(`the remove button stays put, shown as ${representation}`, async ({
     page,
   }) => {

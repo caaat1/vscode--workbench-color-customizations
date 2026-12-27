@@ -49,16 +49,18 @@
         },
         "workbench-color-customizations.representation": {
           "default": "hex",
-          "description": "How the panel shows colors. They are always saved as hex.",
+          "description": "What the sliders of the panel adjust. The color itself is always shown and saved as hex.",
           "enum": [
             "hex",
             "rgb",
-            "hsl"
+            "hsl",
+            "hwb"
           ],
           "enumDescriptions": [
-            "Hex, like #ff0000ff",
-            "RGB, like rgb(255, 0, 0)",
-            "HSL, like hsl(0, 100%, 50%)"
+            "Red, green, blue and opacity, without numbers of their own",
+            "Red, green, blue and opacity, each with its number",
+            "Hue, saturation, lightness and opacity, each with its number",
+            "Hue, whiteness, blackness and opacity, each with its number"
           ],
           "type": "string"
         }

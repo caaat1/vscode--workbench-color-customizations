@@ -25,7 +25,7 @@ Then:
 - **Dimmed** letters, groups and rows hold no color of yours, so the ones that do stand out even while the list is folded.
 - **Hover** over a letter or a group to see what is in it without opening it.
 - **Search** finds properties by name or by description.
-- **Edit** a color as text, in hex, RGB or HSL, or with sliders for red, green, blue and opacity that open when you click into its field or on the square that shows the color. Typing stops once a hex color has its eight digits.
+- **Edit** a color in its hex field, or with the sliders that open below when you click into the field or on the square that shows the color. The sliders adjust red, green, blue and opacity. Choose RGB, HSL or HWB in the panel's settings to give each slider its number, and the hex value follows both. An `rgb()`, `hsl()` or `hwb()` color pasted into the field turns into hex. Typing stops once a hex color has its eight digits.
 - **Opacity warning**: some colors lie over content and must let it show through. A mark beside such a color turns to the warning color above 80% opacity, and to a warning sign when it is fully opaque.
 - **Set to default** gives a color VS Code's built-in value, whatever your theme says. **Remove** drops your customization, so the theme decides again.
 - **Export to Clipboard** and **Import from Clipboard**, in the menu, carry a set of colors to another project. An import replaces the colors already there.
@@ -46,7 +46,7 @@ Colors go into the workspace's settings: `.vscode/settings.json`, or the `.code-
 | **Data Source**           | `live` (the default) edits your workspace's colors, `mock` a built-in sample to try                                        |
 | **Commit Mode**           | `immediate` (the default) saves as you type or let go of a slider, `onBlurOrEnter` when you press Enter or leave the field |
 | **Immediate Debounce Ms** | How long typing must pause before `immediate` saves, in milliseconds (300 by default)                                      |
-| **Representation**        | Whether colors are shown as `hex` (the default), `rgb` or `hsl`                                                            |
+| **Representation**        | What the sliders adjust: `hex` (the default: red, green and blue without numbers), `rgb`, `hsl` or `hwb`                   |
 
 The gear button in the panel changes **Commit Mode** and **Representation** too, and opens the rest.
 

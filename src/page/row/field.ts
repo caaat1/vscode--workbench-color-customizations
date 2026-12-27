@@ -1,14 +1,8 @@
 import { readColorOpacity } from '../../colorData/opacity/read.ts'
 import { writeSwatchTitle } from '../../colorData/swatch/title/write.ts'
-import { readPageColorByte } from '../color/byte/read.ts'
-import { writePageColorByte } from '../color/byte/write.ts'
-import { formatPageColor } from '../color/format.ts'
-import type { ColorRepresentation } from '../../colorData/representation.ts'
-import { listPageElement } from '../element/list.ts'
 import { requirePageElement } from '../element/require.ts'
 
-import type { PageRowExact, PageRowSnapshot } from './snapshot.ts'
-import { readPageRowPlaceholder } from './placeholder/read.ts'
+import { PageRowChannel } from './channel.ts'
 import type { PageRowValue } from './value.ts'
 import { readPageRowValue } from './value/read.ts'
 
@@ -23,57 +17,53 @@ function readAlpha(value: PageRowValue): string {
 }
 
 export class PageRowField {
-  #exact: PageRowExact | undefined
+  readonly #channel: PageRowChannel
 
   readonly #input: HTMLInputElement
 
   readonly #item: HTMLElement
-
-  #representation: ColorRepresentation = 'hex'
-
-  readonly #slider: readonly HTMLInputElement[]
 
   readonly #swatch: HTMLElement
 
   public constructor(item: HTMLElement) {
     this.#item = item
     this.#input = requirePageElement('.rgb-input', HTMLInputElement, item)
-    this.#slider = listPageElement('.slider', HTMLInputElement, item)
     this.#swatch = requirePageElement('.swatch', HTMLElement, item)
+    this.#channel = new PageRowChannel(item, this.#readHex())
+  }
+
+  public get channel(): Pick<PageRowChannel, 'choose' | 'disable' | 'watch'> {
+    return this.#channel
   }
 
   get #unsetAlpha(): string {
     return this.#input.dataset['unsetAlpha'] ?? ''
   }
 
-  public copySlider(): undefined {
-    const hex = this.#slider
-      .map(({ value }) => writePageColorByte(Number(value)))
-      .join('')
-    this.#write(hex)
+  public copyChannel(): undefined {
+    this.write(`#${this.#channel.writeHex()}`)
     this.showValue()
   }
 
   public format(): undefined {
     const value = this.readValue()
     if (value.kind === 'set') {
-      this.#write(value.hex)
+      this.write(`#${value.hex}`)
     }
+  }
+
+  public readText(): string {
+    return this.#input.value
   }
 
   public readValue(): PageRowValue {
-    const { value: text } = this.#input
-    if (this.#exact?.text === text) {
-      return { hex: this.#exact.hex, kind: 'set' }
-    }
-    return readPageRowValue(text, this.#unsetAlpha)
+    return readPageRowValue(this.readText(), this.#unsetAlpha)
   }
 
-  public restore({ exact, text }: PageRowSnapshot): undefined {
-    this.#exact = exact
-    this.#input.value = text
+  public restore(text: string): undefined {
+    this.write(text)
     this.format()
-    this.showSlider()
+    this.showChannel()
   }
 
   public shake(): undefined {
@@ -82,18 +72,10 @@ export class PageRowField {
     this.#input.classList.add('shake')
   }
 
-  public showRepresentation(representation: ColorRepresentation): undefined {
-    this.#representation = representation
-    this.#input.placeholder = readPageRowPlaceholder(representation)
-    if (document.activeElement !== this.#input) {
-      this.format()
-    }
-  }
-
-  public showSlider(): undefined {
+  public showChannel(): undefined {
     const value = this.readValue()
     if (value.kind === 'set') {
-      this.#moveSlider(value.hex)
+      this.#channel.show(value.hex)
     }
   }
 
@@ -107,23 +89,21 @@ export class PageRowField {
       this.#swatch.style.removeProperty('--swatch-color')
     }
     if (value.kind === 'default' || value.kind === 'unset') {
-      this.#moveSlider(blackRgb + this.#unsetAlpha)
+      this.#channel.reset(this.#readHex())
     }
     return value
-  }
-
-  public takeSnapshot(): PageRowSnapshot {
-    return { exact: this.#exact, text: this.#input.value }
   }
 
   public write(text: string): undefined {
     this.#input.value = text
   }
 
-  #moveSlider(hex: string): undefined {
-    for (const [index, slider] of this.#slider.entries()) {
-      slider.value = String(readPageColorByte(hex, index))
+  #readHex(): string {
+    const value = this.readValue()
+    if (value.kind === 'set') {
+      return value.hex
     }
+    return blackRgb + this.#unsetAlpha
   }
 
   #showKind(kind: PageRowValue['kind']): undefined {
@@ -139,11 +119,5 @@ export class PageRowField {
     if (this.#item.dataset['opacity'] !== undefined) {
       this.#item.dataset['opacity'] = readColorOpacity(alpha)
     }
-  }
-
-  #write(hex: string): undefined {
-    const text = formatPageColor(hex, this.#representation)
-    this.#exact = { hex, text }
-    this.#input.value = text
   }
 }

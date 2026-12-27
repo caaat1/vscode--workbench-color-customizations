@@ -1,9 +1,14 @@
 import { expect, test } from '@playwright/test'
 
+import { message } from '../../../src/message.ts'
 import { FixturePage } from '../fixture/page.ts'
 import { fixtureSettleMs } from '../fixture/settle.ts'
 
 const fullKey = 'aPrimaryColor'
+const {
+  page: { row: text },
+} = message
+const { channel } = text
 const removal = { command: 'leafRemoved', fullKey }
 
 function writeEdit(hex: string): object {
@@ -19,8 +24,12 @@ test('typing saves once it settles, and again on Enter', async ({ page }) => {
   await test.step('typed, not settled', async () => {
     await field.fill('#0f0')
     expect(await fixture.readPosted()).toEqual([])
-    await expect(row.locator('.slider.g')).toHaveValue('255')
-    await expect(row.locator('.slider.r')).toHaveValue('0')
+    await expect(
+      row.getByRole('slider', { name: channel.green.name })
+    ).toHaveValue('255')
+    await expect(
+      row.getByRole('slider', { name: channel.red.name })
+    ).toHaveValue('0')
   })
   const edit = writeEdit('00ff00ff')
   await test.step('settled', async () => {
@@ -42,7 +51,9 @@ test('moving to a slider of the same row does not save by itself', async ({
   const fixture = await FixturePage.open(page)
   await fixture.expandAll()
   const field = fixture.findField(fullKey)
-  const slider = fixture.findRow(fullKey).locator('.slider.r')
+  const slider = fixture
+    .findRow(fullKey)
+    .getByRole('slider', { name: channel.red.name })
   await test.step('moved', async () => {
     await field.focus()
     await slider.focus()
@@ -88,7 +99,9 @@ test('Escape gives an unsaved value back and saves nothing', async ({
     await field.press('Escape')
     await expect(field).toHaveValue('#ff0000ff')
     await expect(field).not.toHaveClass(/invalid/v)
-    const slider = fixture.findRow(fullKey).locator('.slider.r')
+    const slider = fixture
+      .findRow(fullKey)
+      .getByRole('slider', { name: channel.red.name })
     await expect(slider).toHaveValue('255')
   })
   await page.waitForTimeout(fixtureSettleMs.commitDebounce)
@@ -106,7 +119,9 @@ test('the default and remove buttons save at once', async ({ page }) => {
     await row.locator('.default-button').click()
     await expect(field).toHaveValue('default')
     await expect(row).toHaveClass(/default/v)
-    await expect(row.locator('.slider.r')).toHaveValue('0')
+    await expect(
+      row.getByRole('slider', { name: channel.red.name })
+    ).toHaveValue('0')
   })
   await test.step('remove', async () => {
     await row.locator('.remove-button').click()
@@ -140,8 +155,10 @@ test('on blur mode saves only when the focus leaves the row', async ({
 
   await test.step('an edit inside the row', async () => {
     await field.fill('#0f0')
-    await row.locator('.slider.r').focus()
-    await row.locator('.slider.r').press('ArrowRight')
+    await row.getByRole('slider', { name: channel.red.name }).focus()
+    await row
+      .getByRole('slider', { name: channel.red.name })
+      .press('ArrowRight')
     await expect(field).toHaveValue('#01ff00ff')
     await page.waitForTimeout(fixtureSettleMs.commitDebounce)
     expect(await fixture.readPosted()).toEqual([])

@@ -127,7 +127,7 @@ function renderInput(leaf: LeafColor): string {
     class: 'rgb-input',
     'data-full-key': leaf.fullKey,
     'data-unset-alpha': readFallbackAlpha(leaf),
-    placeholder: text.placeholder.hex,
+    placeholder: text.placeholder,
     spellcheck: 'false',
     title: text.fieldHint,
     type: 'text',
@@ -155,11 +155,7 @@ function renderButton(
 
 export function renderLeafRow(leaf: LeafColor): string {
   const { description, fullKey, key } = leaf
-  const slider = renderSliderList(
-    fullKey,
-    writeLeafText(leaf),
-    readFallbackAlpha(leaf)
-  )
+  const slider = renderSliderList(fullKey)
   const name = renderHtmlElement(
     'span',
     { class: 'entry-name leaf', title: description },

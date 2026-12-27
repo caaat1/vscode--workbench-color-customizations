@@ -1,23 +1,21 @@
 import { readPageColorNumber } from '../number/read.ts'
 import type { PageColorTriple } from '../triple.ts'
 
-import { convertPageColorHslToRgb } from './to/rgb.ts'
-
-export function parsePageColorHsl(
+export function parsePageColorPolar(
   first: string,
   second: string,
   third: string
 ): PageColorTriple | undefined {
   const hue =
     readPageColorNumber(first, 'deg') ?? readPageColorNumber(first, '')
-  const saturation = readPageColorNumber(second, '%')
-  const lightness = readPageColorNumber(third, '%')
+  const secondPercent = readPageColorNumber(second, '%')
+  const thirdPercent = readPageColorNumber(third, '%')
   if (
     hue === undefined ||
-    saturation === undefined ||
-    lightness === undefined
+    secondPercent === undefined ||
+    thirdPercent === undefined
   ) {
     return undefined
   }
-  return convertPageColorHslToRgb([hue, saturation, lightness])
+  return [hue, secondPercent, thirdPercent]
 }

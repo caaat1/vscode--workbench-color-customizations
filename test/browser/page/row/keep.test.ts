@@ -1,19 +1,24 @@
 import { expect, test } from '@playwright/test'
 
+import { colorRepresentationList } from '../../../../src/colorData/representation.ts'
+import { message } from '../../../../src/message.ts'
 import { FixturePage } from '../../fixture/page.ts'
 import { fixtureSettleMs } from '../../fixture/settle.ts'
 
 const fullKey = 'aPrimaryColor'
 const otherKey = 'aSecondaryColor'
-const selectId = '#representation-select'
 const outside = '#search-input'
 const plum = '28131dff'
+const {
+  page: { row: text },
+} = message
+const { channel } = text
 
 function writeEdit(hex: string, key = fullKey): object {
   return { command: 'leafEdited', fullKey: key, hex }
 }
 
-for (const representation of ['hex', 'rgb', 'hsl'] as const) {
+for (const representation of colorRepresentationList) {
   test(`visiting a field changes nothing, shown as ${representation}`, async ({
     page,
   }) => {
@@ -29,27 +34,23 @@ for (const representation of ['hex', 'rgb', 'hsl'] as const) {
   })
 }
 
-test('a color survives a round trip through HSL', async ({ page }) => {
-  const source = { [fullKey]: `#${plum}` }
-  const fixture = await FixturePage.open(page, { source })
-  await fixture.expandAll()
-  await fixture.choose(selectId, 'hsl')
-  await fixture.choose(selectId, 'hex')
-  await expect(fixture.findField(fullKey)).toHaveValue(`#${plum}`)
-  expect(fixture.errorList).toEqual([])
-})
-
-test('a color can be typed in RGB and HSL', async ({ page }) => {
-  const fixture = await FixturePage.open(page, { representation: 'hsl' })
-  await fixture.expandAll()
-  const field = fixture.findField(otherKey)
-  await field.pressSequentially('hsl(120, 100%, 50%)')
-  await expect(field).toHaveValue('hsl(120, 100%, 50%)')
-  await field.press('Enter')
-  const posted = await fixture.readPosted()
-  expect(posted).toEqual([writeEdit('00ff00ff', otherKey)])
-  expect(fixture.errorList).toEqual([])
-})
+for (const { hex, typed } of [
+  { hex: '00ff00ff', typed: 'hsl(120, 100%, 50%)' },
+  { hex: '2d5a87ff', typed: 'rgb(45, 90, 135)' },
+  { hex: '2e5b87cc', typed: 'hwb(210 18% 47% / 80%)' },
+]) {
+  test(`${typed} turns into hex`, async ({ page }) => {
+    const fixture = await FixturePage.open(page)
+    await fixture.expandAll()
+    const field = fixture.findField(otherKey)
+    await field.pressSequentially(typed)
+    await expect(field).toHaveValue(typed)
+    await field.press('Enter')
+    await expect(field).toHaveValue(`#${hex}`)
+    expect(await fixture.readPosted()).toEqual([writeEdit(hex, otherKey)])
+    expect(fixture.errorList).toEqual([])
+  })
+}
 
 test('a slider gives an unset color its own alpha', async ({ page }) => {
   const fixture = await FixturePage.open(page)
@@ -58,7 +59,10 @@ test('a slider gives an unset color its own alpha', async ({ page }) => {
   await field.click()
   await page.locator(outside).click()
   await field.click()
-  await fixture.findRow(otherKey).locator('.slider.r').press('End')
+  await fixture
+    .findRow(otherKey)
+    .getByRole('slider', { name: channel.red.name })
+    .press('End')
   await expect(field).toHaveValue('#ff0000ff')
   expect(fixture.errorList).toEqual([])
 })
@@ -107,8 +111,8 @@ test('a color sent by the extension is shown, not sent back', async ({
   await fixture.expandAll()
   const field = fixture.findField(otherKey)
   await page.evaluate(
-    (message) => {
-      globalThis.postMessage(message, '*')
+    (sent) => {
+      globalThis.postMessage(sent, '*')
     },
     { command: 'leafShown', fullKey: otherKey, text: plum }
   )

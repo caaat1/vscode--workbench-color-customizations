@@ -125,12 +125,23 @@ const message = {
         `The page has no ${selector}.`,
     },
     representation: {
-      choice: { hex: 'hex', hsl: 'HSL', rgb: 'RGB' },
-      label: 'Show colors as',
+      choice: { hex: 'hex', hsl: 'HSL', hwb: 'HWB', rgb: 'RGB' },
+      label: 'Adjust colors with',
     },
     row: {
+      channel: {
+        alpha: { letter: 'A', name: 'Opacity' },
+        blackness: { letter: 'B', name: 'Blackness' },
+        blue: { letter: 'B', name: 'Blue' },
+        green: { letter: 'G', name: 'Green' },
+        hue: { letter: 'H', name: 'Hue' },
+        lightness: { letter: 'L', name: 'Lightness' },
+        red: { letter: 'R', name: 'Red' },
+        saturation: { letter: 'S', name: 'Saturation' },
+        whiteness: { letter: 'W', name: 'Whiteness' },
+      },
       defaultTitle: 'Set to default',
-      fieldHint: 'Hex, RGB or HSL; the # of a hex color can be left out',
+      fieldHint: 'Hex, its # optional; RGB, HSL and HWB are turned into hex',
       label: (action: string, fullKey: string): string =>
         `${action}: ${fullKey}`,
       nonStandardHint:
@@ -142,11 +153,7 @@ const message = {
         near: 'Nearly opaque: this may hide the content under it',
       },
       openTitle: 'Show the sliders',
-      placeholder: {
-        hex: 'rrggbbaa',
-        hsl: 'hsl(h, s%, l%)',
-        rgb: 'rgb(r, g, b)',
-      },
+      placeholder: 'rrggbbaa',
       removeTitle: 'Remove this customization',
       swatch: {
         default: "VS Code's built-in color, whatever the theme says",

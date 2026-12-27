@@ -28,7 +28,7 @@ test('a read-only page shows every color and edits none', async ({ page }) => {
     await page.locator('#search-input').click()
     await expect(page.locator('#commit-mode-select')).toHaveCount(0)
     await fixture.choose('#representation-select', 'rgb')
-    await expect(field).toHaveValue('rgb(255, 0, 0)')
+    await expect(field).toHaveValue('#ff0000ff')
   })
   await test.step('the menu exports only', async () => {
     await page.locator('#menu-button').click()

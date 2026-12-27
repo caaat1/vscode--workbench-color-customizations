@@ -110,19 +110,10 @@ await test('renderLeafRow: search text combines the full key and description, lo
   assert.match(html, /data-search-text="editor\.foreground some text"/v)
 })
 
-await test('renderLeafRow: renders exactly four sliders, in R/G/B/A order', () => {
-  const html = renderLeafRow(
-    makeLeaf({ alpha: '80', isSet: true, rgb: '10203f' })
-  )
-  const slider = html.matchAll(
-    /class="slider (?<channel>\w)" max="255" min="0"[^>]* value="(?<value>\d+)"/gv
-  )
-  assert.deepEqual(
-    [...slider].map(
-      ({ groups }) => `${groups?.['channel'] ?? ''}${groups?.['value'] ?? ''}`
-    ),
-    ['r16', 'g32', 'b63', 'a128']
-  )
+await test('renderLeafRow: renders exactly four sliders, each with a number', () => {
+  const html = renderLeafRow(makeLeaf())
+  assert.equal(html.matchAll(/class="slider"/gv).toArray().length, 4)
+  assert.equal(html.matchAll(/class="channel-number"/gv).toArray().length, 4)
 })
 
 await test('renderLeafRow: data-full-key round-trips the exact full dotted key', () => {
