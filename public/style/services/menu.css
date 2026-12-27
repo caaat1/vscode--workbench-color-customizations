@@ -59,10 +59,8 @@
   white-space: nowrap;
   width: 100%;
 }
-.menu-item:focus,
 .menu-item:hover {
   background-color: var(--vscode-list-hoverBackground, oklch(0% 0 0deg / 0.1));
-  outline-style: none;
 }
 .menu-item-icon {
   color: var(--muted-foreground);

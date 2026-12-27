@@ -35,11 +35,9 @@
   opacity: 0;
   pointer-events: none;
 }
-.scroll-button:focus,
 .scroll-button:hover {
   background-color: var(
     --vscode-button-secondaryHoverBackground,
     var(--vscode-button-secondaryBackground, oklch(0% 0 0deg / 0))
   );
-  outline-style: none;
 }

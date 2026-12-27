@@ -72,10 +72,8 @@
 .search-clear.hidden {
   display: none;
 }
-.search-clear:focus,
 .search-clear:hover {
   color: var(--vscode-foreground);
-  outline-style: none;
 }
 .search-result-count {
   color: var(--muted-foreground);

@@ -28,6 +28,12 @@ body {
   padding-right: var(--body-padding-horizontal);
   padding-top: 0;
 }
+:focus-visible {
+  outline-color: var(--vscode-focusBorder, currentcolor);
+  outline-offset: calc(var(--base-unit) * -1);
+  outline-style: solid;
+  outline-width: var(--border-width);
+}
 details > summary {
   list-style-type: none;
   position: relative;
@@ -97,13 +103,11 @@ ul {
   padding-right: var(--toggle-all-padding-horizontal);
   padding-top: var(--toggle-all-padding-vertical);
 }
-.toggle-all-button:focus,
 .toggle-all-button:hover {
   background-color: var(
     --vscode-button-secondaryHoverBackground,
     var(--vscode-button-secondaryBackground, oklch(0% 0 0deg / 0))
   );
-  outline-style: none;
 }
 .toggle-all-button.hidden {
   display: none;
@@ -175,10 +179,8 @@ ul {
   padding-right: var(--padding--horizontal);
   padding-top: var(--letter-group-summary-padding-vertical);
 }
-.letter-group > summary:focus,
 .letter-group > summary:hover {
   color: var(--vscode-textLink-activeForeground);
-  outline-style: none;
 }
 .letter-group .count {
   color: var(--muted-foreground);

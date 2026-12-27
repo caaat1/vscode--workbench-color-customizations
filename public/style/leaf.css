@@ -91,13 +91,11 @@ body[data-representation='hsl'] .rgb-input {
   padding-right: var(--default-button-padding-horizontal);
   padding-top: var(--default-button-padding-vertical);
 }
-.default-button:focus,
 .default-button:hover {
   background-color: var(
     --vscode-button-secondaryHoverBackground,
     var(--vscode-button-secondaryBackground, oklch(0% 0 0deg / 0))
   );
-  outline-style: none;
 }
 .remove-button {
   background-color: oklch(0% 0 0deg / 0);
@@ -108,10 +106,8 @@ body[data-representation='hsl'] .rgb-input {
   line-height: 1;
   margin-left: 0.3em;
 }
-.remove-button:focus,
 .remove-button:hover {
   color: var(--warning-color);
-  outline-style: none;
 }
 .swatch {
   border-color: var(--widget-border);
