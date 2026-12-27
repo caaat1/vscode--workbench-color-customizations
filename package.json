@@ -136,5 +136,5 @@
     "watch": "node tool/bundle/script.ts --watch"
   },
   "type": "module",
-  "version": "0.1.57"
+  "version": "0.1.58"
 }
