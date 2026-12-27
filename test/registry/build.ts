@@ -1,4 +1,7 @@
-import type { Registry, RegistryEntry } from '@fibber/hwb-workbench/registry'
+import type {
+  Registry,
+  RegistryEntry,
+} from '@fibber/workbench-color-customizations-hwb/registry'
 
 type EntryFixture = Omit<RegistryEntry, 'requiresTransparency'> &
   Readonly<{ requiresTransparency?: boolean }>

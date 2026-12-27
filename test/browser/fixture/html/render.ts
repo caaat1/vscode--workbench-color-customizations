@@ -1,4 +1,4 @@
-import { registryMeta } from '@fibber/hwb-workbench/registry'
+import { registryMeta } from '@fibber/workbench-color-customizations-hwb/registry'
 
 import { renderColorEditorHtml } from '../../../../src/webviewRender/colorEditor.ts'
 import type { ColorEditorOption } from '../../../../src/webviewRender/option.ts'

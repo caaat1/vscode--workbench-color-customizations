@@ -1,4 +1,7 @@
-import { registry, writeRegistryId } from '@fibber/hwb-workbench/registry'
+import {
+  registry,
+  writeRegistryId,
+} from '@fibber/workbench-color-customizations-hwb/registry'
 
 import type { ColorChange } from '../../colorData/change.ts'
 import { readRecord } from '../../record/read.ts'

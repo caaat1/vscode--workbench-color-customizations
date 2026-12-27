@@ -1,4 +1,4 @@
-import type { Registry } from '@fibber/hwb-workbench/registry'
+import type { Registry } from '@fibber/workbench-color-customizations-hwb/registry'
 
 import { buildRegistry } from '../../registry/build.ts'
 

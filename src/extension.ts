@@ -1,7 +1,7 @@
 import { commands, workspace } from 'vscode'
 
-import { palettePath } from '@fibber/hwb-workbench/palette'
-import { settingsKey } from '@fibber/hwb-workbench/settings'
+import { palettePath } from '@fibber/workbench-color-customizations-hwb/palette'
+import { settingsKey } from '@fibber/workbench-color-customizations-hwb/settings'
 
 import { ColorBranchesPanel } from './colorBranchesPanel.ts'
 import type { ExtensionHost } from './extension/host.ts'

@@ -1,4 +1,7 @@
-import type { Registry, RegistryMeta } from '@fibber/hwb-workbench/registry'
+import type {
+  Registry,
+  RegistryMeta,
+} from '@fibber/workbench-color-customizations-hwb/registry'
 
 import type { CommitMode } from '../colorData/commit/mode.ts'
 import type { ColorModel } from '../colorData/model.ts'

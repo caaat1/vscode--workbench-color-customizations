@@ -2,6 +2,10 @@
 
 All notable changes to Workbench Color Editor. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## Unreleased
+
+The read-only message names the palette's command by its new name, `workbench-color-customizations-hwb write`.
+
 ## [0.3.5] - 2026-12-27
 
 The README links to the author's other extensions. Nothing else has changed.

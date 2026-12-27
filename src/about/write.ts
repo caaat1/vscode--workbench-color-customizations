@@ -1,4 +1,4 @@
-import { registryMeta } from '@fibber/hwb-workbench/registry'
+import { registryMeta } from '@fibber/workbench-color-customizations-hwb/registry'
 
 import { message } from '../message.ts'
 import { readRecord } from '../record/read.ts'

@@ -1,6 +1,6 @@
 import { Uri, workspace } from 'vscode'
 
-import { palettePath } from '@fibber/hwb-workbench/palette'
+import { palettePath } from '@fibber/workbench-color-customizations-hwb/palette'
 
 import { message } from '../../message.ts'
 

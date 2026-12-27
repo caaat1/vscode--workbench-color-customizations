@@ -73,7 +73,7 @@
     }
   },
   "dependencies": {
-    "@fibber/hwb-workbench": "github:caaat1/npm--workbench-color-customizations--hwb#v0.4.0",
+    "@fibber/workbench-color-customizations-hwb": "github:caaat1/npm--workbench-color-customizations--hwb#v0.5.0",
     "jsonc-parser": "^3.3.1"
   },
   "description": "Change the colors of VS Code's title bar, side bar, tabs, status bar and the rest of its window in a panel: search, sliders and a description for each of about a thousand colors.",

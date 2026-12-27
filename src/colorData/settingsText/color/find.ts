@@ -1,5 +1,5 @@
 import { parse } from 'jsonc-parser'
-import { settingsKey } from '@fibber/hwb-workbench/settings'
+import { settingsKey } from '@fibber/workbench-color-customizations-hwb/settings'
 
 import type { UnknownRecord } from '../../../record.ts'
 import { isRecord } from '../../../record/is.ts'

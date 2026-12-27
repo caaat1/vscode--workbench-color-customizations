@@ -19,7 +19,7 @@ GUI for editing VS Code's workbench.colorCustomizations.
 
 ## Color registry
 
-The extension reads VS Code's color ids, descriptions, transparency flags and deprecations from `@fibber/hwb-workbench/registry` (repo `caaat1/npm--workbench-color-customizations--hwb`), a typed module esbuild bundles into `out/extension.cjs`; `registryMeta` there gives the About message its date. For newer colors, run `pnpm run refresh` in that repo, release it, and raise the tag in this `package.json`.
+The extension reads VS Code's color ids, descriptions, transparency flags and deprecations from `@fibber/workbench-color-customizations-hwb/registry` (repo `caaat1/npm--workbench-color-customizations--hwb`), a typed module esbuild bundles into `out/extension.cjs`; `registryMeta` there gives the About message its date. For newer colors, run `pnpm run refresh` in that repo, release it, and raise the tag in this `package.json`.
 
 ## Conventions
 
@@ -86,7 +86,7 @@ A save edits the settings file's text, one color at a time (`colorData/settingsT
 - A new color goes to its alphabetical place, the order lint asks of the file's keys; colors already there are never moved.
 - Every comment stays, a removed color's own included.
 - A file with unsaved changes in an editor, or one that is not valid JSON, is refused with a message and left untouched.
-- A single-folder workspace holding a TypeScript palette at hwb-workbench's `palettePath` opens read-only: `hwb-workbench write` generates its `settings.json`, so an edit there would be overwritten. The page disables its controls (`data-read-only`), and `saveLiveColorData` refuses as well, for a palette that appears while the panel is open; a file watcher re-renders the panel when one comes or goes. A palette kept elsewhere (`--palette=<file>`) is not detected.
+- A single-folder workspace holding a TypeScript palette at workbench-color-customizations-hwb's `palettePath` opens read-only: `workbench-color-customizations-hwb write` generates its `settings.json`, so an edit there would be overwritten. The page disables its controls (`data-read-only`), and `saveLiveColorData` refuses as well, for a palette that appears while the panel is open; a file watcher re-renders the panel when one comes or goes. A palette kept elsewhere (`--palette=<file>`) is not detected.
 
 The safety net: every live save that changes the file writes a timestamped snapshot into `.workbench-color-customization-backup/` (git-ignored by a `.gitignore` of its own, sitting next to the settings file). Its name ends in `.json.backup`, since linters don't read Git's ignore list and would check a `.json`; snapshots older versions wrote as `.json` are renamed on the next save. The very first snapshot ever written there is prefixed `genesis-` and is permanent — pruning always skips it, so "what it looked like before this tool ever touched it" survives no matter how many further edits happen. Every other snapshot is ordinary rolling history, capped at the 3 most recent (oldest pruned automatically). Both live in the same folder rather than a loose file next to settings.json, specifically so there's nothing sitting outside that folder to reappear if deleted — deleting an individual snapshot (including the genesis one) is just gone; only the whole folder's contents are ever recreated, and only on the next live save. This covers "undo my last few edits" without being a full undo/redo stack over arbitrary history; that remains a known, deliberately deferred next step if more than a few restore points turn out to matter.
 

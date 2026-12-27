@@ -2,7 +2,7 @@ import {
   type Registry,
   type RegistryEntry,
   writeRegistryId,
-} from '@fibber/hwb-workbench/registry'
+} from '@fibber/workbench-color-customizations-hwb/registry'
 
 import { readRecord } from '../record/read.ts'
 import type { UnknownRecord } from '../record.ts'
