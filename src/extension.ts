@@ -4,7 +4,7 @@ import { ColorBranchesPanel } from './colorBranchesPanel.ts'
 import type { ExtensionHost } from './extension/host.ts'
 import { message } from './message.ts'
 
-const commandPrefix = 'workbench-color-customization'
+const commandPrefix = 'workbench-color-customizations'
 
 export function activate(host: ExtensionHost): undefined {
   const panel = new ColorBranchesPanel(host)

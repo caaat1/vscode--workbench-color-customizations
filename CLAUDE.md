@@ -1,4 +1,4 @@
-# workbench-color-customization
+# workbench-color-customizations
 
 GUI for editing VS Code's workbench.colorCustomizations.
 

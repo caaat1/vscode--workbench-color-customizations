@@ -11,7 +11,7 @@ type FakeSetting = Readonly<{
 
 function writeSettingId({
   key,
-  section = 'workbench-color-customization',
+  section = 'workbench-color-customizations',
   target = 'global',
 }: Omit<FakeSetting, 'value'>): string {
   return `${target}:${section}.${key}`

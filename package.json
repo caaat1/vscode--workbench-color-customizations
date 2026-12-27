@@ -7,17 +7,17 @@
   "contributes": {
     "commands": [
       {
-        "command": "workbench-color-customization.helloWorld",
+        "command": "workbench-color-customizations.helloWorld",
         "title": "Hello World"
       },
       {
-        "command": "workbench-color-customization.editWorkbenchColorCustomizations",
+        "command": "workbench-color-customizations.editWorkbenchColorCustomizations",
         "title": "Edit workbench.colorCustomizations"
       }
     ],
     "configuration": {
       "properties": {
-        "workbench-color-customization.commitMode": {
+        "workbench-color-customizations.commitMode": {
           "default": "immediate",
           "description": "When an edited color value is actually saved. More values may be added later (e.g. an explicit save action) — this is deliberately a mode switch, not a two-way toggle, so trying each is cheap.",
           "enum": [
@@ -30,7 +30,7 @@
           ],
           "type": "string"
         },
-        "workbench-color-customization.dataSource": {
+        "workbench-color-customizations.dataSource": {
           "default": "mock",
           "description": "Which data source the \"Edit workbench.colorCustomizations\" command reads and edits.",
           "enum": [
@@ -43,14 +43,14 @@
           ],
           "type": "string"
         },
-        "workbench-color-customization.immediateDebounceMs": {
+        "workbench-color-customizations.immediateDebounceMs": {
           "default": 300,
           "description": "In immediate commit mode, how long (ms) typing must pause before the hex field's value is saved — 0 saves the instant each keystroke produces a valid value. Only affects typing in the hex field; slider drags always commit on release regardless of this setting.",
           "minimum": 0,
           "type": "number"
         }
       },
-      "title": "workbench-color-customization"
+      "title": "workbench-color-customizations"
     }
   },
   "dependencies": {
@@ -98,7 +98,7 @@
     ]
   },
   "main": "./out/extension.cjs",
-  "name": "workbench-color-customization",
+  "name": "workbench-color-customizations",
   "packageManager": "pnpm@12.30.1",
   "prettier": "@fibber/eslint-config-taut/prettier.json",
   "scripts": {

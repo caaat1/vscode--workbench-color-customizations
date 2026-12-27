@@ -1,6 +1,6 @@
 {
-  "workbench-color-customization.commitMode": "onBlurOrEnter",
-  "workbench-color-customization.dataSource": "live",
+  "workbench-color-customizations.commitMode": "onBlurOrEnter",
+  "workbench-color-customizations.dataSource": "live",
   "workbench.colorCustomizations": {
     "editorGroupHeader.border": "#001a1aff",
     "editorGroupHeader.noTabsBackground": "#2c1accff",
