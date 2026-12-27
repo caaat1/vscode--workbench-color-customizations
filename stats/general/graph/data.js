@@ -891,6 +891,7 @@ const raw = [
     },
   },
   {
+    commit: 'a418250 Open a color with a click anywhere on its line',
     label: '12/27 18:48',
     withTest: {
       bytePerEntry: 663,
@@ -915,6 +916,33 @@ const raw = [
       file: 166,
       line: 6209,
       linePerFile: 37.4,
+    },
+  },
+  {
+    label: '12/27 19:34',
+    withTest: {
+      bytePerEntry: 666,
+      entry: 260,
+      linePerEntry: 24,
+      byteAllocated: 708608,
+      byte: 173135,
+      bytePerFile: 1043,
+      bytePerLine: 27.8,
+      file: 166,
+      line: 6237,
+      linePerFile: 37.6,
+    },
+    withoutTest: {
+      bytePerEntry: 666,
+      entry: 260,
+      linePerEntry: 24,
+      byteAllocated: 708608,
+      byte: 173135,
+      bytePerFile: 1043,
+      bytePerLine: 27.8,
+      file: 166,
+      line: 6237,
+      linePerFile: 37.6,
     },
   },
 ]

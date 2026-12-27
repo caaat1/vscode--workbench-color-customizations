@@ -76,6 +76,15 @@ async function readFile(uri: FakeUri): Promise<Uint8Array> {
   return Buffer.from(text, 'utf8')
 }
 
+async function rename(
+  source: FakeUri,
+  target: FakeUri,
+  option: FakeCopyOption = {}
+): Promise<undefined> {
+  await copy(source, target, option)
+  await deleteFile(source)
+}
+
 async function writeFile(
   uri: FakeUri,
   byte: Readonly<ArrayLike<number>>
@@ -91,5 +100,6 @@ export const fileSystem = {
   delete: deleteFile,
   readDirectory,
   readFile,
+  rename,
   writeFile,
 }

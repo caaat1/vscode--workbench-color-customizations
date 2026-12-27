@@ -8,6 +8,7 @@ import { loadLiveColorData } from '../../../../src/colorData/store/live/load.ts'
 import { findPalette } from '../../../../src/colorData/store/target.ts'
 import { message } from '../../../../src/message.ts'
 import { readRecord } from '../../../../src/record/read.ts'
+import { compareText } from '../../../../src/text/compare.ts'
 import { fake } from '../../../fake/vscode/control.ts'
 
 const backupName = '.workbench-color-customization-backup'
@@ -41,7 +42,7 @@ function readJson(path: string): object {
 }
 
 function listBackup(folder: string): readonly string[] {
-  return fake.listFolder(folder).filter((name) => name.endsWith('.json'))
+  return fake.listFolder(folder).filter((name) => name.endsWith('.json.backup'))
 }
 
 function listGenesis(folder: string): readonly string[] {
@@ -218,6 +219,36 @@ await test('Git is told to ignore the backups', async () => {
   await saveLiveColorData(change)
   assert.equal(fake.readFile(`${settingsBackup}/.gitignore`), '*\n')
   assert.ok(!listBackup(settingsBackup).includes('.gitignore'))
+})
+
+await test('no backup has a name that linters read', async () => {
+  openFolder(plain)
+  await saveInTurn(['0', '1'])
+  assert.deepEqual(
+    fake.listFolder(settingsBackup).filter((name) => name.endsWith('.json')),
+    []
+  )
+})
+
+await test('backups under their former names are renamed and count', async () => {
+  const former = ['genesis-2020', '2021', '2022', '2023']
+  for (const name of former) {
+    fake.writeFile(`${settingsBackup}/${name}.json`, name)
+  }
+  mock.timers.setTime(Date.UTC(2026, 0))
+  openFolder(plain)
+  await saveLiveColorData(change)
+  assert.deepEqual(fake.listFolder(settingsBackup).toSorted(compareText), [
+    '.gitignore',
+    '2022.json.backup',
+    '2023.json.backup',
+    '2026-01-01T00-00-00-000Z.json.backup',
+    'genesis-2020.json.backup',
+  ])
+  assert.equal(
+    fake.readFile(`${settingsBackup}/genesis-2020.json.backup`),
+    'genesis-2020'
+  )
 })
 
 await test('only the three newest rolling backups are kept', async () => {

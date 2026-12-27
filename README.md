@@ -69,7 +69,7 @@ Your **User settings are never changed**. A color set only there is shown too, a
 
 ### Backups
 
-Before each save, the settings file is copied into a folder named `.workbench-color-customization-backup` beside it. The folder keeps the three latest copies, and the very first one, whose name starts with `genesis`. Git ignores the folder.
+Before each save, the settings file is copied into a folder named `.workbench-color-customization-backup` beside it. The folder keeps the three latest copies, and the very first one, whose name starts with `genesis`. Git ignores the folder, and the copies end in `.json.backup`, so that linters leave them alone.
 
 To go back, open a copy and paste its content over the settings file. The open panel follows as soon as you save.
 

@@ -2,6 +2,10 @@
 
 All notable changes to Workbench Color Editor. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## Unreleased
+
+The backup copies of the settings file end in `.json.backup`, in place of `.json`, so that linters no longer check them. Copies from earlier versions are renamed at the next save.
+
 ## [0.3.3] - 2026-12-27
 
 A click anywhere on the line of a color opens its sliders and puts the cursor into its field. A click between two sliders no longer closes them.
