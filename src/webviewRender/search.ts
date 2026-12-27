@@ -14,6 +14,7 @@ export function renderSearchHtml(): string {
     class: 'search-input',
     id: 'search-input',
     placeholder: text.placeholder,
+    title: text.title,
     type: 'search',
   })
   const clear = renderHtmlElement(

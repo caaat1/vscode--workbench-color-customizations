@@ -28,7 +28,7 @@ The panel lists the colors VS Code lets you set through [`workbench.colorCustomi
 
 - **Dimmed or not**: a letter, group or color is at full strength when you have set something in it, and dimmed when you haven't. You can see where your colors are while the list is still folded.
 - **Hover** over a letter or a group to see what is in it without opening it, and over a color's name to read its description.
-- **Search** looks through names and descriptions, and says how many colors it found by each. Clearing the search brings the list back as you left it.
+- **Search** filters the list to the colors whose name or description contains your text, and says how many colors it found by each. Clearing the search brings the list back as you left it.
 - **Expand all** and **Collapse all** have a way back: the same button then returns to the groups you had open.
 - **Letter buttons** above and below the list jump to the letters that are out of view.
 
@@ -69,7 +69,7 @@ Your **User settings are never changed**. A color set only there is shown too, a
 
 ### Backups
 
-Before each save, the settings file is copied into a folder named `.workbench-color-customization-backup` beside it. The folder keeps the three latest copies, and the very first one, whose name starts with `genesis`. Git ignores the folder.
+Before each save, the settings file is copied into a folder named `.workbench-color-customization-backup` beside it. The folder keeps the three latest copies, and the very first one, whose name starts with `genesis`. Git ignores the folder, and the copies end in `.json.backup`, so that linters leave them alone.
 
 To go back, open a copy and paste its content over the settings file. The open panel follows as soon as you save.
 

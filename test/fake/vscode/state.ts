@@ -12,6 +12,14 @@ type FakeConfigListener = (
   event: Readonly<{ affectsConfiguration: (section: string) => boolean }>
 ) => unknown
 
+type FakeFileEvent = 'create' | 'delete'
+
+type FakeFileListener = Readonly<{
+  event: FakeFileEvent
+  glob: string
+  run: () => unknown
+}>
+
 class FakeState {
   static #current: FakeState | undefined
 
@@ -24,6 +32,8 @@ class FakeState {
   public readonly errorList: string[] = []
 
   public readonly executedList: (readonly string[])[] = []
+
+  public readonly fileListenerSet = new Set<FakeFileListener>()
 
   public readonly fileMap = new Map<string, string>()
 
@@ -48,4 +58,4 @@ class FakeState {
 }
 
 export { FakeState }
-export type { FakeConfigListener, FakeWorkspace }
+export type { FakeConfigListener, FakeFileEvent, FakeWorkspace }

@@ -7,6 +7,9 @@ const rollingLimit = 3
 const genesisPrefix = 'genesis-'
 const ignoreName = '.gitignore'
 const ignoreText = '*\n'
+const formerExtension = '.json'
+const backupSuffix = '.backup'
+const backupExtension = `${formerExtension}${backupSuffix}`
 
 function writeTimestamp(): string {
   const now = new Date()
@@ -20,6 +23,24 @@ async function copyTo(
   await workspace.fs.copy(source, target, { overwrite: true })
 }
 
+async function renameFormer(folder: Readonly<Uri>): Promise<undefined> {
+  const entry = await workspace.fs.readDirectory(folder)
+  const former = entry
+    .filter(
+      ([name, type]) => type === FileType.File && name.endsWith(formerExtension)
+    )
+    .map(([name]) => name)
+  await Promise.all(
+    former.map(async (name) => {
+      await workspace.fs.rename(
+        Uri.joinPath(folder, name),
+        Uri.joinPath(folder, `${name}${backupSuffix}`),
+        { overwrite: true }
+      )
+    })
+  )
+}
+
 async function writeGenesis(
   settingsUri: Readonly<Uri>,
   folder: Readonly<Uri>
@@ -28,7 +49,10 @@ async function writeGenesis(
   if (entry.every(([name]) => !name.startsWith(genesisPrefix))) {
     await copyTo(
       settingsUri,
-      Uri.joinPath(folder, `${genesisPrefix}${writeTimestamp()}.json`)
+      Uri.joinPath(
+        folder,
+        `${genesisPrefix}${writeTimestamp()}${backupExtension}`
+      )
     )
   }
 }
@@ -64,7 +88,11 @@ export async function writeBackup(
   const folder = Uri.joinPath(settingsUri, '..', folderName)
   await workspace.fs.createDirectory(folder)
   await writeIgnore(folder)
+  await renameFormer(folder)
   await writeGenesis(settingsUri, folder)
-  await copyTo(settingsUri, Uri.joinPath(folder, `${writeTimestamp()}.json`))
+  await copyTo(
+    settingsUri,
+    Uri.joinPath(folder, `${writeTimestamp()}${backupExtension}`)
+  )
   await removeExcess(folder)
 }

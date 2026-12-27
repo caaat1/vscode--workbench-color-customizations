@@ -2,6 +2,14 @@
 
 All notable changes to Workbench Color Editor. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [0.3.4] - 2026-12-27
+
+The backup copies of the settings file end in `.json.backup`, in place of `.json`, so that linters no longer check them. Copies from earlier versions are renamed at the next save.
+
+The search box has a tooltip saying what its text does: it filters the list.
+
+An open panel becomes read-only as soon as a TypeScript palette appears in the project, and editable again when the palette goes. It used to notice only at the next change of the settings.
+
 ## [0.3.3] - 2026-12-27
 
 A click anywhere on the line of a color opens its sliders and puts the cursor into its field. A click between two sliders no longer closes them.
@@ -45,4 +53,5 @@ Never published on the Marketplace.
 [0.3.0]: https://github.com/caaat1/vscode--workbench-color-customizations/releases/tag/v0.3.0
 [0.3.1]: https://github.com/caaat1/vscode--workbench-color-customizations/releases/tag/v0.3.1
 [0.3.2]: https://github.com/caaat1/vscode--workbench-color-customizations/releases/tag/v0.3.2
+[0.3.4]: https://github.com/caaat1/vscode--workbench-color-customizations/releases/tag/v0.3.4
 [0.3.3]: https://github.com/caaat1/vscode--workbench-color-customizations/releases/tag/v0.3.3

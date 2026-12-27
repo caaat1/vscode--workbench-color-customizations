@@ -9,7 +9,7 @@ import {
   type FakeSettingValue,
   writeSettingId,
 } from './setting.ts'
-import { FakeState } from './state.ts'
+import { type FakeFileEvent, FakeState } from './state.ts'
 import { Uri } from './uri.ts'
 
 type FakeWorkspacePath = Readonly<{
@@ -90,6 +90,27 @@ async function announceSetting(changed: string): Promise<undefined> {
   )
 }
 
+async function announceFile(
+  event: FakeFileEvent,
+  filePath: string
+): Promise<undefined> {
+  await Promise.all(
+    [...FakeState.current.fileListenerSet]
+      .filter(
+        (listener) =>
+          listener.event === event &&
+          path.posix.matchesGlob(filePath, listener.glob)
+      )
+      .map(async ({ run }) => {
+        await run()
+      })
+  )
+}
+
+function removeFile(filePath: string): undefined {
+  FakeState.current.fileMap.delete(filePath)
+}
+
 async function runCommand(id: string): Promise<undefined> {
   const run = FakeState.current.commandMap.get(id)
   if (run === undefined) {
@@ -99,6 +120,7 @@ async function runCommand(id: string): Promise<undefined> {
 }
 
 export const fake = {
+  announceFile,
   announceSetting,
   get commandList(): readonly string[] {
     return FakeState.current.commandMap.keys().toArray()
@@ -121,6 +143,7 @@ export const fake = {
   },
   readFile,
   readSetting,
+  removeFile,
   reset: (): undefined => {
     FakeState.reset()
   },
