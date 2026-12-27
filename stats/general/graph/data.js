@@ -805,6 +805,7 @@ const raw = [
     },
   },
   {
+    commit: '7b144c0 Let every scroll button come to rest gently',
     label: '12/27 17:35',
     withTest: {
       bytePerEntry: 650,
@@ -829,6 +830,33 @@ const raw = [
       file: 162,
       line: 5983,
       linePerFile: 36.9,
+    },
+  },
+  {
+    label: '12/27 17:47',
+    withTest: {
+      bytePerEntry: 656,
+      entry: 257,
+      linePerEntry: 23.6,
+      byteAllocated: 696320,
+      byte: 168698,
+      bytePerFile: 1035,
+      bytePerLine: 27.8,
+      file: 163,
+      line: 6062,
+      linePerFile: 37.2,
+    },
+    withoutTest: {
+      bytePerEntry: 656,
+      entry: 257,
+      linePerEntry: 23.6,
+      byteAllocated: 696320,
+      byte: 168698,
+      bytePerFile: 1035,
+      bytePerLine: 27.8,
+      file: 163,
+      line: 6062,
+      linePerFile: 37.2,
     },
   },
 ]

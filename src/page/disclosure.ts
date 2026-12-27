@@ -2,20 +2,36 @@ import { pageDisclosureMs } from './disclosure/duration.ts'
 import { readPageMotionDuration } from './motion/duration/read.ts'
 import { requirePageElement } from './element/require.ts'
 
-export class PageDisclosure {
+type PageDisclosureOpened = (summary: HTMLElement, height: number) => undefined
+
+type PageDisclosureOption = Readonly<{
+  opened: PageDisclosureOpened
+  settle: () => undefined
+}>
+
+class PageDisclosure {
   #animation: Animation | undefined
 
   readonly #content: HTMLElement
 
   readonly #details: HTMLElement
 
+  readonly #opened: PageDisclosureOpened
+
   readonly #settle: () => undefined
+
+  readonly #summary: HTMLElement
 
   #timer: number | undefined
 
-  public constructor(details: HTMLElement, settle: () => undefined) {
+  public constructor(
+    details: HTMLElement,
+    { opened, settle }: PageDisclosureOption
+  ) {
     this.#details = details
+    this.#opened = opened
     this.#settle = settle
+    this.#summary = requirePageElement(':scope > summary', HTMLElement, details)
     this.#content = requirePageElement(
       ':scope > summary + *',
       HTMLElement,
@@ -33,11 +49,7 @@ export class PageDisclosure {
   }
 
   public watch(): undefined {
-    requirePageElement(
-      ':scope > summary',
-      HTMLElement,
-      this.#details
-    ).addEventListener('click', (event) => {
+    this.#summary.addEventListener('click', (event) => {
       event.preventDefault()
       this.#toggle()
     })
@@ -66,7 +78,9 @@ export class PageDisclosure {
     this.#content.style.height = '0px'
     this.#details.setAttribute('open', '')
     this.#settle()
-    this.#move(0, this.#content.scrollHeight)
+    const { scrollHeight } = this.#content
+    this.#move(0, scrollHeight)
+    this.#opened(this.#summary, scrollHeight)
   }
 
   #rest(): undefined {
@@ -89,3 +103,6 @@ export class PageDisclosure {
     }
   }
 }
+
+export { PageDisclosure }
+export type { PageDisclosureOpened }

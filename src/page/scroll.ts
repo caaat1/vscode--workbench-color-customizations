@@ -36,6 +36,14 @@ export class PageScroll {
 
   #timer: number | undefined
 
+  public showOpened(summary: HTMLElement, height: number): undefined {
+    if (this.#measureHidden(summary, height) > 0) {
+      this.#glide.start(
+        () => this.#content.scrollTop + this.#measureHidden(summary, height)
+      )
+    }
+  }
+
   public watch(): undefined {
     this.#nav.watch()
     this.#nav.show()
@@ -84,6 +92,14 @@ export class PageScroll {
         slot: requirePageElement('#footer-letter-jump-buttons', HTMLElement),
       }),
     ]
+  }
+
+  #measureHidden(summary: HTMLElement, height: number): number {
+    const line = summary.getBoundingClientRect()
+    const { bottom, top } = this.#content.getBoundingClientRect()
+    const { scrollPaddingBottom } = getComputedStyle(this.#content)
+    const gap = Number(scrollPaddingBottom.replace('px', ''))
+    return Math.min(line.bottom + height + gap - bottom, line.top - top)
   }
 
   #renderLetter(): undefined {

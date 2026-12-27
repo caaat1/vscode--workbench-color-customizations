@@ -7,6 +7,7 @@ All notable changes to Workbench Color Editor. The format follows [Keep a Change
 ### Changed
 
 - The open panel shows colors changed in the settings file by hand, without a new start.
+- Opening a letter or a group near the bottom scrolls the list far enough to show what it holds.
 - The scroll buttons slow down before they reach the end of the list, instead of stopping short at full speed.
 
 ## [0.2.0] - 2026-12-27
