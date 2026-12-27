@@ -2,9 +2,13 @@
 
 All notable changes to Workbench Color Editor. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [0.3.1] - 2026-12-27
+
+The first public version. The name on the Marketplace, its description and its keywords now say which parts of the window the colors belong to.
+
 ## [0.3.0] - 2026-12-27
 
-The first public version.
+Never published on the Marketplace.
 
 ### Changed
 
@@ -26,3 +30,4 @@ Never published on the Marketplace.
 
 [0.2.0]: https://github.com/caaat1/vscode--workbench-color-customizations/releases/tag/v0.2.0
 [0.3.0]: https://github.com/caaat1/vscode--workbench-color-customizations/releases/tag/v0.3.0
+[0.3.1]: https://github.com/caaat1/vscode--workbench-color-customizations/releases/tag/v0.3.1

@@ -76,7 +76,7 @@
     "@fibber/hwb-workbench": "github:caaat1/npm--workbench-color-customizations--hwb#v0.4.0",
     "jsonc-parser": "^3.3.1"
   },
-  "description": "Change the colors of VS Code's own interface in a panel: search, sliders and a description for each of about a thousand colors.",
+  "description": "Change the colors of VS Code's title bar, side bar, tabs, status bar and the rest of its window in a panel: search, sliders and a description for each of about a thousand colors.",
   "devDependencies": {
     "@fibber/eslint-config-taut": "github:caaat1/eslint--config--taut#v0.1.15",
     "@playwright/test": "1.62.0",
@@ -95,7 +95,7 @@
     "stylelint-order": "^8.1.1",
     "typescript": "6.0.3"
   },
-  "displayName": "Workbench Color Editor",
+  "displayName": "Workbench Color Editor: Title Bar, Status Bar & Window Colors",
   "engines": {
     "node": "^24.15.0 || >=26.0.0",
     "vscode": "^1.125.0"
@@ -124,7 +124,9 @@
     "status bar",
     "theme",
     "title bar",
-    "workbench"
+    "window color",
+    "workbench",
+    "workspace color"
   ],
   "license": "Apache-2.0",
   "lint-staged": {
@@ -174,5 +176,5 @@
     "watch": "node tool/bundle/script.ts --watch"
   },
   "type": "module",
-  "version": "0.3.0"
+  "version": "0.3.1"
 }
