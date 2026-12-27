@@ -127,6 +127,7 @@ const raw = [
     },
   },
   {
+    commit: 'f7a72b5 Name the extension after the setting it edits',
     label: '12/27 12:43',
     withTest: {
       bytePerEntry: 660,
