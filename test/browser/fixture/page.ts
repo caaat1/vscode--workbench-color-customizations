@@ -104,7 +104,7 @@ class FixturePage {
 
   public async readHeight(): Promise<number> {
     return await this.#driver.evaluate(
-      () => globalThis.document.documentElement.scrollHeight
+      () => globalThis.document.querySelector('.content')?.scrollHeight ?? 0
     )
   }
 
@@ -117,12 +117,14 @@ class FixturePage {
   }
 
   public async readScroll(): Promise<number> {
-    return await this.#driver.evaluate(() => globalThis.scrollY)
+    return await this.#driver.evaluate(
+      () => globalThis.document.querySelector('.content')?.scrollTop ?? 0
+    )
   }
 
   public async scrollTo(top: number): Promise<undefined> {
     await this.#driver.evaluate((next) => {
-      globalThis.scrollTo(0, next)
+      globalThis.document.querySelector('.content')?.scrollTo(0, next)
     }, top)
     await this.#driver.waitForTimeout(fixtureSettleMs.letterJumpRebuild)
   }

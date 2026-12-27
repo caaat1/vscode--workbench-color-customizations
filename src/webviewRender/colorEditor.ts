@@ -16,6 +16,7 @@ export function renderColorEditorHtml(option: ColorEditorOption): string {
     { id: 'property-list' },
     `\n${renderPropertyListHtml(option)}\n`
   )
+  const content = renderHtmlElement('main', { class: 'content' }, `\n${list}\n`)
   const editor = renderHtmlElement(
     'div',
     {
@@ -24,7 +25,7 @@ export function renderColorEditorHtml(option: ColorEditorOption): string {
       'data-read-only': String(option.isReadOnly),
       id: 'color-editor',
     },
-    `\n${renderMastheadHtml(option, hasEntry)}\n${list}\n`
+    `\n${renderMastheadHtml(option, hasEntry)}\n${content}\n`
   )
   return renderPage(
     option,

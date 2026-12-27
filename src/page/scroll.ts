@@ -11,9 +11,11 @@ import { PageScrollReveal } from './scroll/reveal.ts'
 const settleMs = 50
 
 export class PageScroll {
+  readonly #content = requirePageElement('.content', HTMLElement)
+
   readonly #footer = requirePageElement('.services', HTMLElement)
 
-  readonly #glide = new PageScrollGlide(() => {
+  readonly #glide = new PageScrollGlide(this.#content, () => {
     this.#renderLetter()
   })
 
@@ -23,17 +25,14 @@ export class PageScroll {
 
   readonly #letter = this.#listLetterBar()
 
-  readonly #nav = new PageScrollNav(this.#glide)
+  readonly #nav = new PageScrollNav(this.#content, this.#glide)
 
   readonly #press = new PagePress(() => {
     this.#update()
     this.#reveal.release()
   })
 
-  readonly #reveal = new PageScrollReveal({
-    glide: this.#glide,
-    press: this.#press,
-  })
+  readonly #reveal = new PageScrollReveal(this.#press)
 
   #timer: number | undefined
 
@@ -55,8 +54,8 @@ export class PageScroll {
     this.#glide.start(
       () =>
         summary.getBoundingClientRect().top +
-        window.scrollY -
-        this.#masthead.getBoundingClientRect().height
+        this.#content.scrollTop -
+        this.#content.getBoundingClientRect().top
     )
   }
 
@@ -110,7 +109,8 @@ export class PageScroll {
   #watchSize(): undefined {
     const update = this.#update.bind(this)
     const observer = new ResizeObserver(update)
-    observer.observe(document.documentElement)
-    window.addEventListener('scroll', update, { passive: true })
+    observer.observe(this.#content)
+    observer.observe(requirePageElement('#property-list', HTMLElement))
+    this.#content.addEventListener('scroll', update, { passive: true })
   }
 }

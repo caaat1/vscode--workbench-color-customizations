@@ -25,15 +25,32 @@ body {
   display: flex;
   flex-direction: column;
   font-family: var(--vscode-font-family);
+  height: 100vh;
   margin-bottom: var(--body-margin);
   margin-left: var(--body-margin);
   margin-right: var(--body-margin);
   margin-top: var(--body-margin);
-  min-height: 100vh;
   padding-bottom: 0;
   padding-left: var(--body-padding-horizontal);
   padding-right: var(--body-padding-horizontal);
   padding-top: 0;
+}
+#color-editor {
+  display: flex;
+  flex-basis: 0;
+  flex-direction: column;
+  flex-grow: 1;
+}
+.content {
+  --content-gap: 0.5em;
+  flex-basis: 0;
+  flex-grow: 1;
+  margin-right: calc(var(--body-padding-horizontal) * -1);
+  min-height: 6em;
+  overflow-y: auto;
+  padding-bottom: var(--content-gap);
+  padding-right: var(--body-padding-horizontal);
+  scroll-padding-bottom: var(--content-gap);
 }
 :focus-visible {
   outline-color: var(--vscode-focusBorder, currentcolor);
@@ -242,11 +259,9 @@ ul {
   border-bottom-color: var(--widget-border);
   border-bottom-style: solid;
   border-bottom-width: var(--border-width);
+  flex-shrink: 0;
   padding-bottom: 0.5em;
   padding-top: 0.5em;
-  position: sticky;
-  top: 0;
-  z-index: calc(var(--z-index--max) - 3);
 }
 .tier-caption {
   color: var(--muted-foreground);

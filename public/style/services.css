@@ -5,15 +5,14 @@
   border-top-color: var(--widget-border);
   border-top-style: solid;
   border-top-width: var(--border-width);
-  bottom: 0;
   display: flex;
   flex-direction: column;
-  margin-top: auto;
+  flex-shrink: 0;
   padding-bottom: var(--padding--vertical);
   padding-left: var(--padding--horizontal);
   padding-right: var(--padding--horizontal);
   padding-top: var(--padding--vertical);
-  position: sticky;
+  position: relative;
   row-gap: 0.4em;
   z-index: calc(var(--z-index--max) - 1);
 }

@@ -20,6 +20,8 @@ export class PageSearch {
 
   readonly #list = requirePageElement('#property-list', HTMLElement)
 
+  readonly #content = requirePageElement('.content', HTMLElement)
+
   readonly #fade = new PageFade(this.#list)
 
   #origin: PageSearchOrigin | undefined
@@ -73,14 +75,14 @@ export class PageSearch {
       each.open = this.#origin.opened.has(each)
     }
     this.#result.classList.add('hidden')
-    window.scrollTo(0, this.#origin.scrollTop)
+    this.#content.scrollTo(0, this.#origin.scrollTop)
     this.#origin = undefined
   }
 
   #filter(query: string): undefined {
     this.#origin ??= {
       opened: new Set(this.#listDetails().filter(({ open }) => open)),
-      scrollTop: window.scrollY,
+      scrollTop: this.#content.scrollTop,
     }
     const { byName, total } = filterPageSearchLetter(
       listPageElement(':scope > details', HTMLElement, this.#list),
@@ -88,7 +90,7 @@ export class PageSearch {
     )
     this.#result.textContent = message.page.search.found(total, byName)
     this.#result.classList.remove('hidden')
-    window.scrollTo(0, 0)
+    this.#content.scrollTo(0, 0)
   }
 
   #listDetails(): readonly HTMLDetailsElement[] {

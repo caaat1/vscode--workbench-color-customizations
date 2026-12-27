@@ -1,30 +1,28 @@
-import { requirePageElement } from '../element/require.ts'
+import { readPageMotionDuration } from '../motion/duration/read.ts'
 import type { PagePress } from '../press.ts'
 
-import type { PageScrollGlide } from './glide.ts'
+const durationMs = 300
 
-type RevealPart = Readonly<{
-  glide: Readonly<Pick<PageScrollGlide, 'start'>>
-  press: Readonly<Pick<PagePress, 'isHeld'>>
-}>
+function chooseBehavior(): ScrollBehavior {
+  if (readPageMotionDuration(durationMs) === 0) {
+    return 'instant'
+  }
+  return 'smooth'
+}
 
 export class PageScrollReveal {
-  readonly #footer = requirePageElement('.services', HTMLElement)
-
   #isWaiting = false
-
-  readonly #masthead = requirePageElement('.page', HTMLElement)
 
   readonly #observer = new ResizeObserver(() => {
     this.#show()
   })
 
-  readonly #part: RevealPart
+  readonly #press: Readonly<Pick<PagePress, 'isHeld'>>
 
   #row: HTMLElement | undefined
 
-  public constructor(part: RevealPart) {
-    this.#part = part
+  public constructor(press: Readonly<Pick<PagePress, 'isHeld'>>) {
+    this.#press = press
   }
 
   public release(): undefined {
@@ -53,24 +51,14 @@ export class PageScrollReveal {
     }
   }
 
-  #measureHidden(): number {
-    if (this.#row === undefined) {
-      return 0
-    }
-    const row = this.#row.getBoundingClientRect()
-    const above = row.top - this.#masthead.getBoundingClientRect().bottom
-    const below = row.bottom - this.#footer.getBoundingClientRect().top
-    return Math.min(above, Math.max(below, 0))
-  }
-
   #show(): undefined {
-    const {
-      glide,
-      press: { isHeld },
-    } = this.#part
+    const { isHeld } = this.#press
     this.#isWaiting = isHeld
-    if (!isHeld && this.#measureHidden() !== 0) {
-      glide.start(() => window.scrollY + this.#measureHidden())
+    if (!isHeld) {
+      this.#row?.scrollIntoView({
+        behavior: chooseBehavior(),
+        block: 'nearest',
+      })
     }
   }
 }

@@ -15,16 +15,12 @@ test('the menu opens upward, fully inside the viewport', async ({ page }) => {
   expect(fixture.errorList).toEqual([])
 })
 
-test('the menu covers the heading where there is little room', async ({
-  page,
-}) => {
+test('the settings open in full in a low window', async ({ page }) => {
   const fixture = await FixturePage.open(page)
   await page.setViewportSize(lowViewport)
   await page.locator('#settings-button').click()
   const { y: top } = await fixture.readBox('#settings-dropdown')
-  const masthead = await fixture.readBox('.page')
   expect(top).toBeGreaterThanOrEqual(0)
-  expect(top).toBeLessThan(masthead.y + masthead.height)
   await page.locator('#color-model-select').click({ trial: true })
   expect(fixture.errorList).toEqual([])
 })

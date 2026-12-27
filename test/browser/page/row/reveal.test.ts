@@ -13,6 +13,7 @@ type RevealRoom = Readonly<{ above: number; below: number }>
 const fullKey = 'statusBar.background'
 const field = `input.rgb-input[data-full-key="${fullKey}"]`
 const row = `li.leaf:has(${field})`
+const gap = 8
 const slack = 1
 
 async function readRoom(fixture: RevealFixture): Promise<RevealRoom> {
@@ -58,6 +59,11 @@ async function expectWhole(fixture: RevealFixture): Promise<undefined> {
   expect(below).toBeGreaterThan(-slack)
 }
 
+async function expectGap(fixture: RevealFixture): Promise<undefined> {
+  const { below } = await readRoom(fixture)
+  expect(below).toBeCloseTo(gap, 0)
+}
+
 for (const colorModel of colorModelList) {
   test(`a row opened just above the footer shows whole, as ${colorModel}`, async ({
     page,
@@ -70,6 +76,7 @@ for (const colorModel of colorModelList) {
     await expect(page.locator(row).locator('.sliders')).toBeVisible()
     await expect(fixture.findField(fullKey)).toBeFocused()
     await expectWhole(fixture)
+    await expectGap(fixture)
     expect(fixture.errorList).toEqual([])
   })
 }
@@ -109,4 +116,17 @@ test('a row reached with the keyboard comes out from the heading', async ({
   await fixture.findField(fullKey).focus()
   await page.waitForTimeout(fixtureSettleMs.scrollAnimation)
   await expectWhole(fixture)
+})
+
+test('a group line reached with the keyboard is not hidden', async ({
+  page,
+}) => {
+  const fixture = await FixturePage.open(page)
+  await fixture.expandAll()
+  const line = '.letter-group:last-child > summary'
+  await page.locator(line).focus()
+  await page.waitForTimeout(fixtureSettleMs.scrollAnimation)
+  const { height, y: top } = await fixture.readBox(line)
+  const footer = await fixture.readBox('.services')
+  expect(top + height).toBeLessThan(footer.y + slack)
 })

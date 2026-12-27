@@ -6,11 +6,14 @@ const durationMs = 300
 const easePower = 3
 
 export class PageScrollGlide {
+  readonly #content: HTMLElement
+
   readonly #rest: () => undefined
 
   #runCount = 0
 
-  public constructor(rest: () => undefined) {
+  public constructor(content: HTMLElement, rest: () => undefined) {
+    this.#content = content
     this.#rest = rest
   }
 
@@ -22,11 +25,11 @@ export class PageScrollGlide {
     this.#runCount += 1
     const run = {
       readTarget,
-      start: window.scrollY,
+      start: this.#content.scrollTop,
       startTime: performance.now(),
     }
     if (readPageMotionDuration(durationMs) === 0) {
-      window.scrollTo(0, readTarget())
+      this.#content.scrollTo(0, readTarget())
       this.#finish(run)
     } else {
       this.#request(run)
@@ -40,7 +43,7 @@ export class PageScrollGlide {
     }
 
     this.#rest()
-    window.scrollTo(0, readTarget())
+    this.#content.scrollTo(0, readTarget())
   }
 
   #request(run: PageScrollGlideRun): undefined {
@@ -52,7 +55,10 @@ export class PageScrollGlide {
   #step(now: number, run: PageScrollGlideRun): undefined {
     const progress = Math.min((now - run.startTime) / durationMs, 1)
     const eased = 1 - (1 - progress) ** easePower
-    window.scrollTo(0, run.start + (run.readTarget() - run.start) * eased)
+    this.#content.scrollTo(
+      0,
+      run.start + (run.readTarget() - run.start) * eased
+    )
     if (progress < 1) {
       this.#request(run)
     } else {
