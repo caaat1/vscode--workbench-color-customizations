@@ -14,7 +14,9 @@ liftPageVeilOnceLoaded()
 const host = connectPageHost()
 const menuList = [new PageMenu('menu'), new PageMenu('settings')]
 const scroll = new PageScroll()
-const tree = new PageTree()
+const tree = new PageTree((summary, height) => {
+  scroll.showOpened(summary, height)
+})
 const search = new PageSearch(() => {
   tree.refresh()
 })

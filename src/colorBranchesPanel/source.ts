@@ -1,3 +1,4 @@
+import type { ColorChange } from '../colorData/change.ts'
 import { withRemovedLeaf, withUpdatedLeafColor } from '../colorData/branch.ts'
 import { DEFAULT_COLOR_VALUE } from '../colorData/default.ts'
 import { isDefaultColorValue } from '../colorData/default/is.ts'
@@ -20,12 +21,22 @@ type SourceChange = (source: unknown) => Readonly<Record<string, unknown>>
 
 const hexPattern = /^[\da-f]{8}$/iv
 
+async function runAfter<T_Result>(
+  earlier: Readonly<Promise<unknown>> | undefined,
+  task: () => Promise<T_Result>
+): Promise<T_Result> {
+  await Promise.allSettled([earlier])
+  return await task()
+}
+
 export class ColorBranchesSource {
   readonly #host: SourceHost
 
-  #lastSave: Promise<undefined> | undefined
+  #lastTask: Promise<unknown> | undefined
 
   #readOnlyReason: string | undefined
+
+  readonly #savingKey: string[] = []
 
   #value: unknown
 
@@ -43,11 +54,13 @@ export class ColorBranchesSource {
 
   public async edit(fullKey: string, hex: string): Promise<undefined> {
     if (isDefaultColorValue(hex)) {
-      await this.#save((source) =>
+      await this.#saveLeaf(fullKey, (source) =>
         withUpdatedLeafColor(source, fullKey, DEFAULT_COLOR_VALUE)
       )
     } else if (hexPattern.test(hex)) {
-      await this.#save((source) => withUpdatedLeafColor(source, fullKey, hex))
+      await this.#saveLeaf(fullKey, (source) =>
+        withUpdatedLeafColor(source, fullKey, hex)
+      )
     }
   }
 
@@ -60,7 +73,40 @@ export class ColorBranchesSource {
     await this.#save(() => imported)
   }
 
+  public isSaving(fullKey: string): boolean {
+    return this.#savingKey.includes(fullKey)
+  }
+
   public async load(): Promise<undefined> {
+    await this.#enqueue(async () => {
+      await this.#read()
+    })
+  }
+
+  public async refresh(): Promise<ColorChange> {
+    return await this.#enqueue(async () => {
+      const previous = this.#value
+      await this.#read()
+      return { next: this.#value, previous }
+    })
+  }
+
+  public async remove(fullKey: string): Promise<string | undefined> {
+    const inherited = findInheritedColor(fullKey)
+    await this.#saveLeaf(fullKey, (source) => withRemovedLeaf(source, fullKey))
+    if (inherited !== undefined) {
+      this.#value = { ...readRecord(this.#value), [fullKey]: inherited }
+    }
+    return inherited
+  }
+
+  async #enqueue<T_Result>(task: () => Promise<T_Result>): Promise<T_Result> {
+    const run = runAfter(this.#lastTask, task)
+    this.#lastTask = run
+    return await run
+  }
+
+  async #read(): Promise<undefined> {
     const [value, reason] = await Promise.all([
       loadColorData(this.#host),
       findReadOnlyReason(),
@@ -69,30 +115,20 @@ export class ColorBranchesSource {
     this.#readOnlyReason = reason
   }
 
-  public async remove(fullKey: string): Promise<string | undefined> {
-    const inherited = findInheritedColor(fullKey)
-    await this.#save((source) => withRemovedLeaf(source, fullKey))
-    if (inherited !== undefined) {
-      this.#value = { ...readRecord(this.#value), [fullKey]: inherited }
-    }
-    return inherited
-  }
-
   async #save(change: SourceChange): Promise<undefined> {
-    const earlier = this.#lastSave
-    this.#lastSave = this.#saveAfter(async () => {
-      await Promise.allSettled([earlier])
-    }, change)
-    await this.#lastSave
+    await this.#enqueue(async () => {
+      const next = change(this.#value)
+      await saveColorData({ next, previous: this.#value })
+      this.#value = next
+    })
   }
 
-  async #saveAfter(
-    wait: () => Promise<undefined>,
-    change: SourceChange
-  ): Promise<undefined> {
-    await wait()
-    const next = change(this.#value)
-    await saveColorData({ next, previous: this.#value })
-    this.#value = next
+  async #saveLeaf(fullKey: string, change: SourceChange): Promise<undefined> {
+    this.#savingKey.push(fullKey)
+    try {
+      await this.#save(change)
+    } finally {
+      this.#savingKey.splice(this.#savingKey.indexOf(fullKey), 1)
+    }
   }
 }

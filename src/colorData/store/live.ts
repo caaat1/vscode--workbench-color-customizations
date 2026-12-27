@@ -3,8 +3,6 @@ import { type Uri, workspace } from 'vscode'
 import { settingsKey } from '@fibber/hwb-workbench/settings'
 
 import { message } from '../../message.ts'
-import type { UnknownRecord } from '../../record.ts'
-import { isRecord } from '../../record/is.ts'
 import { type ColorChange, type ColorEdit, listColorEdits } from '../change.ts'
 import { writeColorEdits } from '../settingsText.ts'
 import { cutByteMark } from '../settingsText/byteMark/cut.ts'
@@ -17,16 +15,6 @@ import {
   findSettingsTarget,
   readMissingReason,
 } from './target.ts'
-
-function loadLiveColorData(): UnknownRecord | undefined {
-  const value = workspace
-    .getConfiguration('workbench')
-    .get('colorCustomizations')
-  if (isRecord(value)) {
-    return value
-  }
-  return undefined
-}
 
 function readFileName({ fsPath }: Readonly<Uri>): string {
   return fsPath.split(/[\/\\]/v).at(-1) ?? fsPath
@@ -78,7 +66,9 @@ async function saveEdits(
   await workspace.fs.writeFile(target.uri, Buffer.from(mark + written, 'utf8'))
 }
 
-async function saveLiveColorData(change: ColorChange): Promise<undefined> {
+export async function saveLiveColorData(
+  change: ColorChange
+): Promise<undefined> {
   const target = findSettingsTarget()
   if (target === undefined) {
     throw new Error(readMissingReason())
@@ -92,5 +82,3 @@ async function saveLiveColorData(change: ColorChange): Promise<undefined> {
   assertSaved(target.uri)
   await saveEdits(target, edits)
 }
-
-export { loadLiveColorData, saveLiveColorData }

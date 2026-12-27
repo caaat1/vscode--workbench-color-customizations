@@ -2,9 +2,19 @@
 
 All notable changes to Workbench Color Editor. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
-## [0.2.0] - 2026-12-27
+## [0.3.0] - 2026-12-27
 
 The first public version.
+
+### Changed
+
+- The open panel shows colors changed in the settings file by hand, without a new start.
+- Opening a letter or a group near the bottom scrolls the list far enough to show what it holds.
+- The scroll buttons slow down before they reach the end of the list, instead of stopping short at full speed.
+
+## [0.2.0] - 2026-12-27
+
+Never published on the Marketplace.
 
 ### Added
 
@@ -15,3 +25,4 @@ The first public version.
 - Export to and import from the clipboard.
 
 [0.2.0]: https://github.com/caaat1/vscode--workbench-color-customizations/releases/tag/v0.2.0
+[0.3.0]: https://github.com/caaat1/vscode--workbench-color-customizations/releases/tag/v0.3.0

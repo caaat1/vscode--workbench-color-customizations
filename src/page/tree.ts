@@ -1,11 +1,12 @@
 import { message } from '../message.ts'
 
-import { PageDisclosure } from './disclosure.ts'
+import { PageDisclosure, type PageDisclosureOpened } from './disclosure.ts'
 import { listPageElement } from './element/list.ts'
 import { requirePageElement } from './element/require.ts'
 import { PageFade } from './fade.ts'
 import type { PageTreeState } from './tree/state.ts'
 import { readPageTreeState } from './tree/state/read.ts'
+import { PageTreeSlip } from './tree/slip.ts'
 
 const firstSelector = '#toggle-button-1'
 const secondSelector = '#toggle-button-2'
@@ -23,18 +24,22 @@ type PageTreeButtonText = Readonly<{
 }>
 
 export class PageTree {
-  readonly #branch = listPageElement('details', HTMLElement).map(
-    (details) =>
-      new PageDisclosure(details, () => {
-        this.#settle()
-      })
-  )
+  readonly #branch: readonly PageDisclosure[]
 
   readonly #fade = new PageFade(
     requirePageElement('#property-list', HTMLElement)
   )
 
+  readonly #slip = new PageTreeSlip(requirePageElement('.content', HTMLElement))
+
   #remembered: ReadonlySet<PageDisclosure> | undefined
+
+  public constructor(opened: PageDisclosureOpened) {
+    const settle = this.#settle.bind(this)
+    this.#branch = listPageElement('details', HTMLElement).map(
+      (details) => new PageDisclosure(details, { opened, settle })
+    )
+  }
 
   public refresh(): undefined {
     const state = readPageTreeState(this.#branch)
@@ -51,6 +56,7 @@ export class PageTree {
   }
 
   public watch(): undefined {
+    this.#slip.watch()
     for (const each of this.#branch) {
       each.watch()
     }

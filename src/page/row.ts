@@ -49,6 +49,10 @@ export class PageRow {
     return this.#input.dataset['fullKey'] ?? ''
   }
 
+  get #isChanged(): boolean {
+    return writePageRowValueId(this.#field.readValue()) !== this.#savedId
+  }
+
   get #isImmediate(): boolean {
     return this.#commitMode === 'immediate'
   }
@@ -58,6 +62,12 @@ export class PageRow {
   }
 
   public show(text: string): undefined {
+    if (this.#isChanged) {
+      this.#entered = text
+      this.#savedId = writePageRowValueId(this.#field.readValue(text))
+      return
+    }
+
     clearTimeout(this.#timer)
     this.#field.write(text)
     this.#field.format()

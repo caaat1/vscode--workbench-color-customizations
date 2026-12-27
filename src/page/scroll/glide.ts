@@ -29,21 +29,27 @@ export class PageScrollGlide {
       startTime: performance.now(),
     }
     if (readPageMotionDuration(durationMs) === 0) {
-      this.#content.scrollTo(0, readTarget())
+      this.#content.scrollTo(0, this.#readReachable(run))
       this.#finish(run)
     } else {
       this.#request(run)
     }
   }
 
-  #finish({ readTarget }: PageScrollGlideRun): undefined {
+  #finish(run: PageScrollGlideRun): undefined {
     this.#runCount -= 1
     if (this.isMoving) {
       return
     }
 
     this.#rest()
-    this.#content.scrollTo(0, readTarget())
+    this.#content.scrollTo(0, this.#readReachable(run))
+  }
+
+  #readReachable({ readTarget }: PageScrollGlideRun): number {
+    const { clientHeight, scrollHeight } = this.#content
+    const end = scrollHeight - clientHeight
+    return Math.max(0, Math.min(readTarget(), end))
   }
 
   #request(run: PageScrollGlideRun): undefined {
@@ -57,7 +63,7 @@ export class PageScrollGlide {
     const eased = 1 - (1 - progress) ** easePower
     this.#content.scrollTo(
       0,
-      run.start + (run.readTarget() - run.start) * eased
+      run.start + (this.#readReachable(run) - run.start) * eased
     )
     if (progress < 1) {
       this.#request(run)

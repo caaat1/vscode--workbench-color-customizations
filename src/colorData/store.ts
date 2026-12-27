@@ -3,7 +3,8 @@ import { message } from '../message.ts'
 
 import type { ColorChange } from './change.ts'
 import { findUserColor, getDataSourceMode } from './settings.ts'
-import { loadLiveColorData, saveLiveColorData } from './store/live.ts'
+import { saveLiveColorData } from './store/live.ts'
+import { loadLiveColorData } from './store/live/load.ts'
 import { loadMockColorData } from './store/mock.ts'
 import {
   findPalette,
@@ -15,7 +16,7 @@ type StoreHost = Pick<ExtensionHost, 'extensionUri'>
 
 async function loadColorData(host: StoreHost): Promise<unknown> {
   if (getDataSourceMode() === 'live') {
-    return loadLiveColorData()
+    return await loadLiveColorData()
   }
   return await loadMockColorData(host)
 }

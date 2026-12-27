@@ -8,12 +8,18 @@ type FakeWorkspace = Readonly<{
   folder?: Readonly<Uri>
 }>
 
+type FakeConfigListener = (
+  event: Readonly<{ affectsConfiguration: (section: string) => boolean }>
+) => unknown
+
 class FakeState {
   static #current: FakeState | undefined
 
   public clipboard = ''
 
   public readonly commandMap = new Map<string, () => unknown>()
+
+  public readonly configListenerSet = new Set<FakeConfigListener>()
 
   public readonly errorList: string[] = []
 
@@ -42,4 +48,4 @@ class FakeState {
 }
 
 export { FakeState }
-export type { FakeWorkspace }
+export type { FakeConfigListener, FakeWorkspace }

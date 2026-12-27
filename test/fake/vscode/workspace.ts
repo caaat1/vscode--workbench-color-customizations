@@ -1,7 +1,12 @@
 import { configTarget } from './configTarget.ts'
+import type { FakeDisposable } from './disposable.ts'
 import { fileSystem } from './fileSystem.ts'
 import { type FakeSettingValue, writeSettingId } from './setting.ts'
-import { FakeState, type FakeWorkspace } from './state.ts'
+import {
+  type FakeConfigListener,
+  FakeState,
+  type FakeWorkspace,
+} from './state.ts'
 import type { Uri } from './uri.ts'
 
 type FakeInspection = Readonly<{
@@ -66,6 +71,18 @@ function getConfig(section: string): FakeConfig {
   }
 }
 
+function onDidChangeConfig(listener: FakeConfigListener): FakeDisposable {
+  const {
+    current: { configListenerSet },
+  } = FakeState
+  configListenerSet.add(listener)
+  return {
+    dispose: (): void => {
+      configListenerSet.delete(listener)
+    },
+  }
+}
+
 function readWorkspace(): FakeWorkspace {
   return FakeState.current.workspace
 }
@@ -73,6 +90,7 @@ function readWorkspace(): FakeWorkspace {
 export const workspace = {
   fs: fileSystem,
   getConfiguration: getConfig,
+  onDidChangeConfiguration: onDidChangeConfig,
   get textDocuments(): readonly FakeDocument[] {
     const { dirty: uri } = readWorkspace()
     if (uri === undefined) {

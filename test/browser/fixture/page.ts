@@ -122,6 +122,16 @@ class FixturePage {
     )
   }
 
+  public async readScrollMs(): Promise<number> {
+    return await this.#driver.evaluate(() => {
+      const [first = 0, last = 0] = performance
+        .getEntriesByType('mark')
+        .filter(({ name }) => name.startsWith('scroll-'))
+        .map(({ startTime }) => startTime)
+      return last - first
+    })
+  }
+
   public async scrollTo(top: number): Promise<undefined> {
     await this.#driver.evaluate((next) => {
       globalThis.document.querySelector('.content')?.scrollTo(0, next)
@@ -132,6 +142,23 @@ class FixturePage {
   public async search(text: string): Promise<undefined> {
     await this.#driver.locator('#search-input').fill(text)
     await this.#driver.waitForTimeout(fixtureSettleMs.search)
+  }
+
+  public async watchScroll(): Promise<undefined> {
+    await this.#driver.evaluate(() => {
+      const content = globalThis.document.querySelector('.content')
+      content?.addEventListener(
+        'scroll',
+        () => {
+          performance.mark('scroll-first')
+        },
+        { once: true }
+      )
+      content?.addEventListener('scroll', () => {
+        performance.clearMarks('scroll-last')
+        performance.mark('scroll-last')
+      })
+    })
   }
 
   async #enter(): Promise<undefined> {

@@ -1,38 +1,87 @@
 # Workbench Color Editor
 
-Edit the colors of VS Code's own interface (title bar, side bar, tabs, status bar and the rest) in a panel, instead of typing hex values into `settings.json`.
-
-The panel lists the colors VS Code lets you set through [`workbench.colorCustomizations`](https://code.visualstudio.com/docs/configure/themes#_customize-a-color-theme), about a thousand of them, each with its description. Change one, and the window takes the new color as soon as it is saved.
+Change the colors of VS Code's own interface (title bar, side bar, tabs, status bar and the rest) in a panel, instead of typing hex values into `settings.json`.
 
 ![The panel with a color being changed in HSL](image/panel.png)
 
-## Getting started
+## In short
 
 1. Install the extension, and open the folder or workspace whose colors you want to change.
 2. Open the Command Palette (`Ctrl+Shift+P` / `Cmd+Shift+P`) and run **Edit workbench.colorCustomizations**.
-3. Find a color, click into its field and move a slider.
+3. Find a color, click into its field and move a slider. The window takes the new color as soon as it is saved.
 
-## What the panel does
+What you get:
 
-- **Dimmed** letters, groups and rows hold no color of yours, so the ones that do stand out even while the list is folded.
-- **Hover** over a letter or a group to see what is in it without opening it.
-- **Search** finds properties by name or by description.
-- **Edit** a color in its hex field, or with the sliders that open below when you click into the field or on the square that shows the color. The sliders adjust red, green, blue and opacity. Choose RGB, HSL or HWB in the panel's settings to give each slider its number, and the hex value follows both. An `rgb()`, `hsl()` or `hwb()` color pasted into the field turns into hex. Typing stops once a hex color has its eight digits.
-- **Opacity warning**: some colors lie over content and must let it show through. A mark beside such a color turns to the warning color above 80% opacity, and to a warning sign when it is fully opaque.
-- **Set to default** gives a color VS Code's built-in value, whatever your theme says. **Remove** drops your customization, so the theme decides again.
-- **Export to Clipboard** and **Import from Clipboard**, in the menu, carry a set of colors to another project. An import replaces the colors already there.
+- **Every color in one list**: about a thousand, each with its description, searchable by name and by description.
+- **Sliders** for red, green, blue and opacity, or with numbers for RGB, HSL or HWB.
+- **Saved as you go** into the project's own settings, with your comments and other settings left as they are.
+- **A backup before every save.**
+- **Always up to date**: colors you change in the settings by hand show in the open panel at once.
+
+That is enough to start. The rest of this page is the full guide.
+
+## Finding a color
+
+![The folded list: only the letters that hold a color of yours are bright](image/list.png)
+
+The panel lists the colors VS Code lets you set through [`workbench.colorCustomizations`](https://code.visualstudio.com/docs/configure/themes#_customize-a-color-theme), sorted by letter and, below that, by group: `statusBar.background` is under **S**, in `statusBar`.
+
+- **Bright or dimmed**: a letter, group or color is bright when you have set something in it, and dimmed when you haven't. You can see where your colors are while the list is still folded.
+- **Hover** over a letter or a group to see what is in it without opening it, and over a color's name to read its description.
+- **Search** looks through names and descriptions, and says how many colors it found by each. Clearing the search brings the list back as you left it.
+- **Expand all** and **Collapse all** have a way back: the same button then returns to the groups you had open.
+- **Letter buttons** above and below the list jump to the letters that are out of view.
+
+A color marked ❓ isn't in the extension's list. It may come from another extension or a newer VS Code, or be a typing mistake.
+
+## Changing a color
+
+Click into a color's hex field, or on the square beside it, and its sliders open below.
+
+- **Type** a hex color, with or without `#`. Short forms such as `#fc0` work too.
+- **Paste** an `rgb()`, `hsl()` or `hwb()` color, and it turns into hex.
+- **Slide** red, green, blue and opacity. With **RGB**, **HSL** or **HWB** chosen behind the gear button, each slider also gets a number you can type. Colors are saved as hex in every case.
+- **Enter** saves and leaves the field. A value that isn't a color is shaken instead, and never saved.
+- **Escape** brings back the color the row had when you entered it, even if a change has been saved since.
+
+By default a color is saved shortly after you stop typing, or when you let go of a slider. If you'd rather decide yourself, choose saving **on Enter or leaving the field** behind the gear button.
+
+### Default or remove
+
+The two buttons beside each color do different things:
+
+- **Set to default** (↺) uses VS Code's built-in color, whatever your theme says.
+- **Remove** (✕) drops your color, so the theme decides again.
+
+### Colors that must stay see-through
+
+Some colors lie over text or other content, such as the highlight of a selection. If they are opaque, they hide what is under them. The panel marks these colors: the mark changes color above 80% opacity, and becomes a warning sign when the color is fully opaque. Type six digits for such a color, and the panel adds a see-through opacity for you.
+
+## Taking colors to another project
+
+In the menu, **Export to Clipboard** copies your colors as JSON, and **Import from Clipboard** puts them into the project you have open. An import **replaces** the colors already there. It takes only the colors themselves, not a whole `settings.json`. If anything in the clipboard isn't a valid color, nothing is imported and the panel tells you which entry is wrong.
 
 ## Where colors are saved
 
-Colors go into the workspace's settings: `.vscode/settings.json`, or the `.code-workspace` file when one is open.
+Colors go into `.vscode/settings.json` in your folder, or into the `.code-workspace` file when you have one open. They apply to that project only.
 
-- Comments and all other settings in that file stay as they are.
-- Before each save, the file is copied into `.workbench-color-customization-backup` beside it. The very first copy is kept, along with the three latest.
-- User settings are never changed. A color set only there is shown, and editing it creates a copy for the workspace.
-- Colors set for one theme only (`"[Default Dark Modern]": { … }`) are kept, but the panel doesn't show them yet. It names those themes at the top.
-- With no folder open, or in a workspace of several folders that isn't saved yet, there is no place to save colors to, so the panel opens read-only and says why.
-- When you change the settings by hand while the panel is open, run the command again to see it.
-- A project whose colors are written by [hwb-workbench](https://github.com/caaat1/npm--workbench-color-customizations--hwb) opens read-only, because its settings file is generated.
+Your **User settings are never changed**. A color set only there is shown too, and editing it makes a copy for the project.
+
+### Backups
+
+Before each save, the settings file is copied into a folder named `.workbench-color-customization-backup` beside it. The folder keeps the three latest copies, and the very first one, whose name starts with `genesis`. Git ignores the folder.
+
+To go back, open a copy and paste its content over the settings file. The open panel follows as soon as you save.
+
+### When the panel is read-only
+
+The panel says at the top why it can't save:
+
+- No folder is open.
+- The workspace has several folders and isn't saved as a file yet.
+- The project's colors are generated by [hwb-workbench](https://github.com/caaat1/npm--workbench-color-customizations--hwb), which would overwrite any change.
+
+If the settings file has unsaved changes or isn't valid JSON, the panel doesn't touch it and asks you to save or fix it first.
 
 ## Settings
 
@@ -44,6 +93,11 @@ Colors go into the workspace's settings: `.vscode/settings.json`, or the `.code-
 | **Immediate Debounce Ms** | How long typing must pause before `immediate` saves, in milliseconds (300 by default)                                    |
 
 The gear button in the panel changes **Color Model** and **Commit Mode** too, and opens the rest.
+
+## Known limits
+
+- Colors set for one theme only (`"[Default Dark Modern]": { … }`) are kept, but can't be edited yet. The panel names those themes at the top.
+- The extension has been tried on Windows only. It should work on macOS and Linux as well: if it doesn't, please [open an issue](https://github.com/caaat1/vscode--workbench-color-customizations/issues).
 
 ## Requirements
 

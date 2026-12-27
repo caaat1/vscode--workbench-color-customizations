@@ -123,3 +123,28 @@ test('a color sent by the extension is shown, not sent back', async ({
   expect(await fixture.readPosted()).toEqual([])
   expect(fixture.errorList).toEqual([])
 })
+
+test('a color sent while another is being typed waits its turn', async ({
+  page,
+}) => {
+  const fixture = await FixturePage.open(page, { commitMode: 'onBlurOrEnter' })
+  await fixture.expandAll()
+  const field = fixture.findField(otherKey)
+  await field.fill('#abc')
+  await page.evaluate(
+    (sent) => {
+      globalThis.postMessage(sent, '*')
+    },
+    { command: 'leafShown', fullKey: otherKey, text: plum }
+  )
+  await page.waitForTimeout(fixtureSettleMs.scrollEvent)
+  await expect(field).toHaveValue('#abc')
+
+  await test.step('Escape gives the sent color', async () => {
+    await field.press('Escape')
+    await expect(field).toHaveValue(`#${plum}`)
+    await page.locator(outside).click()
+    expect(await fixture.readPosted()).toEqual([])
+  })
+  expect(fixture.errorList).toEqual([])
+})
