@@ -44,6 +44,10 @@ function assertErrorStart(start: string): undefined {
   assert.ok(errorList.every((text) => text.startsWith(start)))
 }
 
+function assertShown(html: string, text: string): undefined {
+  assert.ok(html.includes(escapeHtml(text)), text)
+}
+
 function setLive(): undefined {
   fake.setSetting({ key: 'dataSource', value: 'live' })
 }
@@ -357,11 +361,15 @@ const commitChoice = {
   command: 'commitModeChosen',
   commitMode: 'onBlurOrEnter',
 }
+const {
+  page: { commitMode: commitText, coverage: coverageText },
+} = message
 const commitSetting = { key: 'commitMode', value: 'immediate' }
 
 await test('a chosen commit mode goes into the User settings', async () => {
   const { panel } = await openPanel()
   await panel.webview.receive(commitChoice)
+  assertShown(panel.webview.html, commitText.title.user)
   assert.equal(fake.readSetting({ key: 'commitMode' }), 'onBlurOrEnter')
   assert.equal(getCommitMode(), 'onBlurOrEnter')
   assert.equal(panel.webview.renderCount, 1)
@@ -373,6 +381,14 @@ await test('a commit mode set in the workspace is changed there', async () => {
   fake.setSetting({ ...commitSetting, target })
   const { panel } = await openPanel()
   await panel.webview.receive(commitChoice)
+  assertShown(panel.webview.html, commitText.title.workspace)
   assert.equal(fake.readSetting({ key: 'commitMode' }), 'immediate')
   assert.equal(fake.readSetting({ key: 'commitMode', target }), 'onBlurOrEnter')
+})
+
+await test('the panel names the VS Code version its list is from', async () => {
+  const { panel } = await openPanel()
+  const { lastVerified, source } = registryMeta
+  assertShown(panel.webview.html, `(VS Code ${source.version})`)
+  assertShown(panel.webview.html, coverageText.title(lastVerified))
 })

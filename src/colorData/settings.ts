@@ -4,6 +4,7 @@ import { readRecord } from '../record/read.ts'
 
 import type { CommitMode } from './commit/mode.ts'
 import { readCommitMode } from './commit/mode/read.ts'
+import type { CommitModeTarget } from './commit/mode/target.ts'
 
 type DataSourceMode = 'live' | 'mock'
 type ColorCustomizationsScope = 'unset' | 'userOnly' | 'workspace'
@@ -22,18 +23,25 @@ function getCommitMode(): CommitMode {
   return readCommitMode(workspace.getConfiguration(section).get('commitMode'))
 }
 
-function findCommitModeTarget(): ConfigurationTarget {
+function getCommitModeTarget(): CommitModeTarget {
   const inspected = workspace.getConfiguration(section).inspect('commitMode')
   if (inspected?.workspaceValue === undefined) {
-    return ConfigurationTarget.Global
+    return 'user'
   }
-  return ConfigurationTarget.Workspace
+  return 'workspace'
+}
+
+function findCommitModeScope(): ConfigurationTarget {
+  if (getCommitModeTarget() === 'workspace') {
+    return ConfigurationTarget.Workspace
+  }
+  return ConfigurationTarget.Global
 }
 
 async function saveCommitMode(commitMode: CommitMode): Promise<undefined> {
   await workspace
     .getConfiguration(section)
-    .update('commitMode', commitMode, findCommitModeTarget())
+    .update('commitMode', commitMode, findCommitModeScope())
 }
 
 function getImmediateDebounceMs(): number {
@@ -76,6 +84,7 @@ export {
   findUserColor,
   getColorCustomizationsScope,
   getCommitMode,
+  getCommitModeTarget,
   getDataSourceMode,
   getImmediateDebounceMs,
   saveCommitMode,

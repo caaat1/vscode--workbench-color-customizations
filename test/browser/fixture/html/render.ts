@@ -1,3 +1,5 @@
+import { registryMeta } from '@fibber/hwb-workbench/registry'
+
 import { renderColorEditorHtml } from '../../../../src/webviewRender/colorEditor.ts'
 import type { ColorEditorOption } from '../../../../src/webviewRender/option.ts'
 import { buildFixtureRegistry } from '../registry.ts'
@@ -21,11 +23,13 @@ const styleNameList = [
 function renderFixtureHtml(origin: string, option: FixtureOption): string {
   return renderColorEditorHtml({
     commitMode: 'immediate',
+    commitModeTarget: 'user',
     cspSource: origin,
     immediateDebounceMs,
     isReadOnly: false,
     logoSource: `${origin}/public/image/logo/hueRing.svg`,
     registry: buildFixtureRegistry(),
+    registryMeta,
     scriptSource: `${origin}/out/page/script.js`,
     source: fixtureSource,
     styleSource: styleNameList.map((name) => `${origin}/public/style/${name}`),

@@ -82,17 +82,24 @@ const message = {
         onBlurOrEnter: 'on Enter or leaving the field',
       },
       label: 'Save ',
+      title: {
+        user: 'Kept in your User settings, for every project in this profile',
+        workspace: "Kept in this workspace's settings, for this project only",
+      },
     },
     cover: {
       hint: 'Click or press a key to continue',
       logo: 'workbench.colorCustomizations hue-ring logo',
     },
     coverage: {
-      known: (count: number): string => `, ${String(count)} properties covered`,
+      known: (count: number, version: string): string =>
+        `, ${String(count)} properties covered (VS Code ${version})`,
       nonStandard: (count: number): string =>
         ` (${String(count)} non-standard)`,
       shown: (branch: number, leaf: number): string =>
         `${String(branch)} branches + ${String(leaf)} base properties`,
+      title: (lastVerified: string): string =>
+        `List of properties last checked against VS Code on ${lastVerified}`,
     },
     empty: {
       after: ' found in the current configuration.',

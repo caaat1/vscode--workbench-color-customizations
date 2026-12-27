@@ -1,4 +1,4 @@
-import type { Registry } from '@fibber/hwb-workbench/registry'
+import type { Registry, RegistryMeta } from '@fibber/hwb-workbench/registry'
 
 import type { TierContents } from '../colorData/tier.ts'
 import { renderHtmlElement } from '../html/element/render.ts'
@@ -11,14 +11,24 @@ import { renderSearchHtml } from './search.ts'
 
 type FooterOption = Pick<
   ColorEditorOption,
-  'commitMode' | 'isReadOnly' | 'registry'
+  'commitMode' | 'commitModeTarget' | 'isReadOnly' | 'registry' | 'registryMeta'
 >
 
-function renderCaption(content: string): string {
-  return renderHtmlElement('p', { class: 'tier-caption' }, content)
+function renderCaption(content: string, title: string): string {
+  return renderHtmlElement('p', { class: 'tier-caption', title }, content)
 }
 
-function renderCommitMode({ commitMode }: FooterOption): string {
+function writeCommitModeTitle({ commitModeTarget }: FooterOption): string {
+  const {
+    page: { commitMode: text },
+  } = message
+  if (commitModeTarget === 'workspace') {
+    return text.title.workspace
+  }
+  return text.title.user
+}
+
+function renderCommitMode(option: FooterOption): string {
   const {
     page: { commitMode: text },
   } = message
@@ -29,7 +39,8 @@ function renderCommitMode({ commitMode }: FooterOption): string {
     ],
     id: 'commit-mode-select',
     label: text.label,
-    selected: commitMode,
+    selected: option.commitMode,
+    title: writeCommitModeTitle(option),
   })
 }
 
@@ -63,7 +74,11 @@ function writeNonStandard({ branchList, leafList }: TierContents): string {
   return message.page.coverage.nonStandard(count)
 }
 
-function renderCoverage(tier: TierContents, registry: Registry): string {
+function renderCoverage(
+  tier: TierContents,
+  registry: Registry,
+  { lastVerified, source }: RegistryMeta
+): string {
   const { branchList, leafList } = tier
   if (branchList.length + leafList.length === 0) {
     return ''
@@ -74,9 +89,9 @@ function renderCoverage(tier: TierContents, registry: Registry): string {
   const coverage = [
     text.shown(branchList.length, leafList.length),
     writeNonStandard(tier),
-    text.known(countLeaf(registry)),
+    text.known(countLeaf(registry), source.version),
   ]
-  return `${renderCaption(coverage.join(''))}\n`
+  return `${renderCaption(coverage.join(''), text.title(lastVerified))}\n`
 }
 
 function renderSetting(tier: TierContents, option: FooterOption): string {
@@ -104,7 +119,7 @@ export function renderServicesHtml(
     `\n${renderSearchHtml()}\n${renderMenuHtml(option.isReadOnly)}\n`
   )
   const auxiliary = renderHtmlElement('div', { class: 'field-auxiliary' }, '')
-  const coverage = renderCoverage(tier, option.registry)
+  const coverage = renderCoverage(tier, option.registry, option.registryMeta)
   const caption = coverage + renderSetting(tier, option)
   return renderHtmlElement(
     'footer',

@@ -1,8 +1,9 @@
-import { registry } from '@fibber/hwb-workbench/registry'
+import { registry, registryMeta } from '@fibber/hwb-workbench/registry'
 
 import {
   getColorCustomizationsScope,
   getCommitMode,
+  getCommitModeTarget,
   getDataSourceMode,
   getImmediateDebounceMs,
 } from '../../colorData/settings.ts'
@@ -28,9 +29,11 @@ export function readColorBranchesContent(
 ): ColorBranchesContent {
   return {
     commitMode: getCommitMode(),
+    commitModeTarget: getCommitModeTarget(),
     immediateDebounceMs: getImmediateDebounceMs(),
     isReadOnly: palette !== undefined,
     registry,
+    registryMeta,
     source,
     warning: readWarning(palette),
   }
