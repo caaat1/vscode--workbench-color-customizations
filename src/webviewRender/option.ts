@@ -6,6 +6,7 @@ import type { SettingChoice } from '../colorData/setting/choice.ts'
 import type { SettingTarget } from '../colorData/setting/target.ts'
 
 export type ColorEditorOption = Readonly<{
+  about: string
   commitMode: CommitMode
   cspSource: string
   immediateDebounceMs: number

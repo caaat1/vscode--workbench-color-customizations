@@ -148,13 +148,16 @@ export class ColorBranchesPanel {
 
   #render(): undefined {
     this.#view.render(
-      readColorBranchesContent(this.#source.value, this.#source.palette)
+      readColorBranchesContent(this.#source.value, this.#source.palette),
+      this.#writeAbout()
     )
   }
 
   async #showAbout(): Promise<undefined> {
-    await window.showInformationMessage(
-      writeAbout(this.#host.extension.packageJSON)
-    )
+    await window.showInformationMessage(this.#writeAbout())
+  }
+
+  #writeAbout(): string {
+    return writeAbout(this.#host.extension.packageJSON)
   }
 }

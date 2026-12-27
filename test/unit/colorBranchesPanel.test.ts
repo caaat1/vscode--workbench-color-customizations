@@ -295,6 +295,14 @@ await test('About names the extension and the registry check', async () => {
   ])
 })
 
+await test('the About item shows the same text as its tooltip', async () => {
+  const { panel } = await openPanel({ name: 'named', version: '1.2.3' })
+  await panel.webview.receive({ command: 'aboutRequested' })
+  const text = fake.informationList.join('')
+  assert.ok(text.startsWith(message.about.title('named', '1.2.3')))
+  assert.ok(panel.webview.html.includes(`title="${escapeHtml(text)}"`))
+})
+
 await test('About does without a description and a version', async () => {
   const { panel } = await openPanel()
   await panel.webview.receive({ command: 'aboutRequested' })

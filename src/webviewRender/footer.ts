@@ -11,6 +11,7 @@ import { renderSettingHtml } from './setting.ts'
 
 type FooterOption = Pick<
   ColorEditorOption,
+  | 'about'
   | 'commitMode'
   | 'isReadOnly'
   | 'registry'
@@ -72,7 +73,7 @@ export function renderServicesHtml(
     `\n${[
       renderSearchHtml(),
       renderSettingHtml(option),
-      renderMenuHtml(option.isReadOnly),
+      renderMenuHtml(option),
     ].join('\n')}\n`
   )
   const auxiliary = renderHtmlElement('div', { class: 'field-auxiliary' }, '')

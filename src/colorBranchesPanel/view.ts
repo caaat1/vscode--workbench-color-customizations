@@ -42,13 +42,14 @@ export class ColorBranchesView {
     return this.#panel !== undefined
   }
 
-  public render(content: ColorBranchesContent): undefined {
+  public render(content: ColorBranchesContent, about: string): undefined {
     if (this.#panel === undefined) {
       return
     }
     const { webview } = this.#panel
     webview.html = renderColorEditorHtml({
       ...content,
+      about,
       cspSource: webview.cspSource,
       logoSource: this.#readSource(webview, logoPath),
       scriptSource: this.#readSource(webview, ['out', 'page', 'script.js']),

@@ -494,6 +494,7 @@ const raw = [
     },
   },
   {
+    commit: '96eccb2 Tell what a letter or a group holds in its tooltip',
     label: '12/27 15:14',
     withTest: {
       bytePerEntry: 644,
@@ -518,6 +519,33 @@ const raw = [
       file: 149,
       line: 5341,
       linePerFile: 35.8,
+    },
+  },
+  {
+    label: '12/27 15:20',
+    withTest: {
+      bytePerEntry: 645,
+      entry: 231,
+      linePerEntry: 23.2,
+      byteAllocated: 638976,
+      byte: 149014,
+      bytePerFile: 1000,
+      bytePerLine: 27.9,
+      file: 149,
+      line: 5350,
+      linePerFile: 35.9,
+    },
+    withoutTest: {
+      bytePerEntry: 645,
+      entry: 231,
+      linePerEntry: 23.2,
+      byteAllocated: 638976,
+      byte: 149014,
+      bytePerFile: 1000,
+      bytePerLine: 27.9,
+      file: 149,
+      line: 5350,
+      linePerFile: 35.9,
     },
   },
 ]

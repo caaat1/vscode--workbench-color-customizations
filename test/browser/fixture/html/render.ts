@@ -22,6 +22,7 @@ const styleNameList = [
 
 function renderFixtureHtml(origin: string, option: FixtureOption): string {
   return renderColorEditorHtml({
+    about: 'About text',
     commitMode: 'immediate',
     cspSource: origin,
     immediateDebounceMs,
