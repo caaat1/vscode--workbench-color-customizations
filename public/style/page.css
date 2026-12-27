@@ -133,9 +133,6 @@ ul {
     'Roboto Condensed', 'Arial Narrow', var(--vscode-font-family);
   font-stretch: condensed;
 }
-.entry.leaf.unset {
-  opacity: 0.5;
-}
 .search-hidden {
   display: none;
 }
