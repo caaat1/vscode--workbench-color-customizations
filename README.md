@@ -103,6 +103,14 @@ The gear button in the panel changes **Color Model** and **Commit Mode** too, an
 
 VS Code 1.125 or later.
 
+## More extensions
+
+I also make these:
+
+- [Mark & Pin Files](https://marketplace.visualstudio.com/items?itemName=fibber.mark-files-plus): mark files in the explorer with a push pin, a symbol or a color, and see them all in one list.
+- [Empty File & Folder Highlighter](https://marketplace.visualstudio.com/items?itemName=fibber.empty-file-highlighter-plus): see in the explorer which files and folders are empty.
+- [Lock/Unlock All Editor Groups](https://marketplace.visualstudio.com/items?itemName=fibber.lock-all-groups): keep files from opening in the wrong place by locking all editor groups at once, floating windows included.
+
 ## Building from source
 
 With Node 24 and [pnpm](https://pnpm.io), `pnpm install` and `pnpm run package` write a `.vsix` file into `vsix/`.
