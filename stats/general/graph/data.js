@@ -833,6 +833,8 @@ const raw = [
     },
   },
   {
+    commit:
+      '65fb7a2 Show what a letter or group holds when it opens near the bottom',
     label: '12/27 17:47',
     withTest: {
       bytePerEntry: 656,
@@ -857,6 +859,33 @@ const raw = [
       file: 163,
       line: 6062,
       linePerFile: 37.2,
+    },
+  },
+  {
+    label: '12/27 18:24',
+    withTest: {
+      bytePerEntry: 662,
+      entry: 259,
+      linePerEntry: 23.8,
+      byteAllocated: 704512,
+      byte: 171356,
+      bytePerFile: 1039,
+      bytePerLine: 27.8,
+      file: 165,
+      line: 6172,
+      linePerFile: 37.4,
+    },
+    withoutTest: {
+      bytePerEntry: 662,
+      entry: 259,
+      linePerEntry: 23.8,
+      byteAllocated: 704512,
+      byte: 171356,
+      bytePerFile: 1039,
+      bytePerLine: 27.8,
+      file: 165,
+      line: 6172,
+      linePerFile: 37.4,
     },
   },
 ]

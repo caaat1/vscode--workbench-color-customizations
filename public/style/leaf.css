@@ -56,8 +56,8 @@
   flex-basis: 100%;
   padding-left: 14.5em;
 }
-[data-opacity='full']:focus-within .opacity-note[data-level='full'],
-[data-opacity='near']:focus-within .opacity-note[data-level='near'] {
+[data-opacity='full'].open .opacity-note[data-level='full'],
+[data-opacity='near'].open .opacity-note[data-level='near'] {
   display: block;
 }
 .rgb-input {
@@ -286,7 +286,7 @@ body[data-color-model='hex'] .channel-value {
 .channel-unit {
   width: 0.9em;
 }
-li:focus-within > .sliders {
+.entry.leaf.open > .sliders {
   display: flex;
 }
 

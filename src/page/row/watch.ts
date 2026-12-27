@@ -6,7 +6,10 @@ import type { PagePost } from '../post.ts'
 import { watchPageColorModel } from '../color/model/watch.ts'
 import { PageRow } from '../row.ts'
 
+import { PageRowOpener } from './opener.ts'
+
 export function watchPageRow(post: PagePost): undefined {
+  const opener = new PageRowOpener()
   const option = readPageOption()
   const row = listPageElement('.entry.leaf', HTMLElement).map(
     (item) => new PageRow(item, option, post)
@@ -14,6 +17,7 @@ export function watchPageRow(post: PagePost): undefined {
   for (const each of row) {
     each.watch()
   }
+  opener.watch()
   watchPageCommitMode(row, post)
   watchPageHost(row)
   watchPageColorModel(row, post)
