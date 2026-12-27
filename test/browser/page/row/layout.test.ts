@@ -3,6 +3,7 @@ import { expect, test } from '@playwright/test'
 import { FixturePage } from '../../fixture/page.ts'
 
 const shortKey = 'statusBar.background'
+const deepKey = 'editor.lineHighlight.background'
 const longKey = 'statusBar.debuggingBackground'
 const wide = { height: 640, width: 900 }
 
@@ -42,6 +43,37 @@ test('a narrow panel puts the value below the name', async ({ page }) => {
   expect(name?.y).toBeLessThan(swatch.y)
   expect(fixture.errorList).toEqual([])
 })
+
+const narrow = { height: 640, width: 360 }
+
+async function readGap(
+  row: string,
+  fixture: Readonly<Pick<FixturePage, 'readBox'>>
+): Promise<object> {
+  const reset = await fixture.readBox(`${row} .default-button`)
+  const remove = await fixture.readBox(`${row} .remove-button`)
+  return {
+    isBeside: remove.y < reset.y + reset.height,
+    isInside: remove.x + remove.width <= narrow.width,
+    left: Math.round(remove.x - reset.x),
+  }
+}
+
+for (const representation of ['hex', 'rgb', 'hsl'] as const) {
+  test(`the remove button stays put, shown as ${representation}`, async ({
+    page,
+  }) => {
+    const fixture = await FixturePage.open(page, { representation })
+    await page.setViewportSize(narrow)
+    await fixture.expandAll()
+    const row = `li:has(> .leaf-value > [data-full-key="${deepKey}"])`
+    const closed = await readGap(row, fixture)
+    expect(closed).toMatchObject({ isBeside: true, isInside: true })
+    await fixture.findField(deepKey).click()
+    await expect(page.locator(`${row} .sliders`)).toBeVisible()
+    expect(await readGap(row, fixture)).toEqual(closed)
+  })
+}
 
 test('a click on the swatch opens the sliders', async ({ page }) => {
   const fixture = await FixturePage.open(page)

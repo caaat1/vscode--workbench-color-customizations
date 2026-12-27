@@ -18,6 +18,7 @@
   align-items: center;
   column-gap: 0.4em;
   display: inline-flex;
+  max-width: 100%;
 }
 .entry.leaf.search-description-match {
   background-color: color-mix(
@@ -45,7 +46,9 @@
   border-style: solid;
   border-width: var(--border-width);
   color: var(--vscode-textPreformat-foreground, var(--vscode-input-foreground));
+  flex-shrink: 1;
   font-family: var(--vscode-editor-font-family, monospace);
+  min-width: 0;
   padding-bottom: var(--rgb-input-padding-vertical);
   padding-left: var(--rgb-input-padding-horizontal);
   padding-right: var(--rgb-input-padding-horizontal);
@@ -110,7 +113,6 @@ body[data-representation='hsl'] .rgb-input {
   cursor: pointer;
   font-size: smaller;
   line-height: 1;
-  margin-left: 0.3em;
 }
 .remove-button:hover {
   color: var(--warning-color);

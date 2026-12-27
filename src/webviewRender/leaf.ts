@@ -147,7 +147,12 @@ export function renderLeafRow(leaf: LeafColor): string {
   const value = renderHtmlElement(
     'span',
     { class: 'leaf-value' },
-    renderSwatch(leaf) + renderInput(leaf) + buttonForDefault
+    [
+      renderSwatch(leaf),
+      renderInput(leaf),
+      buttonForDefault,
+      buttonForRemoval,
+    ].join('')
   )
   return renderHtmlElement(
     'li',
@@ -159,7 +164,6 @@ export function renderLeafRow(leaf: LeafColor): string {
   ${head}
   ${value}
   ${slider}
-  ${buttonForRemoval}
 `
   )
 }
