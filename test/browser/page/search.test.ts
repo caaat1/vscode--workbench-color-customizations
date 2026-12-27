@@ -80,3 +80,15 @@ test('clearing the search brings every row back', async ({ page }) => {
   })
   expect(fixture.errorList).toEqual([])
 })
+
+test('the search box still says what it does once it holds text', async ({
+  page,
+}) => {
+  const fixture = await FixturePage.open(page)
+  await fixture.search('debugging')
+  await expect(page.locator('#search-input')).toHaveAttribute(
+    'title',
+    text.title
+  )
+  expect(fixture.errorList).toEqual([])
+})

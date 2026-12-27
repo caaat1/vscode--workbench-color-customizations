@@ -175,6 +175,9 @@ const message = {
       found: writeFound,
       label: 'Search properties by name or description',
       placeholder: 'Search properties by name or description…',
+      title:
+        'Filters the list to properties whose name or description ' +
+        'contains this text',
     },
     setting: {
       all: 'All settings…',
