@@ -323,6 +323,8 @@ const raw = [
     },
   },
   {
+    commit:
+      '3da7676 Say where the Save choice is kept and which VS Code the list is from',
     label: '12/27 14:21',
     withTest: {
       bytePerEntry: 655,
@@ -347,6 +349,33 @@ const raw = [
       file: 140,
       line: 5094,
       linePerFile: 36.4,
+    },
+  },
+  {
+    label: '12/27 14:31',
+    withTest: {
+      bytePerEntry: 654,
+      entry: 216,
+      linePerEntry: 23.5,
+      byteAllocated: 589824,
+      byte: 141289,
+      bytePerFile: 1009,
+      bytePerLine: 27.8,
+      file: 140,
+      line: 5084,
+      linePerFile: 36.3,
+    },
+    withoutTest: {
+      bytePerEntry: 654,
+      entry: 216,
+      linePerEntry: 23.5,
+      byteAllocated: 589824,
+      byte: 141289,
+      bytePerFile: 1009,
+      bytePerLine: 27.8,
+      file: 140,
+      line: 5084,
+      linePerFile: 36.3,
     },
   },
 ]

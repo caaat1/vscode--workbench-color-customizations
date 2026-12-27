@@ -3,7 +3,6 @@ import type { LeafColor } from './leaf.ts'
 type TierBranch = Readonly<{
   hasNonStandard: boolean
   hint?: string
-  isSet: boolean
   segment: string
 }>
 

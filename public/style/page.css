@@ -133,7 +133,7 @@ ul {
     'Roboto Condensed', 'Arial Narrow', var(--vscode-font-family);
   font-stretch: condensed;
 }
-.entry.unset {
+.entry.leaf.unset {
   opacity: 0.5;
 }
 .search-hidden {
@@ -201,6 +201,12 @@ ul {
   flex-shrink: 1;
   font-size: smaller;
   font-weight: normal;
+}
+.branch-details:not(:has(.entry.leaf:not(.unset))) > summary,
+.letter-group:not(:has(.entry.leaf:not(.unset))) > summary::before,
+.letter-group:not(:has(.entry.leaf:not(.unset))) .count,
+.letter-group:not(:has(.entry.leaf:not(.unset))) .letter {
+  opacity: 0.5;
 }
 .letter-group > ul {
   --margin: 0;

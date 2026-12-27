@@ -22,6 +22,7 @@ Then:
 
 ## What the panel does
 
+- **Dimmed** letters, groups and rows hold no color of yours, so the ones that do stand out even while the list is folded.
 - **Search** finds properties by name or by description.
 - **Edit** a color as text, in hex, RGB or HSL, or with sliders for red, green, blue and opacity that open when you click into its field or on the square that shows the color. Typing stops once a hex color has its eight digits.
 - **Set to default** gives a color VS Code's built-in value, whatever your theme says. **Remove** drops your customization, so the theme decides again.

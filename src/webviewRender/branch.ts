@@ -23,13 +23,6 @@ type LetterGroup = Readonly<{
   letter: string
 }>
 
-function readBranchClass(isSet: boolean): string {
-  if (isSet) {
-    return 'clickable entry branch'
-  }
-  return 'clickable entry branch unset'
-}
-
 function renderBranch(branch: TierBranch, childHtml: string): string {
   const name = renderHtmlElement(
     'span',
@@ -38,7 +31,7 @@ function renderBranch(branch: TierBranch, childHtml: string): string {
   )
   const summary = renderHtmlElement(
     'summary',
-    { class: readBranchClass(branch.isSet) },
+    { class: 'clickable entry branch' },
     name + renderNonStandardHint(branch.hasNonStandard)
   )
   const details = renderHtmlElement(
