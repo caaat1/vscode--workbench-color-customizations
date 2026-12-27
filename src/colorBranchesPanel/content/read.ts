@@ -9,18 +9,8 @@ import {
   getSettingTarget,
 } from '../../colorData/settings.ts'
 import { message } from '../../message.ts'
-import { isRecord } from '../../record/is.ts'
-import { readRecord } from '../../record/read.ts'
 import type { ColorBranchesContent } from '../content.ts'
-
-const themePattern = /\[(?<theme>[^\[\]]+)\]/gv
-
-function listTheme(source: unknown): readonly string[] {
-  return Object.entries(readRecord(source))
-    .filter(([key, value]) => key.startsWith('[') && isRecord(value))
-    .flatMap(([key]) => key.matchAll(themePattern).toArray())
-    .map(({ groups }) => groups?.['theme'] ?? '')
-}
+import { listTheme } from '../theme/list.ts'
 
 function listWarning(
   source: unknown,

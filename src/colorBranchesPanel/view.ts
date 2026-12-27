@@ -66,7 +66,10 @@ export class ColorBranchesView {
     }
   }
 
-  public async showLeaf(fullKey: string, value: string): Promise<undefined> {
+  public async showLeaf(
+    fullKey: string,
+    value: string | undefined
+  ): Promise<undefined> {
     const leaf = createLeaf({ entry: undefined, fullKey, key: fullKey, value })
     const message: HostMessage = {
       command: 'leafShown',

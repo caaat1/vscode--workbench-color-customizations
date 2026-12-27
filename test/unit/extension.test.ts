@@ -15,7 +15,7 @@ await test('the edit command is registered, its disposable handed over', () => {
   const disposable: unknown[] = []
   activate({ ...fake.createHost(), subscriptions: disposable })
   assert.deepEqual(fake.commandList, [editId])
-  assert.equal(disposable.length, fake.commandList.length)
+  assert.equal(disposable.length, fake.commandList.length + 1)
 })
 
 await test('the edit command opens the panel on the live colors', async () => {

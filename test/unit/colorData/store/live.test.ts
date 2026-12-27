@@ -3,10 +3,8 @@ import { afterEach, beforeEach, mock, test } from 'node:test'
 
 import { palettePath } from '@fibber/hwb-workbench/palette'
 
-import {
-  loadLiveColorData,
-  saveLiveColorData,
-} from '../../../../src/colorData/store/live.ts'
+import { saveLiveColorData } from '../../../../src/colorData/store/live.ts'
+import { loadLiveColorData } from '../../../../src/colorData/store/live/load.ts'
 import { findPalette } from '../../../../src/colorData/store/target.ts'
 import { message } from '../../../../src/message.ts'
 import { readRecord } from '../../../../src/record/read.ts'
@@ -71,14 +69,31 @@ afterEach(() => {
   fake.reset()
 })
 
-await test('the live colors are read from the configuration', () => {
-  assert.equal(loadLiveColorData(), undefined)
-  fake.setSetting({
-    key: 'colorCustomizations',
-    section: 'workbench',
-    value: { foreground: 1 },
+const colorSetting = { key: 'colorCustomizations', section: 'workbench' }
+
+await test('without a folder the colors are the configured ones', async () => {
+  assert.deepEqual(await loadLiveColorData(), {})
+  fake.setSetting({ ...colorSetting, value: { foreground: '1' } })
+  assert.deepEqual(await loadLiveColorData(), { foreground: '1' })
+})
+
+await test('the settings file is newer than the configuration', async () => {
+  const value = { foreground: '#222222', 'tab.border': '#111111' }
+  fake.setSetting({ ...colorSetting, value: { ...value, focusBorder: '#3' } })
+  fake.setSetting({ ...colorSetting, target: 'workspace', value })
+  openFolder(commented)
+  assert.deepEqual(await loadLiveColorData(), {
+    ...value,
+    focusBorder: '#3',
+    'tab.border': '#000000ff',
   })
-  assert.deepEqual(loadLiveColorData(), { foreground: 1 })
+})
+
+await test('colors of a workspace file are read from it', async () => {
+  const setting = { 'workbench.colorCustomizations': { foreground: '#4' } }
+  fake.writeFile(workspacePath, JSON.stringify({ settings: setting }))
+  fake.setWorkspace({ file: workspacePath, folder: '/work' })
+  assert.deepEqual(await loadLiveColorData(), { foreground: '#4' })
 })
 
 await test('saving with nothing open is refused', async () => {

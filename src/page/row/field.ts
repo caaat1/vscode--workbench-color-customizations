@@ -56,8 +56,8 @@ export class PageRowField {
     return this.#input.value
   }
 
-  public readValue(): PageRowValue {
-    return readPageRowValue(this.readText(), this.#unsetAlpha)
+  public readValue(text = this.readText()): PageRowValue {
+    return readPageRowValue(text, this.#unsetAlpha)
   }
 
   public restore(text: string): undefined {

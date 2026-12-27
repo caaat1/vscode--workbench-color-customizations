@@ -2,6 +2,10 @@ import { commands, window } from 'vscode'
 
 import { writeAbout } from './about/write.ts'
 import { readColorBranchesContent } from './colorBranchesPanel/content/read.ts'
+import {
+  type ChangedLeaf,
+  listChangedLeaf,
+} from './colorBranchesPanel/leaf/changed/list.ts'
 import { ColorBranchesSource } from './colorBranchesPanel/source.ts'
 import { ColorBranchesView } from './colorBranchesPanel/view.ts'
 import { getDataSourceMode, saveSetting } from './colorData/settings.ts'
@@ -59,6 +63,23 @@ export class ColorBranchesPanel {
       this.#view.show(readTitle())
       this.#render()
     }, shownText.error.loadFailed)
+  }
+
+  public async refresh(): Promise<undefined> {
+    if (this.#view.isOpen && getDataSourceMode() !== 'mock') {
+      await runTask(async () => {
+        const { readOnlyReason } = this.#source
+        const changed = listChangedLeaf(await this.#source.refresh())
+        if (
+          changed === undefined ||
+          readOnlyReason !== this.#source.readOnlyReason
+        ) {
+          this.#render()
+        } else {
+          await this.#showChanged(changed)
+        }
+      }, shownText.error.loadFailed)
+    }
   }
 
   async #answer(command: RequestMessage['command']): Promise<undefined> {
@@ -156,6 +177,16 @@ export class ColorBranchesPanel {
 
   async #showAbout(): Promise<undefined> {
     await window.showInformationMessage(this.#writeAbout())
+  }
+
+  async #showChanged(changed: readonly ChangedLeaf[]): Promise<undefined> {
+    await Promise.all(
+      changed
+        .filter(({ fullKey }) => !this.#source.isSaving(fullKey))
+        .map(async ({ fullKey, value }) => {
+          await this.#view.showLeaf(fullKey, value)
+        })
+    )
   }
 
   #writeAbout(): string {

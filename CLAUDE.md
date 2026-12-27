@@ -58,6 +58,8 @@ The code carries no comments. What the code can't show on its own:
 - **`acquireVsCodeApi()` may be called once per page**; `script.ts` calls it and passes `post` to whatever sends messages.
 - **Values written twice** (disclosure duration, the loading veil's rule) are held equal by `test/unit/duplicate.test.ts`. The veil is repeated inline since the stylesheet can arrive after the first paint.
 - **The `default` value must be written in lowercase**: VS Code compares it exactly. It means "skip the theme, use VS Code's own default", which differs from leaving the color out.
+- **The colors are read from the settings file, not from VS Code's configuration**, which lags behind the panel's own saves: a quick second save would seem undone by hand. Reading and saving take turns in `ColorBranchesSource`.
+- **A color sent to a row being changed waits**: the typed one stays, and `Escape` gives the sent one.
 - **No re-render after one edit**: new HTML would take the focus and the cursor from the field being typed in. Only an import renders again.
 - **Animating `<details>`**: `::details-content` with `interpolate-size` left content stuck closed, hence the height animation in `src/page/disclosure.ts`. The height is set to 0 before `open` flips and `fill: 'forwards'` holds the last frame; without either it flashes.
 - **Triangle rules select bare `details` and `summary`**: with classes they tie in specificity with the per-context offsets, and the file loaded last wins. `.letter-group > ul` is a child selector for the same reason.

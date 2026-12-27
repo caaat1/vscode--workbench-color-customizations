@@ -1,4 +1,6 @@
-import { commands } from 'vscode'
+import { commands, workspace } from 'vscode'
+
+import { settingsKey } from '@fibber/hwb-workbench/settings'
 
 import { ColorBranchesPanel } from './colorBranchesPanel.ts'
 import type { ExtensionHost } from './extension/host.ts'
@@ -13,6 +15,11 @@ export function activate(host: ExtensionHost): undefined {
       async () => {
         await panel.open()
       }
-    )
+    ),
+    workspace.onDidChangeConfiguration(async (event) => {
+      if (event.affectsConfiguration(settingsKey)) {
+        await panel.refresh()
+      }
+    })
   )
 }

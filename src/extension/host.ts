@@ -4,6 +4,6 @@ export type ExtensionHost = Readonly<{
   extension: Readonly<{ id: string; packageJSON: unknown }>
   extensionUri: Readonly<Uri>
   subscriptions: Readonly<{
-    push: (disposable: Readonly<Disposable>) => number
+    push: (...disposable: readonly Readonly<Disposable>[]) => number
   }>
 }>

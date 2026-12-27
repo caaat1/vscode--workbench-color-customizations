@@ -31,7 +31,7 @@ Colors go into the workspace's settings: `.vscode/settings.json`, or the `.code-
 - User settings are never changed. A color set only there is shown, and editing it creates a copy for the workspace.
 - Colors set for one theme only (`"[Default Dark Modern]": { … }`) are kept, but the panel doesn't show them yet. It names those themes at the top.
 - With no folder open, or in a workspace of several folders that isn't saved yet, there is no place to save colors to, so the panel opens read-only and says why.
-- When you change the settings by hand while the panel is open, run the command again to see it.
+- When you change the colors in the settings by hand and save the file, the open panel shows them at once.
 - A project whose colors are written by [hwb-workbench](https://github.com/caaat1/npm--workbench-color-customizations--hwb) opens read-only, because its settings file is generated.
 
 ## Settings

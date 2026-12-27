@@ -2,6 +2,12 @@
 
 All notable changes to Workbench Color Editor. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [Unreleased]
+
+### Changed
+
+- The open panel shows colors changed in the settings file by hand, without a new start.
+
 ## [0.2.0] - 2026-12-27
 
 The first public version.
@@ -15,3 +21,4 @@ The first public version.
 - Export to and import from the clipboard.
 
 [0.2.0]: https://github.com/caaat1/vscode--workbench-color-customizations/releases/tag/v0.2.0
+[unreleased]: https://github.com/caaat1/vscode--workbench-color-customizations/compare/v0.2.0...HEAD

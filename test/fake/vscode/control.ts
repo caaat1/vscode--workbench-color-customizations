@@ -80,6 +80,16 @@ function setWorkspace({
   }
 }
 
+async function announceSetting(changed: string): Promise<undefined> {
+  await Promise.all(
+    [...FakeState.current.configListenerSet].map(async (listener) => {
+      await listener({
+        affectsConfiguration: (section) => section === changed,
+      })
+    })
+  )
+}
+
 async function runCommand(id: string): Promise<undefined> {
   const run = FakeState.current.commandMap.get(id)
   if (run === undefined) {
@@ -89,6 +99,7 @@ async function runCommand(id: string): Promise<undefined> {
 }
 
 export const fake = {
+  announceSetting,
   get commandList(): readonly string[] {
     return FakeState.current.commandMap.keys().toArray()
   },
