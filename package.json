@@ -1,6 +1,8 @@
 {
   "activationEvents": [],
-  "author": "",
+  "author": {
+    "name": "KGolov"
+  },
   "categories": [
     "Other"
   ],
@@ -99,6 +101,7 @@
   "name": "workbench-color-customizations",
   "packageManager": "pnpm@12.30.1",
   "prettier": "@fibber/eslint-config-taut/prettier.json",
+  "publisher": "fibber",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/caaat1/vscode--workbench-color-customizations.git"
