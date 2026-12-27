@@ -7,6 +7,7 @@ import type { PageOption } from './option.ts'
 import type { PagePost } from './post.ts'
 import type { PageRowSnapshot } from './row/snapshot.ts'
 import { PageRowField } from './row/field.ts'
+import { isPageRowTypingOverlong } from './row/typing/overlong.ts'
 import type { PageRowValue } from './row/value.ts'
 import { createPageRowMessage } from './row/message/create.ts'
 import { writePageRowValueId } from './row/value/id/write.ts'
@@ -190,6 +191,11 @@ export class PageRow {
   }
 
   #watchInput(): undefined {
+    this.#input.addEventListener('beforeinput', (event) => {
+      if (isPageRowTypingOverlong(this.#input, event)) {
+        event.preventDefault()
+      }
+    })
     this.#input.addEventListener('input', () => {
       this.#field.showValue()
       this.#field.showSlider()

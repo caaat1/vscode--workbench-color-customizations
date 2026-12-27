@@ -211,6 +211,7 @@ const raw = [
     },
   },
   {
+    commit: '6789693 Put the swatch beside its value, behind the name',
     label: '12/27 13:20',
     withTest: {
       bytePerEntry: 660,
@@ -235,6 +236,33 @@ const raw = [
       file: 133,
       line: 4903,
       linePerFile: 36.9,
+    },
+  },
+  {
+    label: '12/27 13:47',
+    withTest: {
+      bytePerEntry: 655,
+      entry: 209,
+      linePerEntry: 23.6,
+      byteAllocated: 565248,
+      byte: 136947,
+      bytePerFile: 1014,
+      bytePerLine: 27.8,
+      file: 135,
+      line: 4935,
+      linePerFile: 36.6,
+    },
+    withoutTest: {
+      bytePerEntry: 655,
+      entry: 209,
+      linePerEntry: 23.6,
+      byteAllocated: 565248,
+      byte: 136947,
+      bytePerFile: 1014,
+      bytePerLine: 27.8,
+      file: 135,
+      line: 4935,
+      linePerFile: 36.6,
     },
   },
 ]
