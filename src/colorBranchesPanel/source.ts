@@ -6,10 +6,12 @@ import {
   importColorDataFromClipboard,
 } from '../colorData/store/clipboard.ts'
 import {
+  findInheritedColor,
   findReadOnlyPalette,
   loadColorData,
   saveColorData,
 } from '../colorData/store.ts'
+import { readRecord } from '../record/read.ts'
 import type { ExtensionHost } from '../extension/host.ts'
 
 type SourceHost = Pick<ExtensionHost, 'extensionUri'>
@@ -67,8 +69,13 @@ export class ColorBranchesSource {
     this.#palette = palette
   }
 
-  public async remove(fullKey: string): Promise<undefined> {
+  public async remove(fullKey: string): Promise<string | undefined> {
+    const inherited = findInheritedColor(fullKey)
     await this.#save((source) => withRemovedLeaf(source, fullKey))
+    if (inherited !== undefined) {
+      this.#value = { ...readRecord(this.#value), [fullKey]: inherited }
+    }
+    return inherited
   }
 
   async #save(change: SourceChange): Promise<undefined> {

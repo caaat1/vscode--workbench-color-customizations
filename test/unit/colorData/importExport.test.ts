@@ -23,6 +23,32 @@ await test('parseColorCustomizationsJson: normalizes "default" case-insensitivel
   assert.deepEqual(result, { 'editor.foreground': 'default' })
 })
 
+await test('parseColorCustomizationsJson: accepts every hex length VS Code does', () => {
+  const color = {
+    badge: '#fff',
+    button: '#fff8',
+    editor: '#28131D',
+    tab: '#28131dff',
+  }
+  assert.deepEqual(parseColorCustomizationsJson(JSON.stringify(color)), color)
+})
+
+await test('parseColorCustomizationsJson: accepts the colors of a theme', () => {
+  const color = { '[Dark One]': { tab: '#fff' }, tab: '#000' }
+  assert.deepEqual(parseColorCustomizationsJson(JSON.stringify(color)), color)
+})
+
+await test('parseColorCustomizationsJson: checks the colors of a theme', () => {
+  assert.throws(
+    () => parseColorCustomizationsJson('{ "[Dark One]": { "tab": "red" } }'),
+    /Invalid value for "\[Dark One\] > tab"/v
+  )
+  assert.throws(
+    () => parseColorCustomizationsJson('{ "[One]": { "[Two]": {} } }'),
+    /Invalid value for "\[One\] > \[Two\]": expected a string/v
+  )
+})
+
 await test('parseColorCustomizationsJson: accepts an empty object', () => {
   assert.deepEqual(parseColorCustomizationsJson('{}'), {})
 })
@@ -78,7 +104,7 @@ await test('parseColorCustomizationsJson: rejects a hex value missing its "#" pr
 
 await test('parseColorCustomizationsJson: rejects a hex value of the wrong length', () => {
   assert.throws(
-    () => parseColorCustomizationsJson(JSON.stringify({ tab: '#ff0000' })),
+    () => parseColorCustomizationsJson(JSON.stringify({ tab: '#ff000' })),
     /Invalid value for "tab"/v
   )
 })

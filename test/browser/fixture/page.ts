@@ -19,7 +19,8 @@ type FixtureDriver = Readonly<
     | 'waitForFunction'
     | 'waitForTimeout'
   >
->
+> &
+  Readonly<{ keyboard: Readonly<Pick<Page['keyboard'], 'press'>> }>
 
 type FixtureBox = Readonly<{
   height: number
@@ -60,13 +61,14 @@ class FixturePage {
 
   public static async open(
     driver: FixtureDriver,
-    option: FixtureOption = {}
+    option: FixtureOption = {},
+    coverKey?: string
   ): Promise<FixturePage> {
     const fixture = new FixturePage(driver)
     fixture.#watchError()
     await fixture.#serve(renderFixtureHtml(origin, option))
     await driver.setViewportSize(viewport)
-    await fixture.#enter()
+    await fixture.#enter(coverKey)
     return fixture
   }
 
@@ -124,9 +126,13 @@ class FixturePage {
     await this.#driver.waitForTimeout(fixtureSettleMs.search)
   }
 
-  async #enter(): Promise<undefined> {
+  async #enter(coverKey: string | undefined): Promise<undefined> {
     await this.#driver.goto(origin)
-    await this.#driver.locator('#cover-page').click()
+    if (coverKey === undefined) {
+      await this.#driver.locator('#cover-page').click()
+    } else {
+      await this.#driver.keyboard.press(coverKey)
+    }
     await this.#driver.waitForFunction(() =>
       globalThis.document
         .querySelector('#cover-page')

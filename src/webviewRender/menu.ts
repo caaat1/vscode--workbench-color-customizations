@@ -50,6 +50,7 @@ function renderMenuButton(): string {
       'aria-controls': 'menu-dropdown',
       'aria-expanded': 'false',
       'aria-haspopup': 'true',
+      'aria-label': text.title,
       class: 'menu-button',
       id: 'menu-button',
       title: text.title,

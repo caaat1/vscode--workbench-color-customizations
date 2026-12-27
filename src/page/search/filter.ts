@@ -3,32 +3,36 @@ import { requirePageElement } from '../element/require.ts'
 
 import type { PageSearchCount } from './count.ts'
 import { markPageSearch } from './mark.ts'
-import { findPageSearchMatch } from './match/find.ts'
+import { findPageSearchRange } from './range/find.ts'
 
-type PageSearchScope = Readonly<{ isPathNamed: boolean; query: string }>
+type PageSearchScope = Readonly<{ path: string; query: string }>
+
+const leafEnd = /:$/v
 
 function nameItem(
   item: HTMLElement,
-  { isPathNamed, query }: PageSearchScope
+  { path: parent, query }: PageSearchScope
 ): PageSearchScope {
   const name = requirePageElement('.entry-name', HTMLElement, item)
-  const isNamed = findPageSearchMatch(name.textContent, query) !== undefined
-  markPageSearch(name, query)
-  return { isPathNamed: isPathNamed || isNamed, query }
+  const path = parent + name.textContent.replace(leafEnd, '')
+  markPageSearch(
+    name,
+    findPageSearchRange({ path, start: parent.length }, query)
+  )
+  return { path, query }
 }
 
 function filterLeaf(
   item: HTMLElement,
-  { isPathNamed, query }: PageSearchScope
+  { path, query }: PageSearchScope
 ): PageSearchCount {
   const { title } = requirePageElement('.entry-name', HTMLElement, item)
-  const isFound = (item.dataset['searchText'] ?? '').includes(query)
+  const isNamed = path.toLowerCase().includes(query)
+  const isDescribed = title.toLowerCase().includes(query)
+  const isFound = isNamed || isDescribed
   item.classList.toggle('search-hidden', !isFound)
-  item.classList.toggle(
-    'search-description-match',
-    isFound && title.toLowerCase().includes(query)
-  )
-  return { byName: Number(isFound && isPathNamed), total: Number(isFound) }
+  item.classList.toggle('search-description-match', isDescribed)
+  return { byName: Number(isNamed), total: Number(isFound) }
 }
 
 function sumCount(count: readonly PageSearchCount[]): PageSearchCount {
@@ -69,7 +73,7 @@ export function filterPageSearchLetter(
 ): PageSearchCount {
   return sumCount(
     letter.map((details) => {
-      const count = filterPageSearch(details, { isPathNamed: false, query })
+      const count = filterPageSearch(details, { path: '', query })
       details.classList.toggle('search-hidden', count.total === 0)
       return count
     })

@@ -38,14 +38,15 @@ const message = {
     importFailed: (reason: string): string =>
       `Failed to import from clipboard: ${reason}`,
     importNoColor: (key: string, value: string): string =>
-      `Invalid value for "${key}": expected "default" or an 8-digit hex ` +
-      `color like "#ff0000ff", got "${value}".`,
+      `Invalid value for "${key}": expected "default" or a hex color ` +
+      `like "#ff0000" or "#ff0000ff", got "${value}".`,
     importNoJson: (reason: string): string =>
       `Clipboard content is not valid JSON: ${reason}`,
     importNoObject:
       'Clipboard content must be a JSON object of colorId → value pairs.',
     importNoText: (key: string, type: string): string =>
       `Invalid value for "${key}": expected a string, got ${type}.`,
+    importPath: (theme: string, key: string): string => `${theme} > ${key}`,
     loadFailed: (reason: string): string =>
       `Failed to load color branches: ${reason}`,
     paletteSource: (palette: string): string =>
@@ -67,6 +68,9 @@ const message = {
     feature: { help: 'Help', settings: 'Settings' },
     featureMissing: (feature: string): string =>
       `${feature} isn't implemented yet.`,
+    fromUser: (key: string): string =>
+      `"${key}" comes from your User settings, so the panel shows that color ` +
+      'again. To be rid of it, remove it there.',
     greeting: 'Hello from workbench-color-customization!',
     imported: 'Imported workbench.colorCustomizations from the clipboard.',
   },
@@ -78,7 +82,7 @@ const message = {
       onBlurOrEnter: 'saves on blur or Enter',
     },
     cover: {
-      hint: 'Click anywhere to continue',
+      hint: 'Click or press a key to continue',
       logo: 'workbench.colorCustomizations hue-ring logo',
     },
     coverage: {
@@ -123,6 +127,8 @@ const message = {
     row: {
       defaultTitle: 'Set to default',
       hashHint: 'A leading # is optional here',
+      label: (action: string, fullKey: string): string =>
+        `${action}: ${fullKey}`,
       nonStandardHint:
         "Not in this tool's known color registry — could be from an " +
         'installed extension, a newer VS Code version, or a typo',
@@ -145,6 +151,7 @@ const message = {
     search: {
       clear: 'Clear search',
       found: writeFound,
+      label: 'Search colors',
       placeholder: 'Search colors…',
     },
     tree: {

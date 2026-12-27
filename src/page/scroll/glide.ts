@@ -1,3 +1,5 @@
+import { readPageMotionDuration } from '../motion/duration/read.ts'
+
 import type { PageScrollGlideRun } from './glide/run.ts'
 
 const durationMs = 300
@@ -18,11 +20,17 @@ export class PageScrollGlide {
 
   public start(readTarget: () => number): undefined {
     this.#runCount += 1
-    this.#request({
+    const run = {
       readTarget,
       start: window.scrollY,
       startTime: performance.now(),
-    })
+    }
+    if (readPageMotionDuration(durationMs) === 0) {
+      window.scrollTo(0, readTarget())
+      this.#finish(run)
+    } else {
+      this.#request(run)
+    }
   }
 
   #finish({ readTarget }: PageScrollGlideRun): undefined {

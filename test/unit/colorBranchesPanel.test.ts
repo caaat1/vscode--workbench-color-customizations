@@ -4,6 +4,7 @@ import { env } from 'vscode'
 
 import { palettePath } from '@fibber/hwb-workbench/palette'
 import { registryMeta } from '@fibber/hwb-workbench/registry'
+import { settingsKey } from '@fibber/hwb-workbench/settings'
 
 import { ColorBranchesPanel } from '../../src/colorBranchesPanel.ts'
 import { escapeHtml } from '../../src/html/escape.ts'
@@ -14,6 +15,7 @@ import type { FakePanel } from '../fake/vscode/panel.ts'
 
 type OpenedPanel = Readonly<{ editor: ColorBranchesPanel; panel: FakePanel }>
 
+const settingsPath = '/work/.vscode/settings.json'
 const mockPath = `${fake.hostPath}/color/customizations/mock.json`
 const mockColor = {
   foreground: '#e0e0e0ff',
@@ -43,6 +45,23 @@ function assertErrorStart(start: string): undefined {
 
 function setLive(): undefined {
   fake.setSetting({ key: 'dataSource', value: 'live' })
+}
+
+function openLiveFolder({
+  user,
+  workspace,
+}: Readonly<{ user: string; workspace?: string }>): undefined {
+  const { fullKey } = removal
+  const setting = { key: 'colorCustomizations', section: 'workbench' }
+  setLive()
+  fake.setWorkspace({ folder: '/work' })
+  fake.setSetting({ ...setting, value: { [fullKey]: user } })
+  if (workspace === undefined) {
+    return
+  }
+  const value = { [fullKey]: workspace }
+  fake.setSetting({ ...setting, target: 'workspace', value })
+  fake.writeFile(settingsPath, JSON.stringify({ [settingsKey]: value }))
 }
 
 async function openPanel(packageJson?: unknown): Promise<OpenedPanel> {
@@ -82,6 +101,11 @@ await test('the page loads its script from the bundle folder', async () => {
   assert.ok(panel.webview.html.includes(`src="${folder}/script.js"`))
   const root = panel.option.localResourceRoots ?? []
   assert.ok(root.map(String).includes(folder))
+})
+
+await test('the page is kept alive while another tab is in front', async () => {
+  const { panel } = await openPanel()
+  assert.equal(panel.option.retainContextWhenHidden, true)
 })
 
 await test('opening again shows the same panel, rendered anew', async () => {
@@ -210,6 +234,33 @@ await test('a removed color leaves the file', async () => {
   await panel.webview.receive(removal)
   assert.deepEqual(readMock(), { foreground: mockColor.foreground })
   assert.deepEqual(fake.errorList, [])
+})
+
+await test('removing a color of the User settings shows it again', async () => {
+  openLiveFolder({ user: '#28131D' })
+  const { panel } = await openPanel()
+  await panel.webview.receive(removal)
+  const { fullKey } = removal
+  assert.deepEqual(panel.webview.postedList, [
+    { command: 'leafShown', fullKey, text: '28131Dff' },
+  ])
+  assert.deepEqual(fake.informationList, [
+    message.information.fromUser(fullKey),
+  ])
+  assert.deepEqual(fake.errorList, [])
+  assert.equal(fake.readFile(settingsPath), undefined)
+})
+
+await test('removing an override brings the User color back', async () => {
+  const { fullKey } = removal
+  openLiveFolder({ user: 'default', workspace: '#fff' })
+  const { panel } = await openPanel()
+  await panel.webview.receive(removal)
+  assert.deepEqual(panel.webview.postedList, [
+    { command: 'leafShown', fullKey, text: 'default' },
+  ])
+  const written = readRecord(JSON.parse(fake.readFile(settingsPath) ?? ''))
+  assert.deepEqual(written, { [settingsKey]: {} })
 })
 
 await test('a failed removal shows an error', async () => {

@@ -8,6 +8,9 @@ export class PageMenu {
   readonly #masthead = requirePageElement('.page', HTMLElement)
 
   public close(): undefined {
+    if (this.#dropdown.contains(document.activeElement)) {
+      this.#button.focus()
+    }
     this.#dropdown.classList.add('hidden')
     this.#button.setAttribute('aria-expanded', 'false')
   }

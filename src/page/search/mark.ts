@@ -1,14 +1,20 @@
-import { findPageSearchMatch } from './match/find.ts'
+import type { PageSearchRange } from './range.ts'
 
-export function markPageSearch(element: HTMLElement, query: string): undefined {
+export function markPageSearch(
+  element: HTMLElement,
+  range: PageSearchRange | undefined
+): undefined {
   const { textContent: text } = element
-  const found = findPageSearchMatch(text, query)
-  if (found === undefined) {
+  if (range === undefined) {
     element.replaceChildren(text)
     return
   }
   const mark = document.createElement('mark')
   mark.setAttribute('class', 'search-match')
-  mark.replaceChildren(found.match)
-  element.replaceChildren(found.before, mark, found.after)
+  mark.replaceChildren(text.slice(range.start, range.end))
+  element.replaceChildren(
+    text.slice(0, range.start),
+    mark,
+    text.slice(range.end)
+  )
 }

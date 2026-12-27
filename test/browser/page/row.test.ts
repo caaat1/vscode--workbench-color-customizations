@@ -76,7 +76,9 @@ test('an unreadable value is marked, shaken on Enter and never saved', async ({
   expect(fixture.errorList).toEqual([])
 })
 
-test('Escape gives the first value back and saves it', async ({ page }) => {
+test('Escape gives an unsaved value back and saves nothing', async ({
+  page,
+}) => {
   const fixture = await FixturePage.open(page)
   await fixture.expandAll()
   const field = fixture.findField(fullKey)
@@ -90,7 +92,7 @@ test('Escape gives the first value back and saves it', async ({ page }) => {
     await expect(slider).toHaveValue('255')
   })
   await page.waitForTimeout(fixtureSettleMs.commitDebounce)
-  expect(await fixture.readPosted()).toEqual([writeEdit('ff0000ff')])
+  expect(await fixture.readPosted()).toEqual([])
   expect(fixture.errorList).toEqual([])
 })
 

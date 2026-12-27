@@ -6,7 +6,8 @@ import type { UnknownRecord } from '../record.ts'
 import { DEFAULT_COLOR_VALUE } from './default.ts'
 import { isDefaultColorValue } from './default/is.ts'
 
-const importedHexPattern = /^#[\da-f]{8}$/iv
+const importedHexPattern = /^#(?:[\da-f]{3,4}|[\da-f]{6}|[\da-f]{8})$/iv
+const themePattern = /^\[.+\]$/v
 
 function parseJson(text: string): Readonly<{ value: unknown }> {
   try {
@@ -39,13 +40,27 @@ function readColorValue(key: string, value: unknown): string {
   throw new Error(message.error.importNoColor(key, value))
 }
 
-export function parseColorCustomizationsJson(
-  text: string
-): Readonly<Record<string, string>> {
+function readTheme(theme: string, value: UnknownRecord): UnknownRecord {
+  return Object.fromEntries(
+    Object.entries(value).map(([key, color]) => [
+      key,
+      readColorValue(message.error.importPath(theme, key), color),
+    ])
+  )
+}
+
+function readEntry(key: string, value: unknown): UnknownRecord | string {
+  if (themePattern.test(key) && isRecord(value) && !Array.isArray(value)) {
+    return readTheme(key, value)
+  }
+  return readColorValue(key, value)
+}
+
+export function parseColorCustomizationsJson(text: string): UnknownRecord {
   return Object.fromEntries(
     Object.entries(parseRecord(text)).map(([key, value]) => [
       key,
-      readColorValue(key, value),
+      readEntry(key, value),
     ])
   )
 }

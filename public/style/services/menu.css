@@ -36,6 +36,8 @@
 .menu-dropdown.hidden {
   opacity: 0;
   pointer-events: none;
+  transition-property: opacity, visibility;
+  visibility: hidden;
 }
 .menu-dropdown.flip-down {
   bottom: auto;

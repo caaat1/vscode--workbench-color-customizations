@@ -16,8 +16,10 @@ watchPageCover()
 const host = connectPageHost()
 const menu = new PageMenu()
 const scroll = new PageScroll()
-const search = new PageSearch()
 const tree = new PageTree()
+const search = new PageSearch(() => {
+  tree.refresh()
+})
 
 function post(message: WebviewMessage): undefined {
   host.postMessage(message)

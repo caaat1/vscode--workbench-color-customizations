@@ -5,11 +5,16 @@ import type { PageColorRepresentation } from '../color/representation.ts'
 import { listPageElement } from '../element/list.ts'
 import { requirePageElement } from '../element/require.ts'
 
+import type { PageRowExact, PageRowSnapshot } from './snapshot.ts'
 import { readPageRowPlaceholder } from './placeholder/read.ts'
 import type { PageRowValue } from './value.ts'
 import { readPageRowValue } from './value/read.ts'
 
+const blackRgb = '000000'
+
 export class PageRowField {
+  #exact: PageRowExact | undefined
+
   readonly #hashHint: HTMLElement
 
   readonly #input: HTMLInputElement
@@ -30,26 +35,38 @@ export class PageRowField {
     this.#swatch = requirePageElement('.swatch', HTMLElement, item)
   }
 
+  get #unsetAlpha(): string {
+    return this.#input.dataset['unsetAlpha'] ?? ''
+  }
+
   public copySlider(): undefined {
     const hex = this.#slider
       .map(({ value }) => writePageColorByte(Number(value)))
       .join('')
-    this.#input.value = formatPageColor(hex, this.#representation)
+    this.#write(hex)
     this.showValue()
   }
 
   public format(): undefined {
     const value = this.readValue()
     if (value.kind === 'set') {
-      this.#input.value = formatPageColor(value.hex, this.#representation)
+      this.#write(value.hex)
     }
   }
 
   public readValue(): PageRowValue {
-    return readPageRowValue(
-      this.#input.value,
-      this.#input.dataset['unsetAlpha'] ?? ''
-    )
+    const { value: text } = this.#input
+    if (this.#exact?.text === text) {
+      return { hex: this.#exact.hex, kind: 'set' }
+    }
+    return readPageRowValue(text, this.#unsetAlpha)
+  }
+
+  public restore({ exact, text }: PageRowSnapshot): undefined {
+    this.#exact = exact
+    this.#input.value = text
+    this.format()
+    this.showSlider()
   }
 
   public shake(): undefined {
@@ -85,9 +102,13 @@ export class PageRowField {
       this.#swatch.style.removeProperty('--swatch-color')
     }
     if (value.kind === 'default' || value.kind === 'unset') {
-      this.#moveSlider('00000000')
+      this.#moveSlider(blackRgb + this.#unsetAlpha)
     }
     return value
+  }
+
+  public takeSnapshot(): PageRowSnapshot {
+    return { exact: this.#exact, text: this.#input.value }
   }
 
   public write(text: string): undefined {
@@ -105,5 +126,11 @@ export class PageRowField {
     this.#input.classList.toggle('invalid', isInvalid)
     this.#item.classList.toggle('default', kind === 'default')
     this.#item.classList.toggle('unset', isInvalid || kind === 'unset')
+  }
+
+  #write(hex: string): undefined {
+    const text = formatPageColor(hex, this.#representation)
+    this.#exact = { hex, text }
+    this.#input.value = text
   }
 }

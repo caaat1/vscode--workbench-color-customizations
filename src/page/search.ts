@@ -8,6 +8,11 @@ import { markPageSearch } from './search/mark.ts'
 
 const settleMs = 100
 
+type PageSearchOrigin = Readonly<{
+  opened: ReadonlySet<HTMLDetailsElement>
+  scrollTop: number
+}>
+
 export class PageSearch {
   readonly #clear = requirePageElement('#search-clear', HTMLButtonElement)
 
@@ -17,11 +22,17 @@ export class PageSearch {
 
   readonly #fade = new PageFade(this.#list)
 
-  #opened: ReadonlySet<HTMLDetailsElement> | undefined
+  #origin: PageSearchOrigin | undefined
+
+  readonly #refresh: () => undefined
 
   readonly #result = requirePageElement('#search-result-count', HTMLElement)
 
   #timer: number | undefined
+
+  public constructor(refresh: () => undefined) {
+    this.#refresh = refresh
+  }
 
   public watch(): undefined {
     this.#showClear()
@@ -49,29 +60,35 @@ export class PageSearch {
       } else {
         this.#filter(query)
       }
+      this.#refresh()
     })
   }
 
   #end(): undefined {
-    if (this.#opened === undefined) {
+    if (this.#origin === undefined) {
       return
     }
     this.#unmark()
     for (const each of this.#listDetails()) {
-      each.open = this.#opened.has(each)
+      each.open = this.#origin.opened.has(each)
     }
-    this.#opened = undefined
     this.#result.classList.add('hidden')
+    window.scrollTo(0, this.#origin.scrollTop)
+    this.#origin = undefined
   }
 
   #filter(query: string): undefined {
-    this.#opened ??= new Set(this.#listDetails().filter(({ open }) => open))
+    this.#origin ??= {
+      opened: new Set(this.#listDetails().filter(({ open }) => open)),
+      scrollTop: window.scrollY,
+    }
     const { byName, total } = filterPageSearchLetter(
       listPageElement(':scope > details', HTMLElement, this.#list),
       query
     )
     this.#result.textContent = message.page.search.found(total, byName)
     this.#result.classList.remove('hidden')
+    window.scrollTo(0, 0)
   }
 
   #listDetails(): readonly HTMLDetailsElement[] {
@@ -93,7 +110,7 @@ export class PageSearch {
       HTMLElement,
       this.#list
     )) {
-      markPageSearch(each, '')
+      markPageSearch(each, undefined)
     }
   }
 }

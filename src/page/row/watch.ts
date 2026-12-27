@@ -1,4 +1,5 @@
 import { listPageElement } from '../element/list.ts'
+import { watchPageHost } from '../host/watch.ts'
 import { readPageOption } from '../option/read.ts'
 import type { PagePost } from '../post.ts'
 import { watchPageRepresentation } from '../representation/watch.ts'
@@ -12,5 +13,6 @@ export function watchPageRow(post: PagePost): undefined {
   for (const each of row) {
     each.watch()
   }
+  watchPageHost(row)
   watchPageRepresentation(row)
 }

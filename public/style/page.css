@@ -255,3 +255,16 @@ ul {
   padding-right: var(--warning-padding-horizontal);
   padding-top: var(--warning-padding-vertical);
 }
+.vscode-reduce-motion *,
+.vscode-reduce-motion ::before {
+  animation-duration: 0s !important;
+  transition-duration: 0s !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before {
+    animation-duration: 0s !important;
+    transition-duration: 0s !important;
+  }
+}

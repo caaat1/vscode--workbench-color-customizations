@@ -1,7 +1,7 @@
 import type { ExtensionHost } from '../extension/host.ts'
 
 import type { ColorChange } from './change.ts'
-import { getDataSourceMode } from './settings.ts'
+import { findUserColor, getDataSourceMode } from './settings.ts'
 import { loadLiveColorData, saveLiveColorData } from './store/live.ts'
 import { loadMockColorData, saveMockColorData } from './store/mock.ts'
 import { findPalette } from './store/target.ts'
@@ -33,4 +33,11 @@ async function findReadOnlyPalette(): Promise<string | undefined> {
   return undefined
 }
 
-export { findReadOnlyPalette, loadColorData, saveColorData }
+function findInheritedColor(fullKey: string): string | undefined {
+  if (getDataSourceMode() === 'live') {
+    return findUserColor(fullKey)
+  }
+  return undefined
+}
+
+export { findInheritedColor, findReadOnlyPalette, loadColorData, saveColorData }

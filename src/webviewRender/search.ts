@@ -10,6 +10,7 @@ const {
 
 export function renderSearchHtml(): string {
   const input = renderHtmlVoid('input', {
+    'aria-label': text.label,
     class: 'search-input',
     id: 'search-input',
     placeholder: text.placeholder,

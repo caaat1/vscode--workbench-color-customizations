@@ -1,10 +1,13 @@
+import type { WebviewPanelOptions } from 'vscode'
+
 import type { FakeDisposable } from './disposable.ts'
 import type { Uri } from './uri.ts'
 import { FakeWebview } from './webview.ts'
 
-type FakePanelOption = Readonly<{
-  localResourceRoots?: readonly Readonly<Uri>[]
-}>
+type FakePanelOption = Pick<WebviewPanelOptions, 'retainContextWhenHidden'> &
+  Readonly<{
+    localResourceRoots?: readonly Readonly<Uri>[]
+  }>
 
 class FakePanel {
   public iconPath: Readonly<Uri> | undefined = undefined

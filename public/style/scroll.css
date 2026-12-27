@@ -34,6 +34,8 @@
 .scroll-button.hidden {
   opacity: 0;
   pointer-events: none;
+  transition-property: opacity, visibility;
+  visibility: hidden;
 }
 .scroll-button:hover {
   background-color: var(

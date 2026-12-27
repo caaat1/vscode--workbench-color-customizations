@@ -22,6 +22,11 @@ await test('export writes pretty-printed JSON to the clipboard', async () => {
   )
 })
 
+await test('export without any color writes an empty object', async () => {
+  await exportColorDataToClipboard(undefined)
+  assert.equal(await env.clipboard.readText(), '{}')
+})
+
 await test('import reads and checks what is on the clipboard', async () => {
   await env.clipboard.writeText(JSON.stringify(red))
   assert.deepEqual(await importColorDataFromClipboard(), red)

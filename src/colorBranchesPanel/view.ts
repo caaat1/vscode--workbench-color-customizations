@@ -1,5 +1,8 @@
 import { Uri, ViewColumn, type WebviewPanel, window } from 'vscode'
 
+import { createLeaf } from '../colorData/leaf/create.ts'
+import { writeLeafText } from '../colorData/leaf/text/write.ts'
+import type { HostMessage } from '../hostMessage.ts'
 import type { ExtensionHost } from '../extension/host.ts'
 import { renderColorEditorHtml } from '../webviewRender/colorEditor.ts'
 
@@ -64,6 +67,16 @@ export class ColorBranchesView {
     }
   }
 
+  public async showLeaf(fullKey: string, value: string): Promise<undefined> {
+    const leaf = createLeaf({ entry: undefined, fullKey, key: fullKey, value })
+    const message: HostMessage = {
+      command: 'leafShown',
+      fullKey,
+      text: writeLeafText(leaf),
+    }
+    await this.#panel?.webview.postMessage(message)
+  }
+
   #create(title: string): WebviewPanel {
     const { extensionUri } = this.#host
     const panel = window.createWebviewPanel(
@@ -76,6 +89,7 @@ export class ColorBranchesView {
           Uri.joinPath(extensionUri, 'out', 'page'),
           Uri.joinPath(extensionUri, 'public'),
         ],
+        retainContextWhenHidden: true,
       }
     )
     panel.iconPath = Uri.joinPath(extensionUri, ...logoPath)

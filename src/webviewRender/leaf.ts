@@ -1,4 +1,4 @@
-import { DEFAULT_COLOR_VALUE } from '../colorData/default.ts'
+import { writeLeafText } from '../colorData/leaf/text/write.ts'
 import type { LeafColor } from '../colorData/leaf.ts'
 import { renderHtmlElement } from '../html/element/render.ts'
 import { escapeHtml } from '../html/escape.ts'
@@ -10,7 +10,6 @@ import { renderSliderList } from './leaf/slider/list/render.ts'
 
 const opaqueAlpha = 'ff'
 const transparentAlpha = '80'
-const inputMaxLength = 9
 const {
   page: { row: text },
 } = message
@@ -25,13 +24,6 @@ function readFallbackAlpha({
   return opaqueAlpha
 }
 
-function readValue({ alpha, isDefault, rgb }: LeafColor): string {
-  if (isDefault) {
-    return DEFAULT_COLOR_VALUE
-  }
-  return rgb + alpha
-}
-
 function readRowClass({ isDefault, isSet }: LeafColor): string {
   if (isDefault) {
     return 'entry leaf default'
@@ -44,7 +36,7 @@ function readRowClass({ isDefault, isSet }: LeafColor): string {
 
 function renderSwatch(leaf: LeafColor): string {
   if (leaf.isSet && !leaf.isDefault) {
-    const style = `--swatch-color: #${readValue(leaf)};`
+    const style = `--swatch-color: #${writeLeafText(leaf)};`
     return renderHtmlElement('span', { class: 'swatch', style }, '')
   }
   return renderHtmlElement('span', { class: 'swatch' }, '')
@@ -75,14 +67,14 @@ function renderHintList(leaf: LeafColor): string {
 
 function renderInput(leaf: LeafColor): string {
   return renderHtmlVoid('input', {
+    'aria-label': leaf.fullKey,
     class: 'rgb-input',
     'data-full-key': leaf.fullKey,
     'data-unset-alpha': readFallbackAlpha(leaf),
-    maxlength: inputMaxLength,
     placeholder: text.placeholder.hex,
     spellcheck: 'false',
     type: 'text',
-    value: readValue(leaf),
+    value: writeLeafText(leaf),
   })
 }
 
@@ -94,6 +86,7 @@ function renderButton(
   return renderHtmlElement(
     'button',
     {
+      'aria-label': text.label(title, fullKey),
       class: `${kind}-button`,
       'data-full-key': fullKey,
       title,
@@ -105,6 +98,11 @@ function renderButton(
 
 export function renderLeafRow(leaf: LeafColor): string {
   const { description, fullKey, key } = leaf
+  const slider = renderSliderList(
+    fullKey,
+    writeLeafText(leaf),
+    readFallbackAlpha(leaf)
+  )
   const name = renderHtmlElement(
     'span',
     { class: 'entry-name leaf', title: description },
@@ -127,7 +125,7 @@ export function renderLeafRow(leaf: LeafColor): string {
     },
     `
   ${renderSwatch(leaf)}${name}${renderHintList(leaf)}${field}
-  ${renderSliderList(readValue(leaf), readFallbackAlpha(leaf))}
+  ${slider}
   ${buttonForRemoval}
 `
   )

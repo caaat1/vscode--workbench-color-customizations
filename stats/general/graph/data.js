@@ -70,6 +70,7 @@ const raw = [
     },
   },
   {
+    commit: '1abd536 Name the palette command without npx',
     label: '12/26 12:13',
     withTest: {
       bytePerEntry: 650,
@@ -94,6 +95,33 @@ const raw = [
       file: 126,
       line: 4554,
       linePerFile: 36.1,
+    },
+  },
+  {
+    label: '12/27 12:21',
+    withTest: {
+      bytePerEntry: 660,
+      entry: 206,
+      linePerEntry: 23.7,
+      byteAllocated: 557056,
+      byte: 135960,
+      bytePerFile: 1022,
+      bytePerLine: 27.8,
+      file: 133,
+      line: 4889,
+      linePerFile: 36.8,
+    },
+    withoutTest: {
+      bytePerEntry: 660,
+      entry: 206,
+      linePerEntry: 23.7,
+      byteAllocated: 557056,
+      byte: 135960,
+      bytePerFile: 1022,
+      bytePerLine: 27.8,
+      file: 133,
+      line: 4889,
+      linePerFile: 36.8,
     },
   },
 ]

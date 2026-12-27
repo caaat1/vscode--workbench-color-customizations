@@ -1,5 +1,7 @@
 import { workspace } from 'vscode'
 
+import { readRecord } from '../record/read.ts'
+
 import type { CommitMode } from './commit/mode.ts'
 
 type DataSourceMode = 'live' | 'mock'
@@ -47,7 +49,20 @@ function getColorCustomizationsScope(): ColorCustomizationsScope {
   return 'userOnly'
 }
 
+function findUserColor(fullKey: string): string | undefined {
+  const inspected = workspace
+    .getConfiguration('workbench')
+    .inspect('colorCustomizations')
+  const color = new Map(Object.entries(readRecord(inspected?.globalValue)))
+  const value = color.get(fullKey)
+  if (typeof value === 'string') {
+    return value
+  }
+  return undefined
+}
+
 export {
+  findUserColor,
   getColorCustomizationsScope,
   getCommitMode,
   getDataSourceMode,

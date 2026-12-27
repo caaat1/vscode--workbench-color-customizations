@@ -101,12 +101,22 @@ export class ColorBranchesPanel {
         }, shownText.error.saveFailed)
       } else if (message.command === 'leafRemoved') {
         await runTask(async () => {
-          await this.#source.remove(message.fullKey)
+          await this.#remove(message.fullKey)
         }, shownText.error.removeFailed)
       } else {
         await this.#answer(message.command)
       }
     }
+  }
+
+  async #remove(fullKey: string): Promise<undefined> {
+    const inherited = await this.#source.remove(fullKey)
+    if (inherited === undefined) {
+      return
+    }
+
+    await this.#view.showLeaf(fullKey, inherited)
+    await window.showInformationMessage(shownText.information.fromUser(fullKey))
   }
 
   #render(): undefined {

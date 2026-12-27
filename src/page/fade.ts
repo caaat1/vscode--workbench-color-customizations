@@ -1,3 +1,5 @@
+import { readPageMotionDuration } from './motion/duration/read.ts'
+
 const fadeMs = 120
 
 export class PageFade {
@@ -17,6 +19,7 @@ export class PageFade {
 
   public run(change: () => undefined): undefined {
     clearTimeout(this.#timer)
+    const duration = readPageMotionDuration(fadeMs)
     this.#play(1, 0)
     this.#timer = setTimeout(() => {
       change()
@@ -24,15 +27,19 @@ export class PageFade {
       this.#timer = setTimeout(() => {
         this.#animation?.cancel()
         this.#timer = undefined
-      }, fadeMs)
-    }, fadeMs)
+      }, duration)
+    }, duration)
   }
 
   #play(from: number, to: number): undefined {
     this.#animation?.cancel()
     this.#animation = this.#element.animate(
       [{ opacity: from }, { opacity: to }],
-      { duration: fadeMs, easing: 'ease-out', fill: 'forwards' }
+      {
+        duration: readPageMotionDuration(fadeMs),
+        easing: 'ease-out',
+        fill: 'forwards',
+      }
     )
   }
 }

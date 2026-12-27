@@ -35,6 +35,20 @@ export class PageTree {
 
   #remembered: ReadonlySet<PageDisclosure> | undefined
 
+  public refresh(): undefined {
+    const state = readPageTreeState(this.#branch)
+    this.#showButton(firstSelector, {
+      isRecalling: state === 'collapsed',
+      otherwise: text.collapseAll,
+      recalling: text.expandPartially,
+    })
+    this.#showButton(secondSelector, {
+      isRecalling: state === 'expanded',
+      otherwise: text.expandAll,
+      recalling: text.collapsePartially,
+    })
+  }
+
   public watch(): undefined {
     for (const each of this.#branch) {
       each.watch()
@@ -59,20 +73,10 @@ export class PageTree {
   }
 
   #settle(): undefined {
-    const state = readPageTreeState(this.#branch)
-    if (state === 'partial') {
+    if (readPageTreeState(this.#branch) === 'partial') {
       this.#remembered = new Set(this.#branch.filter(({ isOpen }) => isOpen))
     }
-    this.#showButton(firstSelector, {
-      isRecalling: state === 'collapsed',
-      otherwise: text.collapseAll,
-      recalling: text.expandPartially,
-    })
-    this.#showButton(secondSelector, {
-      isRecalling: state === 'expanded',
-      otherwise: text.expandAll,
-      recalling: text.collapsePartially,
-    })
+    this.refresh()
   }
 
   #showAll(isOpen: boolean): undefined {

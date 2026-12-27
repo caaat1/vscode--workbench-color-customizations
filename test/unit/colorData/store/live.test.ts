@@ -41,8 +41,12 @@ function readJson(path: string): object {
   return readRecord(JSON.parse(fake.readFile(path) ?? ''))
 }
 
+function listBackup(folder: string): readonly string[] {
+  return fake.listFolder(folder).filter((name) => name.endsWith('.json'))
+}
+
 function listGenesis(folder: string): readonly string[] {
-  return fake.listFolder(folder).filter((name) => name.startsWith('genesis-'))
+  return listBackup(folder).filter((name) => name.startsWith('genesis-'))
 }
 
 async function saveInTurn([
@@ -180,14 +184,21 @@ await test('the first save alone keeps the file as it was before', async () => {
   assert.deepEqual(listGenesis(settingsBackup), genesis)
 })
 
+await test('Git is told to ignore the backups', async () => {
+  openFolder(plain)
+  await saveLiveColorData(change)
+  assert.equal(fake.readFile(`${settingsBackup}/.gitignore`), '*\n')
+  assert.ok(!listBackup(settingsBackup).includes('.gitignore'))
+})
+
 await test('only the three newest rolling backups are kept', async () => {
   openFolder(plain)
   await saveLiveColorData({ next: { foreground: '0' }, previous: {} })
-  const oldest = fake
-    .listFolder(settingsBackup)
-    .find((name) => !name.startsWith('genesis-'))
+  const oldest = listBackup(settingsBackup).find(
+    (name) => !name.startsWith('genesis-')
+  )
   await saveInTurn(['1', '2', '3', '4'])
-  const backup = fake.listFolder(settingsBackup)
+  const backup = listBackup(settingsBackup)
   assert.equal(backup.length, rollingLimit + 1)
   assert.equal(listGenesis(settingsBackup).length, 1)
   assert.ok(oldest !== undefined && !backup.includes(oldest))
@@ -214,7 +225,7 @@ await test('a workspace file goes before the folders in it', async () => {
   fake.writeFile(settingsPath, plain)
   fake.setWorkspace({ file: workspacePath, folder: '/work' })
   await saveLiveColorData(change)
-  assert.equal(fake.listFolder(workspaceBackup).length, rollingLimit - 1)
+  assert.equal(listBackup(workspaceBackup).length, rollingLimit - 1)
   assert.deepEqual(fake.listFolder(settingsBackup), [])
   assert.equal(fake.readFile(settingsPath), plain)
 })

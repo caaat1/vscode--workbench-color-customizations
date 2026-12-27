@@ -108,6 +108,9 @@ export function writeColorEdits({
   path,
   text,
 }: SettingsTextOptions): string {
+  if (edits.every(({ value }) => value === undefined) && text.trim() === '') {
+    return text
+  }
   let written = fillEmpty(text)
   for (const { key, value } of edits) {
     if (value === undefined) {

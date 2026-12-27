@@ -5,11 +5,18 @@ import { listPageElement } from './element/list.ts'
 import { requirePageElement } from './element/require.ts'
 import type { PageOption } from './option.ts'
 import type { PagePost } from './post.ts'
+import type { PageRowSnapshot } from './row/snapshot.ts'
 import { PageRowField } from './row/field.ts'
+import type { PageRowValue } from './row/value.ts'
 import { createPageRowMessage } from './row/message/create.ts'
+import { writePageRowValueId } from './row/value/id/write.ts'
 
 export class PageRow {
+  #entered: PageRowSnapshot
+
   readonly #field: PageRowField
+
+  #hasPosted = false
 
   readonly #input: HTMLInputElement
 
@@ -19,6 +26,8 @@ export class PageRow {
 
   readonly #post: PagePost
 
+  #savedId: string
+
   #timer: number | undefined
 
   public constructor(item: HTMLElement, option: PageOption, post: PagePost) {
@@ -27,6 +36,12 @@ export class PageRow {
     this.#post = post
     this.#field = new PageRowField(item)
     this.#input = requirePageElement('.rgb-input', HTMLInputElement, item)
+    this.#entered = this.#field.takeSnapshot()
+    this.#savedId = writePageRowValueId(this.#field.readValue())
+  }
+
+  public get fullKey(): string {
+    return this.#input.dataset['fullKey'] ?? ''
   }
 
   get #isImmediate(): boolean {
@@ -40,6 +55,15 @@ export class PageRow {
     return this.#item
   }
 
+  public show(text: string): undefined {
+    clearTimeout(this.#timer)
+    this.#field.write(text)
+    this.#field.format()
+    this.#field.showSlider()
+    this.#entered = this.#field.takeSnapshot()
+    this.#savedId = writePageRowValueId(this.#field.showValue())
+  }
+
   public showRepresentation(
     representation: PageColorRepresentation
   ): undefined {
@@ -51,6 +75,7 @@ export class PageRow {
       this.#disable()
     } else {
       this.#watchInput()
+      this.#watchEnter()
       this.#watchLeave()
       this.#watchSlider()
       this.#watchButton()
@@ -58,7 +83,7 @@ export class PageRow {
   }
 
   #change(): undefined {
-    if (this.#isImmediate) {
+    if (this.#isImmediate || !this.#item.contains(document.activeElement)) {
       this.#commit()
     } else {
       this.#field.showValue()
@@ -67,10 +92,17 @@ export class PageRow {
 
   #commit(): undefined {
     clearTimeout(this.#timer)
-    const fullKey = this.#input.dataset['fullKey'] ?? ''
-    const message = createPageRowMessage(fullKey, this.#field.showValue())
-    if (message !== undefined) {
-      this.#post(message)
+    const value = this.#field.showValue()
+    if (writePageRowValueId(value) !== this.#savedId) {
+      this.#send(value)
+    }
+  }
+
+  #commitAgain(): undefined {
+    if (this.#hasPosted) {
+      this.#send(this.#field.readValue())
+    } else {
+      this.#commit()
     }
   }
 
@@ -103,6 +135,7 @@ export class PageRow {
     if (this.#field.showValue().kind === 'invalid') {
       this.#field.shake()
     } else {
+      this.#commitAgain()
       this.#input.blur()
     }
   }
@@ -112,9 +145,21 @@ export class PageRow {
   }
 
   #restore(): undefined {
-    this.#field.write(this.#input.defaultValue)
-    this.#field.showSlider()
+    clearTimeout(this.#timer)
+    this.#field.restore(this.#entered)
     this.#change()
+  }
+
+  #send(value: PageRowValue): undefined {
+    clearTimeout(this.#timer)
+    const message = createPageRowMessage(this.fullKey, value)
+    if (message === undefined) {
+      return
+    }
+
+    this.#hasPosted = true
+    this.#savedId = writePageRowValueId(value)
+    this.#post(message)
   }
 
   #watchButton(): undefined {
@@ -137,6 +182,17 @@ export class PageRow {
     ).addEventListener('click', () => {
       this.#field.write(DEFAULT_COLOR_VALUE)
       this.#change()
+    })
+  }
+
+  #watchEnter(): undefined {
+    this.#item.addEventListener('focusin', ({ relatedTarget }) => {
+      if (
+        !(relatedTarget instanceof Node) ||
+        !this.#item.contains(relatedTarget)
+      ) {
+        this.#entered = this.#field.takeSnapshot()
+      }
     })
   }
 

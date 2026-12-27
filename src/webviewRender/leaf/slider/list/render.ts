@@ -23,10 +23,18 @@ function renderSlider(channel: string, byte: string): string {
   return renderHtmlElement('label', {}, channel + slider)
 }
 
-export function renderSliderList(value: string, fallbackAlpha: string): string {
+export function renderSliderList(
+  label: string,
+  value: string,
+  fallbackAlpha: string
+): string {
   const byteList = readHex(value, fallbackAlpha).match(/[\da-f]{2}/giv) ?? []
   const slider = channelList
     .map((channel, index) => renderSlider(channel, byteList.at(index) ?? ''))
     .join('\n    ')
-  return renderHtmlElement('span', { class: 'sliders' }, `\n    ${slider}\n  `)
+  return renderHtmlElement(
+    'span',
+    { 'aria-label': label, class: 'sliders', role: 'group' },
+    `\n    ${slider}\n  `
+  )
 }
