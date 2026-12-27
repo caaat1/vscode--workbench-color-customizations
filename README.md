@@ -8,7 +8,7 @@ Change the colors of VS Code's own interface (title bar, side bar, tabs, status 
 
 1. Install the extension, and open the folder or workspace whose colors you want to change.
 2. Open the Command Palette (`Ctrl+Shift+P` / `Cmd+Shift+P`) and run **Edit workbench.colorCustomizations**.
-3. Find a color, click into its field and move a slider. The window takes the new color as soon as it is saved.
+3. Find a color, click on its line and move a slider. The window takes the new color as soon as it is saved.
 
 What you get:
 
@@ -22,11 +22,11 @@ That is enough to start. The rest of this page is the full guide.
 
 ## Finding a color
 
-![The folded list: only the letters that hold a color of yours are bright](image/list.png)
+![The folded list: the letters that hold no color of yours are dimmed](image/list.png)
 
 The panel lists the colors VS Code lets you set through [`workbench.colorCustomizations`](https://code.visualstudio.com/docs/configure/themes#_customize-a-color-theme), sorted by letter and, below that, by group: `statusBar.background` is under **S**, in `statusBar`.
 
-- **Bright or dimmed**: a letter, group or color is bright when you have set something in it, and dimmed when you haven't. You can see where your colors are while the list is still folded.
+- **Dimmed or not**: a letter, group or color is at full strength when you have set something in it, and dimmed when you haven't. You can see where your colors are while the list is still folded.
 - **Hover** over a letter or a group to see what is in it without opening it, and over a color's name to read its description.
 - **Search** looks through names and descriptions, and says how many colors it found by each. Clearing the search brings the list back as you left it.
 - **Expand all** and **Collapse all** have a way back: the same button then returns to the groups you had open.
@@ -36,7 +36,7 @@ A color marked ❓ isn't in the extension's list. It may come from another exten
 
 ## Changing a color
 
-Click into a color's hex field, or on the square beside it, and its sliders open below.
+Click anywhere on a color's line, and its sliders open below, with the cursor in its hex field.
 
 - **Type** a hex color, with or without `#`. Short forms such as `#fc0` work too.
 - **Paste** an `rgb()`, `hsl()` or `hwb()` color, and it turns into hex.

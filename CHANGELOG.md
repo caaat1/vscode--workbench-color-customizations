@@ -2,6 +2,10 @@
 
 All notable changes to Workbench Color Editor. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [0.3.3] - 2026-12-27
+
+A click anywhere on the line of a color opens its sliders and puts the cursor into its field. A click between two sliders no longer closes them.
+
 ## [0.3.2] - 2026-12-27
 
 The first public version.
@@ -41,3 +45,4 @@ Never published on the Marketplace.
 [0.3.0]: https://github.com/caaat1/vscode--workbench-color-customizations/releases/tag/v0.3.0
 [0.3.1]: https://github.com/caaat1/vscode--workbench-color-customizations/releases/tag/v0.3.1
 [0.3.2]: https://github.com/caaat1/vscode--workbench-color-customizations/releases/tag/v0.3.2
+[0.3.3]: https://github.com/caaat1/vscode--workbench-color-customizations/releases/tag/v0.3.3

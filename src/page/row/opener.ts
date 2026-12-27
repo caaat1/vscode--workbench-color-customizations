@@ -35,10 +35,14 @@ export class PageRowOpener {
 
   #focus(target: unknown): undefined {
     this.#focused = undefined
-    if (target instanceof HTMLElement) {
+    if (target instanceof HTMLElement && this.#isOpening(target)) {
       this.#focused = target.closest<HTMLElement>(selector) ?? undefined
     }
     this.#show()
+  }
+
+  #isOpening(target: HTMLElement): boolean {
+    return !this.#disclosure.has(target) || target === this.#opened
   }
 
   #show(): undefined {

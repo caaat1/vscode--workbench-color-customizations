@@ -862,6 +862,8 @@ const raw = [
     },
   },
   {
+    commit:
+      "83ecdfd Open and close a color's sliders smoothly, once the mouse button is up",
     label: '12/27 18:24',
     withTest: {
       bytePerEntry: 662,
@@ -885,6 +887,33 @@ const raw = [
       bytePerLine: 27.8,
       file: 165,
       line: 6172,
+      linePerFile: 37.4,
+    },
+  },
+  {
+    label: '12/27 18:48',
+    withTest: {
+      bytePerEntry: 663,
+      entry: 260,
+      linePerEntry: 23.9,
+      byteAllocated: 708608,
+      byte: 172412,
+      bytePerFile: 1039,
+      bytePerLine: 27.8,
+      file: 166,
+      line: 6209,
+      linePerFile: 37.4,
+    },
+    withoutTest: {
+      bytePerEntry: 663,
+      entry: 260,
+      linePerEntry: 23.9,
+      byteAllocated: 708608,
+      byte: 172412,
+      bytePerFile: 1039,
+      bytePerLine: 27.8,
+      file: 166,
+      line: 6209,
       linePerFile: 37.4,
     },
   },
