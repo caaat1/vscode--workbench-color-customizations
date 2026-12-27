@@ -22,11 +22,11 @@ That is enough to start. The rest of this page is the full guide.
 
 ## Finding a color
 
-![The folded list: only the letters that hold a color of yours are bright](image/list.png)
+![The folded list: the letters that hold no color of yours are dimmed](image/list.png)
 
 The panel lists the colors VS Code lets you set through [`workbench.colorCustomizations`](https://code.visualstudio.com/docs/configure/themes#_customize-a-color-theme), sorted by letter and, below that, by group: `statusBar.background` is under **S**, in `statusBar`.
 
-- **Bright or dimmed**: a letter, group or color is bright when you have set something in it, and dimmed when you haven't. You can see where your colors are while the list is still folded.
+- **Dimmed or not**: a letter, group or color is at full strength when you have set something in it, and dimmed when you haven't. You can see where your colors are while the list is still folded.
 - **Hover** over a letter or a group to see what is in it without opening it, and over a color's name to read its description.
 - **Search** looks through names and descriptions, and says how many colors it found by each. Clearing the search brings the list back as you left it.
 - **Expand all** and **Collapse all** have a way back: the same button then returns to the groups you had open.
