@@ -1,4 +1,7 @@
-import type { Registry, RegistryMeta } from '@fibber/hwb-workbench/registry'
+import type {
+  Registry,
+  RegistryMeta,
+} from '@fibber/workbench-color-customizations-hwb/registry'
 
 import type { TierContents } from '../colorData/tier.ts'
 import { renderHtmlElement } from '../html/element/render.ts'

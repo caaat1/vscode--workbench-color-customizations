@@ -1,4 +1,4 @@
-import type { RegistryEntry } from '@fibber/hwb-workbench/registry'
+import type { RegistryEntry } from '@fibber/workbench-color-customizations-hwb/registry'
 
 import { DEFAULT_COLOR_VALUE } from '../default.ts'
 import { splitHex } from '../hex.ts'

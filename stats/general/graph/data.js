@@ -975,6 +975,8 @@ const raw = [
     },
   },
   {
+    commit:
+      'bd73bd3 Follow a palette file that comes or goes while the panel is open',
     label: '12/27 19:51',
     withTest: {
       bytePerEntry: 668,
@@ -998,6 +1000,33 @@ const raw = [
       bytePerLine: 27.8,
       file: 166,
       line: 6253,
+      linePerFile: 37.7,
+    },
+  },
+  {
+    label: '12/27 20:38',
+    withTest: {
+      bytePerEntry: 669,
+      entry: 260,
+      linePerEntry: 24.1,
+      byteAllocated: 708608,
+      byte: 173950,
+      bytePerFile: 1048,
+      bytePerLine: 27.8,
+      file: 166,
+      line: 6265,
+      linePerFile: 37.7,
+    },
+    withoutTest: {
+      bytePerEntry: 669,
+      entry: 260,
+      linePerEntry: 24.1,
+      byteAllocated: 708608,
+      byte: 173950,
+      bytePerFile: 1048,
+      bytePerLine: 27.8,
+      file: 166,
+      line: 6265,
       linePerFile: 37.7,
     },
   },

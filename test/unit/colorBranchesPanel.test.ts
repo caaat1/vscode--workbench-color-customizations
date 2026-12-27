@@ -2,9 +2,9 @@ import assert from 'node:assert/strict'
 import { afterEach, beforeEach, test } from 'node:test'
 import { env } from 'vscode'
 
-import { palettePath } from '@fibber/hwb-workbench/palette'
-import { registryMeta } from '@fibber/hwb-workbench/registry'
-import { settingsKey } from '@fibber/hwb-workbench/settings'
+import { palettePath } from '@fibber/workbench-color-customizations-hwb/palette'
+import { registryMeta } from '@fibber/workbench-color-customizations-hwb/registry'
+import { settingsKey } from '@fibber/workbench-color-customizations-hwb/settings'
 
 import { ColorBranchesPanel } from '../../src/colorBranchesPanel.ts'
 import { getCommitMode } from '../../src/colorData/settings.ts'

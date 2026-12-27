@@ -1,4 +1,7 @@
-import { registry, registryMeta } from '@fibber/hwb-workbench/registry'
+import {
+  registry,
+  registryMeta,
+} from '@fibber/workbench-color-customizations-hwb/registry'
 
 import {
   getColorCustomizationsScope,

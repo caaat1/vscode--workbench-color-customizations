@@ -1,6 +1,6 @@
 import { type Uri, workspace } from 'vscode'
 
-import { settingsKey } from '@fibber/hwb-workbench/settings'
+import { settingsKey } from '@fibber/workbench-color-customizations-hwb/settings'
 
 import { message } from '../../message.ts'
 import { type ColorChange, type ColorEdit, listColorEdits } from '../change.ts'

@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import { afterEach, test } from 'node:test'
 
-import { palettePath } from '@fibber/hwb-workbench/palette'
+import { palettePath } from '@fibber/workbench-color-customizations-hwb/palette'
 
 import { activate } from '../../src/extension.ts'
 import { message } from '../../src/message.ts'

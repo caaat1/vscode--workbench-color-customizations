@@ -54,7 +54,7 @@ const message = {
       `Failed to load color branches: ${reason}`,
     paletteSource: (palette: string): string =>
       `This workspace's colors are written from ${palette}. ` +
-      'Edit that file, then run "hwb-workbench write".',
+      'Edit that file, then run "workbench-color-customizations-hwb write".',
     removeFailed: (reason: string): string =>
       `Failed to remove color: ${reason}`,
     saveFailed: (reason: string): string => `Failed to save color: ${reason}`,
@@ -206,7 +206,7 @@ const message = {
   warning: {
     paletteReadOnly: (palette: string): string =>
       `Read-only: this workspace's colors are written from ${palette}. ` +
-      'Edit that file, then run "hwb-workbench write".',
+      'Edit that file, then run "workbench-color-customizations-hwb write".',
     themeOnly: (theme: readonly string[]): string =>
       `Some colors are set for one theme only (${theme.join(', ')}). They ` +
       'are kept but not shown here, and they win over the colors below ' +

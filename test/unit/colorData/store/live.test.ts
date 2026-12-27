@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import { afterEach, beforeEach, mock, test } from 'node:test'
 
-import { palettePath } from '@fibber/hwb-workbench/palette'
+import { palettePath } from '@fibber/workbench-color-customizations-hwb/palette'
 
 import { saveLiveColorData } from '../../../../src/colorData/store/live.ts'
 import { loadLiveColorData } from '../../../../src/colorData/store/live/load.ts'

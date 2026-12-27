@@ -1,4 +1,4 @@
-import type { Registry } from '@fibber/hwb-workbench/registry'
+import type { Registry } from '@fibber/workbench-color-customizations-hwb/registry'
 
 import { getTierContents } from '../colorData/branch.ts'
 import type { TierBranch } from '../colorData/tier.ts'
