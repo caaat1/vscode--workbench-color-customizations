@@ -4,12 +4,17 @@ import { message } from '../message.ts'
 
 import type { ColorEditorOption } from './option.ts'
 
-function renderWarning(warning: string | undefined): string {
-  if (warning === undefined) {
-    return ''
-  }
-  const text = renderHtmlElement('p', { class: 'warning' }, escapeHtml(warning))
-  return `${text}\n`
+function renderWarning(warning: readonly string[]): string {
+  return warning
+    .map((each) => {
+      const text = renderHtmlElement(
+        'p',
+        { class: 'warning' },
+        escapeHtml(each)
+      )
+      return `${text}\n`
+    })
+    .join('')
 }
 
 function renderToggleList(hasEntry: boolean): string {

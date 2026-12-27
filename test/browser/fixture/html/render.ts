@@ -36,7 +36,7 @@ function renderFixtureHtml(origin: string, option: FixtureOption): string {
     settingTarget: { commitMode: 'user', representation: 'user' },
     source: fixtureSource,
     styleSource: styleNameList.map((name) => `${origin}/public/style/${name}`),
-    warning: undefined,
+    warning: [],
     ...option,
   })
 }

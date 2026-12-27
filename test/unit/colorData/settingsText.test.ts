@@ -162,6 +162,27 @@ await test('writeColorEdits: an empty file, object and commented block are fille
   )
 })
 
+await test('writeColorEdits: a file of comments only gets its object below them', () => {
+  assert.equal(
+    write('// mine\n', { key: 'a', value: '1' }),
+    '// mine\n{\n  "colors": {\n    "a": "1"\n  }\n}\n'
+  )
+  assert.equal(write('// mine\n', { key: 'a', value: undefined }), '// mine\n')
+})
+
+await test('writeColorEdits: of a doubled name the last one counts', () => {
+  const text =
+    '{\n  "colors": { "a": "1" },\n  "colors": { "a": "2", "a": "3" }\n}\n'
+  assert.equal(
+    write(text, { key: 'a', value: '4' }),
+    text.replace('"3"', '"4"')
+  )
+  assert.equal(
+    write(text, { key: 'a', value: undefined }),
+    text.replace(' "a": "2", "a": "3" ', ' ')
+  )
+})
+
 await test('writeColorEdits: a comment running over the line is not split', () => {
   assert.equal(
     write('{\n  "colors": {\n    "a": "1" /* one\n    two */\n  }\n}\n', {

@@ -7,7 +7,7 @@ import {
 } from '../colorData/store/clipboard.ts'
 import {
   findInheritedColor,
-  findReadOnlyPalette,
+  findReadOnlyReason,
   loadColorData,
   saveColorData,
 } from '../colorData/store.ts'
@@ -25,7 +25,7 @@ export class ColorBranchesSource {
 
   #lastSave: Promise<undefined> | undefined
 
-  #palette: string | undefined
+  #readOnlyReason: string | undefined
 
   #value: unknown
 
@@ -33,8 +33,8 @@ export class ColorBranchesSource {
     this.#host = host
   }
 
-  public get palette(): string | undefined {
-    return this.#palette
+  public get readOnlyReason(): string | undefined {
+    return this.#readOnlyReason
   }
 
   public get value(): unknown {
@@ -61,12 +61,12 @@ export class ColorBranchesSource {
   }
 
   public async load(): Promise<undefined> {
-    const [value, palette] = await Promise.all([
+    const [value, reason] = await Promise.all([
       loadColorData(this.#host),
-      findReadOnlyPalette(),
+      findReadOnlyReason(),
     ])
     this.#value = value
-    this.#palette = palette
+    this.#readOnlyReason = reason
   }
 
   public async remove(fullKey: string): Promise<string | undefined> {
@@ -92,7 +92,7 @@ export class ColorBranchesSource {
   ): Promise<undefined> {
     await wait()
     const next = change(this.#value)
-    await saveColorData(this.#host, { next, previous: this.#value })
+    await saveColorData({ next, previous: this.#value })
     this.#value = next
   }
 }

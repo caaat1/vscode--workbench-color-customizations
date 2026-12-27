@@ -20,5 +20,5 @@ export type ColorEditorOption = Readonly<{
   settingTarget: Readonly<Record<SettingChoice['key'], SettingTarget>>
   source: unknown
   styleSource: readonly string[]
-  warning: string | undefined
+  warning: readonly string[]
 }>

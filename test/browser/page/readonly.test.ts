@@ -8,7 +8,7 @@ const {
 } = message
 
 test('a read-only page shows every color and edits none', async ({ page }) => {
-  const option = { isReadOnly: true, warning: 'Read-only.' }
+  const option = { isReadOnly: true, warning: ['Read-only.', 'And more.'] }
   const fixture = await FixturePage.open(page, option)
   await fixture.expandAll()
   await expect(page.locator('.warning')).toHaveText(option.warning)

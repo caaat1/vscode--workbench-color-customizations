@@ -37,13 +37,16 @@ Colors go into the workspace's settings: `.vscode/settings.json`, or the `.code-
 - Comments and all other settings in that file stay as they are.
 - Before each save, the file is copied into `.workbench-color-customization-backup` beside it. The very first copy is kept, along with the three latest.
 - User settings are never changed. A color set only there is shown, and editing it creates a copy for the workspace.
+- Colors set for one theme only (`"[Default Dark Modern]": { … }`) are kept, but the panel doesn't show them yet. It names those themes at the top.
+- With no folder open, or in a workspace of several folders that isn't saved yet, there is no place to save colors to, so the panel opens read-only and says why.
+- When you change the settings by hand while the panel is open, run the command again to see it.
 - A project whose colors are written by [hwb-workbench](https://github.com/caaat1/npm--workbench-color-customizations--hwb) opens read-only, because its settings file is generated.
 
 ## Settings
 
 | Setting                   | What it does                                                                                                               |
 | ------------------------- | -------------------------------------------------------------------------------------------------------------------------- |
-| **Data Source**           | `live` (the default) edits your workspace's colors, `mock` a built-in sample to try                                        |
+| **Data Source**           | `live` (the default) edits your workspace's colors, `mock` a built-in sample to try, never saved                           |
 | **Commit Mode**           | `immediate` (the default) saves as you type or let go of a slider, `onBlurOrEnter` when you press Enter or leave the field |
 | **Immediate Debounce Ms** | How long typing must pause before `immediate` saves, in milliseconds (300 by default)                                      |
 | **Representation**        | What the sliders adjust: `hex` (the default: red, green and blue without numbers), `rgb`, `hsl` or `hwb`                   |

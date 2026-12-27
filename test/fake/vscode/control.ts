@@ -16,6 +16,7 @@ type FakeWorkspacePath = Readonly<{
   dirty?: string
   file?: string
   folder?: string
+  untitled?: string
 }>
 
 const hostId = 'fibber.test'
@@ -53,10 +54,28 @@ function setSetting(setting: FakeSetting): undefined {
   FakeState.current.settingMap.set(writeSettingId(setting), setting.value)
 }
 
-function setWorkspace({ dirty, file, folder }: FakeWorkspacePath): undefined {
+function findFile({
+  file,
+  untitled,
+}: Pick<FakeWorkspacePath, 'file' | 'untitled'>): Uri | undefined {
+  if (untitled !== undefined) {
+    return Uri.untitled(untitled)
+  }
+  if (file !== undefined) {
+    return Uri.file(file)
+  }
+  return undefined
+}
+
+function setWorkspace({
+  dirty,
+  folder,
+  ...place
+}: FakeWorkspacePath): undefined {
+  const file = findFile(place)
   FakeState.current.workspace = {
     ...(dirty !== undefined && { dirty: Uri.file(dirty) }),
-    ...(file !== undefined && { file: Uri.file(file) }),
+    ...(file !== undefined && { file }),
     ...(folder !== undefined && { folder: Uri.file(folder) }),
   }
 }

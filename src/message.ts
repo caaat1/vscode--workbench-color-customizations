@@ -35,6 +35,9 @@ const message = {
       'color. Both real VS Code color IDs, not a typo.',
   },
   error: {
+    folderMissing:
+      'No folder is open, so there is no place to save colors to. ' +
+      'Open a folder first.',
     importFailed: (reason: string): string =>
       `Failed to import from clipboard: ${reason}`,
     importNoColor: (key: string, value: string): string =>
@@ -59,11 +62,13 @@ const message = {
       `Failed to save the setting: ${reason}`,
     settingsInvalid: (file: string): string =>
       `${file} is not valid JSON. Fix it, then change the color again.`,
-    settingsMissing: 'No workspace settings file to save colors into.',
     settingsNoObject: 'The settings are not a valid JSON object.',
     settingsPathNoObject: (path: string): string => `${path} is no object.`,
     settingsUnsaved: (file: string): string =>
       `${file} has unsaved changes. Save it, then change the color again.`,
+    workspaceUntitled:
+      'This workspace is not saved yet, and VS Code would not show colors ' +
+      'saved for it. Save it first, with File > Save Workspace As….',
   },
   information: {
     exported: 'Copied workbench.colorCustomizations to the clipboard.',
@@ -204,6 +209,12 @@ const message = {
     paletteReadOnly: (palette: string): string =>
       `Read-only: this workspace's colors are written from ${palette}. ` +
       'Edit that file, then run "hwb-workbench write".',
+    themeOnly: (theme: readonly string[]): string =>
+      `Some colors are set for one theme only (${theme.join(', ')}). They ` +
+      'are kept but not shown here, and they win over the colors below ' +
+      'while that theme is on.',
+    unsavable: (reason: string): string =>
+      `Read-only: ${reason} Then open this panel again.`,
     userOnly:
       'workbench.colorCustomizations is currently only set in your User ' +
       'settings. Editing here creates a new Workspace-scope override on top ' +

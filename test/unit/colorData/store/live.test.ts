@@ -18,6 +18,7 @@ const settingsBackup = `/work/.vscode/${backupName}`
 const workspacePath = '/root/proj.code-workspace'
 const workspaceBackup = `/root/${backupName}`
 const rollingLimit = 3
+const byteMark = 0xfe_ff
 
 const plain = '{"original":true}'
 const emptyWorkspace = '{"folders":[]}'
@@ -83,7 +84,7 @@ await test('the live colors are read from the configuration', () => {
 await test('saving with nothing open is refused', async () => {
   await assert.rejects(async () => {
     await saveLiveColorData(change)
-  }, new Error(message.error.settingsMissing))
+  }, new Error(message.error.folderMissing))
 })
 
 await test('an open folder gets its .vscode/settings.json written', async () => {
@@ -107,6 +108,19 @@ await test('comments and colors not edited stay as they are', async () => {
   assert.equal(
     fake.readFile(settingsPath),
     commented.replace('#000000ff', '#ffffffff')
+  )
+})
+
+await test('a byte mark at the start of the file is kept', async () => {
+  const mark = String.fromCodePoint(byteMark)
+  openFolder(mark + commented)
+  await saveLiveColorData({
+    next: { 'tab.border': '#ffffffff' },
+    previous: { 'tab.border': '#000000ff' },
+  })
+  assert.equal(
+    fake.readFile(settingsPath),
+    mark + commented.replace('#000000ff', '#ffffffff')
   )
 })
 

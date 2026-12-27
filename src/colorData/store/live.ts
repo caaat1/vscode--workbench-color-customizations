@@ -7,6 +7,7 @@ import type { UnknownRecord } from '../../record.ts'
 import { isRecord } from '../../record/is.ts'
 import { type ColorChange, type ColorEdit, listColorEdits } from '../change.ts'
 import { writeColorEdits } from '../settingsText.ts'
+import { cutByteMark } from '../settingsText/byteMark/cut.ts'
 
 import { writeBackup } from './backup/write.ts'
 import { readFileIfPresent } from './file.ts'
@@ -14,6 +15,7 @@ import {
   type SettingsTarget,
   findPalette,
   findSettingsTarget,
+  readMissingReason,
 } from './target.ts'
 
 function loadLiveColorData(): UnknownRecord | undefined {
@@ -65,7 +67,7 @@ async function saveEdits(
   edits: readonly ColorEdit[]
 ): Promise<undefined> {
   const byte = await readFileIfPresent(target.uri)
-  const text = Buffer.from(byte ?? []).toString('utf8')
+  const { mark, text } = cutByteMark(Buffer.from(byte ?? []).toString('utf8'))
   const written = writeText(target, text, edits)
   if (written === text) {
     return
@@ -73,13 +75,13 @@ async function saveEdits(
   if (byte !== undefined) {
     await writeBackup(target.uri)
   }
-  await workspace.fs.writeFile(target.uri, Buffer.from(written, 'utf8'))
+  await workspace.fs.writeFile(target.uri, Buffer.from(mark + written, 'utf8'))
 }
 
 async function saveLiveColorData(change: ColorChange): Promise<undefined> {
   const target = findSettingsTarget()
   if (target === undefined) {
-    throw new Error(message.error.settingsMissing)
+    throw new Error(readMissingReason())
   }
   const edits = listColorEdits(change)
   if (edits.length === 0) {

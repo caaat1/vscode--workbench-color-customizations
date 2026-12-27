@@ -14,6 +14,10 @@ import { readRecord } from '../../src/record/read.ts'
 import { fake } from '../fake/vscode/control.ts'
 import type { FakePanel } from '../fake/vscode/panel.ts'
 
+type SampleView = Readonly<{
+  webview: Readonly<Pick<FakePanel['webview'], 'receive'>>
+}>
+
 type OpenedPanel = Readonly<{ editor: ColorBranchesPanel; panel: FakePanel }>
 
 const settingsPath = '/work/.vscode/settings.json'
@@ -35,8 +39,9 @@ function readPanel(): FakePanel {
   return panel
 }
 
-function readMock(): object | undefined {
-  return readRecord(JSON.parse(fake.readFile(mockPath) ?? ''))
+async function readMock({ webview }: SampleView): Promise<object> {
+  await webview.receive({ command: 'exportRequested' })
+  return readRecord(JSON.parse(await env.clipboard.readText()))
 }
 
 function assertErrorStart(start: string): undefined {
@@ -143,18 +148,19 @@ await test('an unknown message does nothing', async () => {
 })
 
 await test('a message to a closed panel does nothing', async () => {
+  openLiveFolder({ user: '#28131D' })
   const { panel } = await openPanel()
   panel.dispose()
   await panel.webview.receive(edit)
   assert.deepEqual(fake.informationList, [])
   assert.deepEqual(fake.errorList, [])
-  assert.deepEqual(readMock(), mockColor)
+  assert.equal(fake.readFile(settingsPath), undefined)
 })
 
 await test('an edited color is saved without rendering again', async () => {
   const { panel } = await openPanel()
   await panel.webview.receive(edit)
-  assert.deepEqual(readMock(), {
+  assert.deepEqual(await readMock(panel), {
     ...mockColor,
     'statusBar.background': '#aabbccdd',
   })
@@ -169,7 +175,7 @@ await test('a color not set before is added', async () => {
     fullKey: 'statusBar.foreground',
     hex: '00000011',
   })
-  assert.deepEqual(readMock(), {
+  assert.deepEqual(await readMock(panel), {
     ...mockColor,
     'statusBar.foreground': '#00000011',
   })
@@ -178,7 +184,7 @@ await test('a color not set before is added', async () => {
 await test('default is stored bare, whatever its case', async () => {
   const { panel } = await openPanel()
   await panel.webview.receive({ ...edit, hex: 'DEFAULT' })
-  assert.deepEqual(readMock(), {
+  assert.deepEqual(await readMock(panel), {
     ...mockColor,
     'statusBar.background': 'default',
   })
@@ -187,9 +193,9 @@ await test('default is stored bare, whatever its case', async () => {
 await test('an invalid color is ignored in silence', async () => {
   const { panel } = await openPanel()
   await panel.webview.receive({ ...edit, hex: 'not-a-color' })
-  assert.deepEqual(readMock(), mockColor)
   assert.deepEqual(fake.informationList, [])
   assert.deepEqual(fake.errorList, [])
+  assert.deepEqual(await readMock(panel), mockColor)
 })
 
 await test('a failed save shows an error', async () => {
@@ -197,8 +203,51 @@ await test('a failed save shows an error', async () => {
   const { panel } = await openPanel()
   await panel.webview.receive(edit)
   assert.deepEqual(fake.errorList, [
-    message.error.saveFailed(message.error.settingsMissing),
+    message.error.saveFailed(message.error.folderMissing),
   ])
+})
+
+await test('the sample is never changed, and opens fresh', async () => {
+  const { editor, panel } = await openPanel()
+  await panel.webview.receive(edit)
+  assert.equal(fake.readFile(mockPath), JSON.stringify(mockColor))
+  await editor.open()
+  assert.deepEqual(await readMock(panel), mockColor)
+})
+
+await test('with no folder open the panel says so and is read-only', async () => {
+  setLive()
+  const { panel } = await openPanel()
+  const { error: text, warning } = message
+  assert.match(panel.webview.html, /data-read-only="true"/v)
+  assertShown(panel.webview.html, warning.unsavable(text.folderMissing))
+})
+
+await test('an unsaved workspace is read-only, its folder untouched', async () => {
+  setLive()
+  fake.setWorkspace({ folder: '/work', untitled: '1555503116870' })
+  const { panel } = await openPanel()
+  const { error: text, warning } = message
+  assert.match(panel.webview.html, /data-read-only="true"/v)
+  assertShown(panel.webview.html, warning.unsavable(text.workspaceUntitled))
+  await panel.webview.receive(edit)
+  assert.equal(fake.readFile(settingsPath), undefined)
+  assert.deepEqual(fake.errorList, [text.saveFailed(text.workspaceUntitled)])
+})
+
+await test('colors for one theme only are announced', async () => {
+  setLive()
+  fake.setWorkspace({ folder: '/work' })
+  fake.setSetting({
+    key: 'colorCustomizations',
+    section: 'workbench',
+    target: 'workspace',
+    value: { '[Abyss][*Light*]': { foreground: '#fff' }, foreground: '#000' },
+  })
+  const { panel } = await openPanel()
+  const warning = message.warning.themeOnly(['Abyss', '*Light*'])
+  assertShown(panel.webview.html, warning)
+  assert.match(panel.webview.html, /data-read-only="false"/v)
 })
 
 await test('two quick edits are both saved', async () => {
@@ -211,7 +260,7 @@ await test('two quick edits are both saved', async () => {
       hex: '00000011',
     }),
   ])
-  assert.deepEqual(readMock(), {
+  assert.deepEqual(await readMock(panel), {
     ...mockColor,
     'statusBar.background': '#aabbccdd',
     'statusBar.foreground': '#00000011',
@@ -259,10 +308,10 @@ await test('the title promises no saving where a palette rules', async () => {
   assert.ok(panel.webview.html.includes('<h2>'))
 })
 
-await test('a removed color leaves the file', async () => {
+await test('a removed color is gone', async () => {
   const { panel } = await openPanel()
   await panel.webview.receive(removal)
-  assert.deepEqual(readMock(), { foreground: mockColor.foreground })
+  assert.deepEqual(await readMock(panel), { foreground: mockColor.foreground })
   assert.deepEqual(fake.errorList, [])
 })
 
@@ -298,7 +347,7 @@ await test('a failed removal shows an error', async () => {
   const { panel } = await openPanel()
   await panel.webview.receive(removal)
   assert.deepEqual(fake.errorList, [
-    message.error.removeFailed(message.error.settingsMissing),
+    message.error.removeFailed(message.error.folderMissing),
   ])
 })
 
@@ -346,9 +395,9 @@ await test('an import saves the clipboard and renders again', async () => {
   const imported = { 'statusBar.background': '#abcdef12' }
   await env.clipboard.writeText(JSON.stringify(imported))
   await panel.webview.receive({ command: 'importRequested' })
-  assert.deepEqual(readMock(), imported)
   assert.equal(panel.webview.renderCount, 1 + 1)
   assert.deepEqual(fake.informationList, [message.information.imported])
+  assert.deepEqual(await readMock(panel), imported)
 })
 
 await test('an import of no JSON shows an error, saves nothing', async () => {
@@ -358,7 +407,7 @@ await test('an import of no JSON shows an error, saves nothing', async () => {
   const start = message.error.importFailed(message.error.importNoJson(''))
   assert.equal(fake.errorList.length, 1)
   assertErrorStart(start)
-  assert.deepEqual(readMock(), mockColor)
+  assert.deepEqual(await readMock(panel), mockColor)
   assert.equal(panel.webview.renderCount, 1)
 })
 
@@ -368,7 +417,7 @@ await test('an import that is not saved is not rendered', async () => {
   await env.clipboard.writeText('{ "statusBar.background": "#abcdef12" }')
   await panel.webview.receive({ command: 'importRequested' })
   assert.deepEqual(fake.errorList, [
-    message.error.importFailed(message.error.settingsMissing),
+    message.error.importFailed(message.error.folderMissing),
   ])
   assert.equal(panel.webview.renderCount, 1)
 })

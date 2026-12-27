@@ -148,7 +148,7 @@ export class ColorBranchesPanel {
 
   #render(): undefined {
     this.#view.render(
-      readColorBranchesContent(this.#source.value, this.#source.palette),
+      readColorBranchesContent(this.#source.value, this.#source.readOnlyReason),
       this.#writeAbout()
     )
   }
