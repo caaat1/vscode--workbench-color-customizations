@@ -1,4 +1,5 @@
 import { message } from '../../message.ts'
+import { findPageElement } from '../element/find.ts'
 
 import { createPageLetterButton } from './button/create.ts'
 import type { PageLetterGroup } from './group.ts'
@@ -6,6 +7,11 @@ import type { PageLetterGroup } from './group.ts'
 const maxRoundCount = 5
 
 type PageLetterEdge = Readonly<Pick<DOMRectReadOnly, 'bottom' | 'top'>>
+
+type PageLetterLink = Readonly<{
+  button: HTMLButtonElement
+  group: PageLetterGroup
+}>
 
 type PageLetterBarOption = Readonly<{
   bar: HTMLElement
@@ -15,11 +21,26 @@ type PageLetterBarOption = Readonly<{
   slot: HTMLElement
 }>
 
+const coloredSelector = '.entry.leaf:not(.unset)'
+
 export class PageLetterBar {
+  #link: readonly PageLetterLink[] = []
+
   readonly #option: PageLetterBarOption
 
   public constructor(option: PageLetterBarOption) {
     this.#option = option
+  }
+
+  public dim(): undefined {
+    for (const { button, group } of this.#link) {
+      const colored = findPageElement(
+        coloredSelector,
+        HTMLElement,
+        group.details
+      )
+      button.classList.toggle('dimmed', colored === undefined)
+    }
   }
 
   public measure(): number {
@@ -64,6 +85,11 @@ export class PageLetterBar {
         !details.classList.contains('search-hidden') &&
         isBeyond(summary.getBoundingClientRect(), barRect)
     )
-    slot.replaceChildren(...beyond.map((each) => this.#createButton(each)))
+    this.#link = beyond.map((each) => ({
+      button: this.#createButton(each),
+      group: each,
+    }))
+    this.dim()
+    slot.replaceChildren(...this.#link.map(({ button }) => button))
   }
 }

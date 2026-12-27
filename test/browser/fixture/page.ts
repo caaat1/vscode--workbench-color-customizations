@@ -144,6 +144,15 @@ class FixturePage {
     await this.#driver.waitForTimeout(fixtureSettleMs.search)
   }
 
+  public async setTheme(name: string, value: string): Promise<undefined> {
+    await this.#driver.locator('html').evaluate(
+      (root, [property, color]) => {
+        root.style.setProperty(property, color)
+      },
+      [name, value] as const
+    )
+  }
+
   public async watchScroll(): Promise<undefined> {
     await this.#driver.evaluate(() => {
       const content = globalThis.document.querySelector('.content')

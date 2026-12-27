@@ -136,6 +136,13 @@ ul {
 .toggle-all-button.hidden {
   display: none;
 }
+.letter-jump-button.dimmed:not(:hover, :focus-visible) {
+  color: color-mix(
+    in srgb,
+    var(--vscode-button-secondaryForeground, var(--vscode-foreground)) 50%,
+    transparent
+  );
+}
 .letter-jump-buttons {
   display: inline-block;
   vertical-align: middle;

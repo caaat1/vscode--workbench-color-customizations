@@ -1004,6 +1004,7 @@ const raw = [
     },
   },
   {
+    commit: 'f86b747 Move to workbench-color-customizations-hwb 0.5.0',
     label: '12/27 20:38',
     withTest: {
       bytePerEntry: 669,
@@ -1028,6 +1029,33 @@ const raw = [
       file: 166,
       line: 6265,
       linePerFile: 37.7,
+    },
+  },
+  {
+    label: '12/27 20:47',
+    withTest: {
+      bytePerEntry: 673,
+      entry: 260,
+      linePerEntry: 24.3,
+      byteAllocated: 712704,
+      byte: 174942,
+      bytePerFile: 1054,
+      bytePerLine: 27.7,
+      file: 166,
+      line: 6308,
+      linePerFile: 38,
+    },
+    withoutTest: {
+      bytePerEntry: 673,
+      entry: 260,
+      linePerEntry: 24.3,
+      byteAllocated: 712704,
+      byte: 174942,
+      bytePerFile: 1054,
+      bytePerLine: 27.7,
+      file: 166,
+      line: 6308,
+      linePerFile: 38,
     },
   },
 ]

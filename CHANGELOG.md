@@ -6,6 +6,8 @@ All notable changes to Workbench Color Editor. The format follows [Keep a Change
 
 The read-only message names the palette's command by its new name, `workbench-color-customizations-hwb write`.
 
+The letter buttons above and below the list are dimmed like the letters in it: full strength when you have set a color below that letter, dimmed when you haven't.
+
 ## [0.3.5] - 2026-12-27
 
 The README links to the author's other extensions. Nothing else has changed.
