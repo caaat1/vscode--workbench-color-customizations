@@ -1,4 +1,5 @@
 import { readColorOpacity } from '../../colorData/opacity/read.ts'
+import { writeSwatchTitle } from '../../colorData/swatch/title/write.ts'
 import { readPageColorByte } from '../color/byte/read.ts'
 import { writePageColorByte } from '../color/byte/write.ts'
 import { formatPageColor } from '../color/format.ts'
@@ -13,6 +14,13 @@ import { readPageRowValue } from './value/read.ts'
 
 const blackRgb = '000000'
 const { length: alphaStart } = blackRgb
+
+function readAlpha(value: PageRowValue): string {
+  if (value.kind === 'set') {
+    return value.hex.slice(alphaStart)
+  }
+  return ''
+}
 
 export class PageRowField {
   #exact: PageRowExact | undefined
@@ -126,14 +134,10 @@ export class PageRowField {
   }
 
   #showOpacity(value: PageRowValue): undefined {
-    if (this.#item.dataset['opacity'] === undefined) {
-      return
-    }
-    this.#item.dataset['opacity'] = 'fine'
-    if (value.kind === 'set') {
-      this.#item.dataset['opacity'] = readColorOpacity(
-        value.hex.slice(alphaStart)
-      )
+    const alpha = readAlpha(value)
+    this.#swatch.title = writeSwatchTitle(value.kind, alpha)
+    if (this.#item.dataset['opacity'] !== undefined) {
+      this.#item.dataset['opacity'] = readColorOpacity(alpha)
     }
   }
 

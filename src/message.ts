@@ -148,6 +148,13 @@ const message = {
         rgb: 'rgb(r, g, b)',
       },
       removeTitle: 'Remove this customization',
+      swatch: {
+        default: "VS Code's built-in color, whatever the theme says",
+        invalid: 'Not a valid color',
+        transparent: (percent: number): string =>
+          `${String(percent)}% opaque: what is under it shows through`,
+        unset: 'No color set: the theme decides',
+      },
     },
     scroll: {
       bottom: 'Scroll to bottom',

@@ -522,6 +522,7 @@ const raw = [
     },
   },
   {
+    commit: "bbdc9f1 Show About's text as the tooltip of its menu item too",
     label: '12/27 15:20',
     withTest: {
       bytePerEntry: 645,
@@ -546,6 +547,33 @@ const raw = [
       file: 149,
       line: 5350,
       linePerFile: 35.9,
+    },
+  },
+  {
+    label: '12/27 15:25',
+    withTest: {
+      bytePerEntry: 643,
+      entry: 234,
+      linePerEntry: 23.1,
+      byteAllocated: 643072,
+      byte: 150495,
+      bytePerFile: 1003,
+      bytePerLine: 27.8,
+      file: 150,
+      line: 5407,
+      linePerFile: 36,
+    },
+    withoutTest: {
+      bytePerEntry: 643,
+      entry: 234,
+      linePerEntry: 23.1,
+      byteAllocated: 643072,
+      byte: 150495,
+      bytePerFile: 1003,
+      bytePerLine: 27.8,
+      file: 150,
+      line: 5407,
+      linePerFile: 36,
     },
   },
 ]

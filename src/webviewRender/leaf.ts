@@ -2,6 +2,7 @@ import { writeLeafText } from '../colorData/leaf/text/write.ts'
 import type { LeafColor } from '../colorData/leaf.ts'
 import type { ColorOpacity } from '../colorData/opacity.ts'
 import { readColorOpacity } from '../colorData/opacity/read.ts'
+import { writeSwatchTitle } from '../colorData/swatch/title/write.ts'
 import { renderHtmlElement } from '../html/element/render.ts'
 import { escapeHtml } from '../html/escape.ts'
 import { renderHtmlVoid } from '../html/void/render.ts'
@@ -56,6 +57,19 @@ function writeSwatchStyle(leaf: LeafColor): string | undefined {
   return undefined
 }
 
+function readSwatchKind({
+  isDefault,
+  isSet,
+}: LeafColor): 'default' | 'set' | 'unset' {
+  if (isDefault) {
+    return 'default'
+  }
+  if (isSet) {
+    return 'set'
+  }
+  return 'unset'
+}
+
 function renderSwatch(leaf: LeafColor): string {
   return renderHtmlElement(
     'button',
@@ -64,7 +78,7 @@ function renderSwatch(leaf: LeafColor): string {
       class: 'swatch',
       style: writeSwatchStyle(leaf),
       tabindex: -1,
-      title: text.openTitle,
+      title: writeSwatchTitle(readSwatchKind(leaf), leaf.alpha),
       type: 'button',
     },
     ''
