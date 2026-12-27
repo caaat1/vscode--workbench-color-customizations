@@ -663,6 +663,8 @@ const raw = [
     },
   },
   {
+    commit:
+      'a62d8a2 Get the extension ready to go public as Workbench Color Editor 0.2.0',
     label: '12/27 16:28',
     withTest: {
       bytePerEntry: 651,
@@ -687,6 +689,33 @@ const raw = [
       file: 156,
       line: 5721,
       linePerFile: 36.7,
+    },
+  },
+  {
+    label: '12/27 16:41',
+    withTest: {
+      bytePerEntry: 650,
+      entry: 244,
+      linePerEntry: 23.4,
+      byteAllocated: 667648,
+      byte: 158591,
+      bytePerFile: 1017,
+      bytePerLine: 27.8,
+      file: 156,
+      line: 5710,
+      linePerFile: 36.6,
+    },
+    withoutTest: {
+      bytePerEntry: 650,
+      entry: 244,
+      linePerEntry: 23.4,
+      byteAllocated: 667648,
+      byte: 158591,
+      bytePerFile: 1017,
+      bytePerLine: 27.8,
+      file: 156,
+      line: 5710,
+      linePerFile: 36.6,
     },
   },
 ]

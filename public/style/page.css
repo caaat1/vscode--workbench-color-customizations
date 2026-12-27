@@ -18,9 +18,18 @@
   color-scheme: light dark;
 }
 body {
+  --body-margin: 0;
   --body-padding-horizontal: 1em;
+  box-sizing: border-box;
   color: var(--vscode-foreground);
+  display: flex;
+  flex-direction: column;
   font-family: var(--vscode-font-family);
+  margin-bottom: var(--body-margin);
+  margin-left: var(--body-margin);
+  margin-right: var(--body-margin);
+  margin-top: var(--body-margin);
+  min-height: 100vh;
   padding-bottom: 0;
   padding-left: var(--body-padding-horizontal);
   padding-right: var(--body-padding-horizontal);

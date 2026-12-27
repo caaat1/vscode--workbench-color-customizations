@@ -5,8 +5,6 @@ export class PageMenu {
 
   readonly #dropdown: HTMLElement
 
-  readonly #masthead = requirePageElement('.page', HTMLElement)
-
   public constructor(name: 'menu' | 'settings') {
     this.#button = requirePageElement(`#${name}-button`, HTMLButtonElement)
     this.#dropdown = requirePageElement(`#${name}-dropdown`, HTMLElement)
@@ -38,17 +36,8 @@ export class PageMenu {
   }
 
   #open(): undefined {
-    this.#dropdown.classList.remove('flip-down')
-    this.#dropdown.classList.toggle('flip-down', this.#isUnderMasthead())
     this.#dropdown.classList.remove('hidden')
     this.#button.setAttribute('aria-expanded', 'true')
-  }
-
-  #isUnderMasthead(): boolean {
-    return (
-      this.#dropdown.getBoundingClientRect().top <
-      this.#masthead.getBoundingClientRect().bottom
-    )
   }
 
   #toggle(): undefined {

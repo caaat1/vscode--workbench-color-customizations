@@ -10,31 +10,22 @@ test('the menu opens upward, fully inside the viewport', async ({ page }) => {
   await page.locator('#menu-button').click()
   const dropdown = page.locator('#menu-dropdown')
   await expect(dropdown).not.toHaveClass(/hidden/v)
-  await expect(dropdown).not.toHaveClass(/flip-down/v)
   const { y: top } = await fixture.readBox('#menu-dropdown')
   expect(top).toBeGreaterThanOrEqual(0)
   expect(fixture.errorList).toEqual([])
 })
 
-test('the menu opens downward where there is no room above', async ({
+test('the menu covers the heading where there is little room', async ({
   page,
 }) => {
   const fixture = await FixturePage.open(page)
   await page.setViewportSize(lowViewport)
-  await fixture.search('zzz-no-such-color-zzz')
-  await expect(page.locator('#search-result-count')).toHaveText(
-    message.page.search.found(0, 0)
-  )
-
-  await test.step('opened', async () => {
-    await page.locator('#menu-button').click()
-    const dropdown = page.locator('#menu-dropdown')
-    await expect(dropdown).not.toHaveClass(/hidden/v)
-    await expect(dropdown).toHaveClass(/flip-down/v)
-  })
-  const box = await fixture.readBox('#menu-dropdown')
+  await page.locator('#settings-button').click()
+  const { y: top } = await fixture.readBox('#settings-dropdown')
   const masthead = await fixture.readBox('.page')
-  expect(box.y).toBeGreaterThanOrEqual(masthead.y + masthead.height)
+  expect(top).toBeGreaterThanOrEqual(0)
+  expect(top).toBeLessThan(masthead.y + masthead.height)
+  await page.locator('#color-model-select').click({ trial: true })
   expect(fixture.errorList).toEqual([])
 })
 
