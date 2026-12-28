@@ -4,29 +4,35 @@ import { requirePageElement } from '../element/require.ts'
 import type { PageSearchCount } from './count.ts'
 import { markPageSearch } from './mark.ts'
 import { findPageSearchRange } from './range/find.ts'
+import { mergePageSearchRange } from './range/merge.ts'
 
-type PageSearchScope = Readonly<{ path: string; query: string }>
+type PageSearchScope = Readonly<{ path: string; wordList: readonly string[] }>
+
+function hasEveryWord(text: string, wordList: readonly string[]): boolean {
+  const lowered = text.toLowerCase()
+  return wordList.every((word) => lowered.includes(word))
+}
 
 function nameItem(
   item: HTMLElement,
-  { path: parent, query }: PageSearchScope
+  { path: parent, wordList }: PageSearchScope
 ): PageSearchScope {
   const name = requirePageElement('.entry-name', HTMLElement, item)
   const path = parent + name.textContent
-  markPageSearch(
-    name,
-    findPageSearchRange({ path, start: parent.length }, query)
-  )
-  return { path, query }
+  const rangeList = wordList
+    .map((word) => findPageSearchRange({ path, start: parent.length }, word))
+    .filter((range) => range !== undefined)
+  markPageSearch(name, mergePageSearchRange(rangeList))
+  return { path, wordList }
 }
 
 function filterLeaf(
   item: HTMLElement,
-  { path, query }: PageSearchScope
+  { path, wordList }: PageSearchScope
 ): PageSearchCount {
   const { title } = requirePageElement('.entry-name', HTMLElement, item)
-  const isNamed = path.toLowerCase().includes(query)
-  const isDescribed = title.toLowerCase().includes(query)
+  const isNamed = hasEveryWord(path, wordList)
+  const isDescribed = hasEveryWord(title, wordList)
   const isFound = isNamed || isDescribed
   item.classList.toggle('search-hidden', !isFound)
   item.classList.toggle('search-description-match', isDescribed)
@@ -67,11 +73,11 @@ function filterPageSearch(
 
 export function filterPageSearchLetter(
   letter: readonly HTMLElement[],
-  query: string
+  wordList: readonly string[]
 ): PageSearchCount {
   return sumCount(
     letter.map((details) => {
-      const count = filterPageSearch(details, { path: '', query })
+      const count = filterPageSearch(details, { path: '', wordList })
       details.classList.toggle('search-hidden', count.total === 0)
       return count
     })

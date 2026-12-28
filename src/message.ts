@@ -177,7 +177,7 @@ const message = {
       placeholder: 'Search properties by name or description…',
       title:
         'Filters the list to properties whose name or description ' +
-        'contains this text',
+        'contains every word, in any order',
     },
     setting: {
       all: 'All settings…',

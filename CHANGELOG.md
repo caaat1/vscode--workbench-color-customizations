@@ -2,6 +2,12 @@
 
 All notable changes to Workbench Color Editor. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## Unreleased
+
+The search takes your text word by word: it finds the colors whose name or description contains every word, in any order. `status background` used to find nothing, since no color contains exactly that.
+
+A search no longer marks the last letter of a name by mistake.
+
 ## [0.3.12] - 2026-12-28
 
 The setting **Immediate Debounce Ms** is now called **Save Delay**. A value set under the earlier name keeps working until you set the new one.
