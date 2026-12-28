@@ -170,12 +170,13 @@ ul {
   padding-top: var(--li-padding-vertical);
 }
 .entry-name,
-.path {
+.literal {
   font-family:
     Bahnschrift, 'Liberation Sans Narrow', 'DejaVu Sans Condensed',
     'Roboto Condensed', 'Arial Narrow', var(--vscode-font-family);
   font-stretch: condensed;
 }
+.entry.leaf.search-hidden,
 .search-hidden {
   display: none;
 }
@@ -305,10 +306,11 @@ ul {
   padding-left: var(--warning-padding-horizontal);
   padding-right: var(--warning-padding-horizontal);
   padding-top: var(--warning-padding-vertical);
+  white-space: pre-line;
 }
-.path {
-  --path-padding-horizontal: 0.4em;
-  --path-padding-vertical: 0.1em;
+.literal {
+  --literal-padding-horizontal: 0.4em;
+  --literal-padding-vertical: 0.1em;
   background-color: var(
     --vscode-textPreformat-background,
     oklch(0% 0 0deg / 0)
@@ -319,10 +321,10 @@ ul {
   border-width: var(--border-width);
   color: var(--vscode-textPreformat-foreground, inherit);
   font-size: inherit;
-  padding-bottom: var(--path-padding-vertical);
-  padding-left: var(--path-padding-horizontal);
-  padding-right: var(--path-padding-horizontal);
-  padding-top: var(--path-padding-vertical);
+  padding-bottom: var(--literal-padding-vertical);
+  padding-left: var(--literal-padding-horizontal);
+  padding-right: var(--literal-padding-horizontal);
+  padding-top: var(--literal-padding-vertical);
 }
 
 @media (prefers-reduced-motion: reduce) {

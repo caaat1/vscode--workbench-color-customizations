@@ -14,6 +14,8 @@ function writeFound(total: number, byName: number): string {
   return `${count} (${String(byName)} by name, ${byDescription} by description)`
 }
 
+const paletteCommand = 'pnpm exec workbench-color-customizations-hwb write'
+
 const message = {
   about: {
     description: (text: string): string => ` — ${text}`,
@@ -177,7 +179,7 @@ const message = {
       placeholder: 'Search properties by name or description…',
       title:
         'Filters the list to properties whose name or description ' +
-        'contains this text',
+        'contains every word, in any order',
     },
     setting: {
       all: 'All settings…',
@@ -205,8 +207,9 @@ const message = {
   },
   warning: {
     paletteReadOnly: (palette: string): string =>
-      `Read-only: this workspace's colors are written from ${palette}. ` +
-      'Edit that file, then run "workbench-color-customizations-hwb write".',
+      `Read-only: this workspace's colors are written from ${palette}.\n` +
+      'To change them, edit that file, then run this in the terminal: ' +
+      `${paletteCommand} (or the same with your package manager).`,
     themeOnly: (theme: readonly string[]): string =>
       `Some colors are set for one theme only (${theme.join(', ')}). They ` +
       'are kept but not shown here, and they win over the colors below ' +
@@ -220,4 +223,4 @@ const message = {
   },
 }
 
-export { message }
+export { message, paletteCommand }

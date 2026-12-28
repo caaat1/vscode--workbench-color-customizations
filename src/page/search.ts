@@ -5,6 +5,7 @@ import { requirePageElement } from './element/require.ts'
 import { PageFade } from './fade.ts'
 import { filterPageSearchLetter } from './search/filter.ts'
 import { markPageSearch } from './search/mark.ts'
+import { listPageSearchWord } from './search/word.ts'
 
 const settleMs = 100
 
@@ -55,12 +56,12 @@ export class PageSearch {
   }
 
   #apply(): undefined {
-    const query = this.#input.value.trim().toLowerCase()
+    const wordList = listPageSearchWord(this.#input.value)
     this.#fade.run(() => {
-      if (query === '') {
+      if (wordList.length === 0) {
         this.#end()
       } else {
-        this.#filter(query)
+        this.#filter(wordList)
       }
       this.#refresh()
     })
@@ -79,14 +80,14 @@ export class PageSearch {
     this.#origin = undefined
   }
 
-  #filter(query: string): undefined {
+  #filter(wordList: readonly string[]): undefined {
     this.#origin ??= {
       opened: new Set(this.#listDetails().filter(({ open }) => open)),
       scrollTop: this.#content.scrollTop,
     }
     const { byName, total } = filterPageSearchLetter(
       listPageElement(':scope > details', HTMLElement, this.#list),
-      query
+      wordList
     )
     this.#result.textContent = message.page.search.found(total, byName)
     this.#result.classList.remove('hidden')
@@ -112,7 +113,7 @@ export class PageSearch {
       HTMLElement,
       this.#list
     )) {
-      markPageSearch(each, undefined)
+      markPageSearch(each, [])
     }
   }
 }

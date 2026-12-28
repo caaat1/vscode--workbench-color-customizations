@@ -28,6 +28,11 @@ await test('a middle name is marked whole', () => {
   })
 })
 
+await test('the end of a color is no start of a match', () => {
+  const color = { path: 'dropdown.background', start: 9 }
+  assert.equal(findPageSearchRange(color, 'dropdown'), undefined)
+})
+
 await test('a name out of the match gets no range', () => {
   assert.equal(findPageSearchRange(branch, 'editor.back'), undefined)
 })

@@ -22,6 +22,22 @@ test('a full color id is found by name and marked across its parts', async ({
   expect(fixture.errorList).toEqual([])
 })
 
+test('words are found in any order and marked apart', async ({ page }) => {
+  const fixture = await FixturePage.open(page)
+  const count = page.locator('#search-result-count')
+  await fixture.search('  DEBUGGING  status ')
+  await expect(count).toHaveText(text.found(1, 1))
+  await expect(page.locator('mark.search-match')).toHaveText([
+    'status',
+    'debugging',
+  ])
+  await fixture.search('status nowhere')
+  await expect(count).toHaveText(text.found(0, 0))
+  await fixture.search(' '.repeat(3))
+  await expect(count).toBeHidden()
+  expect(fixture.errorList).toEqual([])
+})
+
 test('a search starts at its first match and gives the place back', async ({
   page,
 }) => {

@@ -28,7 +28,7 @@ The panel lists the colors VS Code lets you set through [`workbench.colorCustomi
 
 - **Dimmed or not**: a letter, group or color is at full strength when you have set something in it, and dimmed when you haven't. You can see where your colors are while the list is still folded.
 - **Hover** over a letter or a group to see what is in it without opening it, and over a color's name to read its description.
-- **Search** filters the list to the colors whose name or description contains your text, and says how many colors it found by each. Clearing the search brings the list back as you left it.
+- **Search** filters the list to the colors whose name or description contains every word you type, in any order: `title activeb` finds `titleBar.activeBackground`. It says how many colors it found by each. Clearing the search brings the list back as you left it.
 - **Expand all** and **Collapse all** have a way back: the same button then returns to the groups you had open.
 - **Letter buttons** above and below the list jump to the letters that are out of view. They are dimmed the same way.
 

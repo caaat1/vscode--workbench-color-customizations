@@ -2,7 +2,12 @@ import type { PageSearchRange } from '../range.ts'
 
 type PageSearchName = Readonly<{ path: string; start: number }>
 
+const separator = '.'
+
 function findTailStart(path: string, query: string): number {
+  if (!path.endsWith(separator)) {
+    return -1
+  }
   const first = Math.max(0, path.length - query.length + 1)
   for (let start = first; start < path.length; start += 1) {
     if (query.startsWith(path.slice(start))) {
