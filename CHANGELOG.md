@@ -4,7 +4,7 @@ All notable changes to Workbench Color Editor. The format follows [Keep a Change
 
 ## Unreleased
 
-The border of a letter button lights up under the pointer.
+The border of a button lights up under the pointer.
 
 ## [0.3.8] - 2026-12-28
 

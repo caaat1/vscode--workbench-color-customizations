@@ -115,6 +115,7 @@
     --vscode-button-secondaryHoverBackground,
     var(--vscode-button-secondaryBackground, oklch(0% 0 0deg / 0))
   );
+  border-color: currentcolor;
 }
 .remove-button {
   background-color: oklch(0% 0 0deg / 0);

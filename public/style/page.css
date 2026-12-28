@@ -140,12 +140,10 @@ ul {
     --vscode-button-secondaryHoverBackground,
     var(--vscode-button-secondaryBackground, oklch(0% 0 0deg / 0))
   );
+  border-color: currentcolor;
 }
 .toggle-all-button.hidden {
   display: none;
-}
-.letter-jump-button:hover {
-  border-color: currentcolor;
 }
 .letter-jump-button.dimmed:not(:hover, :focus-visible) {
   color: color-mix(
