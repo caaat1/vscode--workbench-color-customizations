@@ -140,6 +140,7 @@ ul {
     --vscode-button-secondaryHoverBackground,
     var(--vscode-button-secondaryBackground, oklch(0% 0 0deg / 0))
   );
+  border-color: currentcolor;
 }
 .toggle-all-button.hidden {
   display: none;
