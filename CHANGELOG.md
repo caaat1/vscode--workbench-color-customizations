@@ -2,7 +2,7 @@
 
 All notable changes to Workbench Color Editor. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
-## Unreleased
+## [0.3.10] - 2026-12-28
 
 The border of a button lights up under the pointer.
 
@@ -78,3 +78,4 @@ Never published on the Marketplace.
 [0.3.5]: https://github.com/caaat1/vscode--workbench-color-customizations/releases/tag/v0.3.5
 [0.3.6]: https://github.com/caaat1/vscode--workbench-color-customizations/releases/tag/v0.3.6
 [0.3.8]: https://github.com/caaat1/vscode--workbench-color-customizations/releases/tag/v0.3.8
+[0.3.10]: https://github.com/caaat1/vscode--workbench-color-customizations/releases/tag/v0.3.10
