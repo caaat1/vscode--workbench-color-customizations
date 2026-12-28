@@ -79,3 +79,15 @@ test('a letter button is dimmed once nothing below its letter is set', async ({
   await expect(button).toHaveCSS('color', dimmedColor)
   expect(fixture.errorList).toEqual([])
 })
+
+test('the border of a letter button lights up under the pointer', async ({
+  page,
+}) => {
+  const fixture = await FixturePage.open(page)
+  await fixture.setTheme('--vscode-button-secondaryForeground', litColor)
+  const button = page.locator(`${footerBar} .letter-jump-button`).last()
+  await expect(button).not.toHaveCSS('border-top-color', litColor)
+  await button.hover()
+  await expect(button).toHaveCSS('border-top-color', litColor)
+  expect(fixture.errorList).toEqual([])
+})

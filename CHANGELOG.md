@@ -2,6 +2,10 @@
 
 All notable changes to Workbench Color Editor. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## Unreleased
+
+The border of a letter button lights up under the pointer.
+
 ## [0.3.8] - 2026-12-28
 
 The read-only message sets the path of the palette file apart: in narrower letters, on a background of its own.
