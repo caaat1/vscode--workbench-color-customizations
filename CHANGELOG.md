@@ -2,6 +2,10 @@
 
 All notable changes to Workbench Color Editor. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## Unreleased
+
+A slider used with the mouse is outlined in the focus color of the theme. The outline used to be orange in every theme.
+
 ## [0.3.10] - 2026-12-28
 
 The border of a button lights up under the pointer.

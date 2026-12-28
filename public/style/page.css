@@ -60,7 +60,8 @@ body {
   padding-right: var(--body-padding-horizontal);
   scroll-padding-bottom: var(--content-gap);
 }
-:focus-visible {
+:focus-visible,
+input:focus {
   outline-color: var(--vscode-focusBorder, currentcolor);
   outline-offset: calc(var(--base-unit) * -1);
   outline-style: solid;
