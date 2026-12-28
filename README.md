@@ -2,7 +2,7 @@
 
 Change the colors of VS Code's own interface (title bar, side bar, tabs, status bar and the rest) in a panel, instead of typing hex values into `settings.json`.
 
-![The panel with a color being changed in HSL](image/panel.png)
+![Searching for the title bar's color and dragging its hue: the window turns from violet to blue and pink, then the status bar turns orange](image/slider.gif)
 
 ## In short
 
@@ -35,6 +35,8 @@ The panel lists the colors VS Code lets you set through [`workbench.colorCustomi
 A color marked ❓ isn't in the extension's list. It may come from another extension or a newer VS Code, or be a typing mistake.
 
 ## Changing a color
+
+![The panel with a color being changed in HSL](image/panel.png)
 
 Click anywhere on a color's line, and its sliders open below, with the cursor in its hex field.
 

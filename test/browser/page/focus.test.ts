@@ -3,6 +3,7 @@ import { type Locator, expect, test } from '@playwright/test'
 import { FixturePage } from '../fixture/page.ts'
 
 const headingSelector = '.letter-group > summary'
+const focusColor = 'rgb(10, 20, 30)'
 
 async function readStyle(
   target: Readonly<Pick<Locator, 'evaluate'>>,
@@ -53,5 +54,19 @@ test('a heading and a button reached by keyboard are outlined', async ({
   const heading = page.locator(headingSelector).first()
   await expect(heading).toBeFocused()
   expect(await readStyle(heading, 'outline-style')).toBe('solid')
+  expect(fixture.errorList).toEqual([])
+})
+
+test('a slider used with the mouse takes the outline of the theme', async ({
+  page,
+}) => {
+  const fixture = await FixturePage.open(page, { colorModel: 'hsl' })
+  await fixture.setTheme('--vscode-focusBorder', focusColor)
+  await fixture.expandAll()
+  await fixture.findField('aPrimaryColor').click()
+  const slider = fixture.findRow('aPrimaryColor').locator('.slider').first()
+  await slider.click()
+  await expect(slider).toBeFocused()
+  expect(await readStyle(slider, 'outline')).toBe(`${focusColor} solid 1px`)
   expect(fixture.errorList).toEqual([])
 })
