@@ -12,7 +12,7 @@ import type { SettingTarget } from './setting/target.ts'
 type DataSourceMode = 'live' | 'mock'
 type ColorCustomizationsScope = 'unset' | 'userOnly' | 'workspace'
 
-const defaultImmediateDebounceMs = 300
+const defaultSaveDelayMs = 300
 const section = 'workbench-color-customizations'
 
 function getDataSourceMode(): DataSourceMode {
@@ -51,12 +51,24 @@ async function saveSetting({ key, value }: SettingChoice): Promise<undefined> {
     .update(key, value, findSettingScope(key))
 }
 
-function getImmediateDebounceMs(): number {
-  const value = workspace.getConfiguration(section).get('immediateDebounceMs')
+function findDelay(key: string): number | undefined {
+  const inspected = workspace.getConfiguration(section).inspect(key)
+  const value: unknown =
+    inspected?.workspaceFolderValue ??
+    inspected?.workspaceValue ??
+    inspected?.globalValue
   if (typeof value === 'number' && value >= 0) {
     return value
   }
-  return defaultImmediateDebounceMs
+  return undefined
+}
+
+function getSaveDelayMs(): number {
+  return (
+    findDelay('saveDelay') ??
+    findDelay('immediateDebounceMs') ??
+    defaultSaveDelayMs
+  )
 }
 
 function getColorCustomizationsScope(): ColorCustomizationsScope {
@@ -93,7 +105,7 @@ export {
   getColorModel,
   getCommitMode,
   getDataSourceMode,
-  getImmediateDebounceMs,
+  getSaveDelayMs,
   getSettingTarget,
   saveSetting,
 }

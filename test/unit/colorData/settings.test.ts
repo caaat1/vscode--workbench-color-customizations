@@ -5,13 +5,14 @@ import {
   getColorCustomizationsScope,
   getCommitMode,
   getDataSourceMode,
-  getImmediateDebounceMs,
+  getSaveDelayMs,
 } from '../../../src/colorData/settings.ts'
 import packageJson from '../../../package.json' with { type: 'json' }
 import { fake } from '../../fake/vscode/control.ts'
 
 const defaultMs = 300
 const chosenMs = 750
+const earlierMs = 900
 const red = { 'editor.foreground': '#ff0000' }
 const colorSetting = { key: 'colorCustomizations', section: 'workbench' }
 
@@ -43,27 +44,50 @@ await test('the commit mode is immediate unless onBlurOrEnter is set', () => {
   assert.equal(getCommitMode(), 'immediate')
 })
 
-await test('the debounce is 300 ms when unset', () => {
-  assert.equal(getImmediateDebounceMs(), defaultMs)
+await test('the save delay is 300 ms when unset', () => {
+  assert.equal(getSaveDelayMs(), defaultMs)
 })
 
 await Promise.all(
   [0, chosenMs].map(async (value) => {
-    await test(`a debounce of ${String(value)} ms is taken as it is`, () => {
-      fake.setSetting({ key: 'immediateDebounceMs', value })
-      assert.equal(getImmediateDebounceMs(), value)
+    await test(`a save delay of ${String(value)} ms is taken as it is`, () => {
+      fake.setSetting({ key: 'saveDelay', value })
+      assert.equal(getSaveDelayMs(), value)
     })
   })
 )
 
 await Promise.all(
   [-1, 'fast'].map(async (value) => {
-    await test(`a debounce of ${String(value)} falls back to 300 ms`, () => {
-      fake.setSetting({ key: 'immediateDebounceMs', value })
-      assert.equal(getImmediateDebounceMs(), defaultMs)
+    await test(`a save delay of ${String(value)} falls back to 300 ms`, () => {
+      fake.setSetting({ key: 'saveDelay', value })
+      assert.equal(getSaveDelayMs(), defaultMs)
     })
   })
 )
+
+await test('the save delay is still read under its earlier name', () => {
+  fake.setSetting({ key: 'immediateDebounceMs', value: earlierMs })
+  assert.equal(getSaveDelayMs(), earlierMs)
+})
+
+await test('the save delay wins over its earlier name', () => {
+  fake.setSetting({
+    key: 'immediateDebounceMs',
+    target: 'workspace',
+    value: earlierMs,
+  })
+  fake.setSetting({ key: 'saveDelay', value: chosenMs })
+  assert.equal(getSaveDelayMs(), chosenMs)
+})
+
+await test('the manifest offers the same default save delay', () => {
+  const { contributes } = packageJson
+  const { configuration } = contributes
+  const { properties } = configuration
+  const { 'workbench-color-customizations.saveDelay': delay } = properties
+  assert.equal(delay.default, getSaveDelayMs())
+})
 
 await test('the scope is unset when no colors were ever written', () => {
   assert.equal(getColorCustomizationsScope(), 'unset')

@@ -44,7 +44,7 @@
             "onBlurOrEnter"
           ],
           "enumDescriptions": [
-            "Shortly after you stop typing (see Immediate Debounce Ms), or as soon as you let go of a slider.",
+            "Shortly after you stop typing (see Save Delay), or as soon as you let go of a slider.",
             "When you press Enter or leave the row. Until then only the panel shows the change."
           ],
           "type": "string"
@@ -63,8 +63,14 @@
           "type": "string"
         },
         "workbench-color-customizations.immediateDebounceMs": {
+          "deprecationMessage": "Renamed to Save Delay. This value is used only while Save Delay is not set.",
+          "description": "The earlier name of Save Delay.",
+          "minimum": 0,
+          "type": "number"
+        },
+        "workbench-color-customizations.saveDelay": {
           "default": 300,
-          "description": "With the commit mode \"immediate\": how long typing must pause, in milliseconds, before the color is saved. With 0, every keystroke that makes a valid color saves it.",
+          "description": "How long to wait after you stop typing before the color is saved, in milliseconds. With 0, every keystroke that makes a valid color saves it. Sliders save as soon as you let go. Used only with the commit mode \"immediate\".",
           "minimum": 0,
           "type": "number"
         }
@@ -176,5 +182,5 @@
     "watch": "node tool/bundle/script.ts --watch"
   },
   "type": "module",
-  "version": "0.3.11"
+  "version": "0.3.12"
 }

@@ -7,7 +7,7 @@ import { fixtureSource } from '../source.ts'
 
 type FixtureOption = Readonly<Partial<ColorEditorOption>>
 
-const immediateDebounceMs = 300
+const saveDelayMs = 300
 
 const styleNameList = [
   'branch.css',
@@ -26,10 +26,10 @@ function renderFixtureHtml(origin: string, option: FixtureOption): string {
     commitMode: 'immediate',
     cspSource: origin,
     headingTitle: undefined,
-    immediateDebounceMs,
     isReadOnly: false,
     registry: buildFixtureRegistry(),
     registryMeta,
+    saveDelayMs,
     scriptSource: `${origin}/out/page/script.js`,
     settingTarget: { colorModel: 'user', commitMode: 'user' },
     source: fixtureSource,

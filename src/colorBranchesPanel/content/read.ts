@@ -8,7 +8,7 @@ import {
   getColorModel,
   getCommitMode,
   getDataSourceMode,
-  getImmediateDebounceMs,
+  getSaveDelayMs,
   getSettingTarget,
 } from '../../colorData/settings.ts'
 import { message } from '../../message.ts'
@@ -52,10 +52,10 @@ export function readColorBranchesContent(
     colorModel: getColorModel(),
     commitMode: getCommitMode(),
     headingTitle: readHeadingTitle(readOnlyReason),
-    immediateDebounceMs: getImmediateDebounceMs(),
     isReadOnly: readOnlyReason !== undefined,
     registry,
     registryMeta,
+    saveDelayMs: getSaveDelayMs(),
     settingTarget: {
       colorModel: getSettingTarget('colorModel'),
       commitMode: getSettingTarget('commitMode'),

@@ -118,10 +118,10 @@ export class PageRow {
 
   #commitSoon(): undefined {
     clearTimeout(this.#timer)
-    if (this.#option.immediateDebounceMs > 0) {
+    if (this.#option.saveDelayMs > 0) {
       this.#timer = setTimeout(() => {
         this.#commit()
-      }, this.#option.immediateDebounceMs)
+      }, this.#option.saveDelayMs)
     } else {
       this.#commit()
     }

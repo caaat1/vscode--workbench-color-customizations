@@ -1060,6 +1060,7 @@ const raw = [
     },
   },
   {
+    commit: "134b61d Set the palette's path apart in the read-only message",
     label: '12/28 16:44',
     withTest: {
       bytePerEntry: 672,
@@ -1084,6 +1085,33 @@ const raw = [
       file: 167,
       line: 6311,
       linePerFile: 37.8,
+    },
+  },
+  {
+    label: '12/28 17:47',
+    withTest: {
+      bytePerEntry: 672,
+      entry: 261,
+      linePerEntry: 24.2,
+      byteAllocated: 716800,
+      byte: 175509,
+      bytePerFile: 1051,
+      bytePerLine: 27.8,
+      file: 167,
+      line: 6323,
+      linePerFile: 37.9,
+    },
+    withoutTest: {
+      bytePerEntry: 672,
+      entry: 261,
+      linePerEntry: 24.2,
+      byteAllocated: 716800,
+      byte: 175509,
+      bytePerFile: 1051,
+      bytePerLine: 27.8,
+      file: 167,
+      line: 6323,
+      linePerFile: 37.9,
     },
   },
 ]
