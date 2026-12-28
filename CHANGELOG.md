@@ -2,6 +2,10 @@
 
 All notable changes to Workbench Color Editor. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## Unreleased
+
+The setting **Immediate Debounce Ms** is now called **Save Delay**. A value set under the earlier name keeps working until you set the new one.
+
 ## [0.3.11] - 2026-12-28
 
 A slider used with the mouse is outlined in the focus color of the theme. The outline used to be orange in every theme.

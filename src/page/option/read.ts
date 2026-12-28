@@ -6,7 +6,7 @@ export function readPageOption(): PageOption {
   const { dataset } = requirePageElement('#color-editor', HTMLElement)
   return {
     commitMode: readCommitMode(dataset['commitMode']),
-    immediateDebounceMs: Number(dataset['immediateDebounceMs']),
     isReadOnly: dataset['readOnly'] === 'true',
+    saveDelayMs: Number(dataset['saveDelayMs']),
   }
 }

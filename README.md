@@ -87,12 +87,12 @@ If the settings file has unsaved changes or isn't valid JSON, the panel doesn't 
 
 ## Settings
 
-| Setting                   | What it does                                                                                                             |
-| ------------------------- | ------------------------------------------------------------------------------------------------------------------------ |
-| **Color Model**           | What the sliders adjust: `hex` (the default: red, green and blue without numbers), `rgb`, `hsl` or `hwb`                 |
-| **Commit Mode**           | `immediate` (the default) saves as you type or let go of a slider, `onBlurOrEnter` when you press Enter or leave the row |
-| **Data Source**           | `live` (the default) edits your workspace's colors, `mock` a built-in sample to try, never saved                         |
-| **Immediate Debounce Ms** | How long typing must pause before `immediate` saves, in milliseconds (300 by default)                                    |
+| Setting         | What it does                                                                                                             |
+| --------------- | ------------------------------------------------------------------------------------------------------------------------ |
+| **Color Model** | What the sliders adjust: `hex` (the default: red, green and blue without numbers), `rgb`, `hsl` or `hwb`                 |
+| **Commit Mode** | `immediate` (the default) saves as you type or let go of a slider, `onBlurOrEnter` when you press Enter or leave the row |
+| **Data Source** | `live` (the default) edits your workspace's colors, `mock` a built-in sample to try, never saved                         |
+| **Save Delay**  | How long to wait after you stop typing before `immediate` saves, in milliseconds (300 by default)                        |
 
 The gear button in the panel changes **Color Model** and **Commit Mode** too, and opens the rest.
 

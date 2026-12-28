@@ -13,7 +13,7 @@ export type ColorEditorOption = Readonly<{
   commitMode: CommitMode
   cspSource: string
   headingTitle: string | undefined
-  immediateDebounceMs: number
+  saveDelayMs: number
   isReadOnly: boolean
   registry: Registry
   registryMeta: RegistryMeta

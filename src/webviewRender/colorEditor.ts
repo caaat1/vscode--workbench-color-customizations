@@ -21,8 +21,8 @@ export function renderColorEditorHtml(option: ColorEditorOption): string {
     'div',
     {
       'data-commit-mode': option.commitMode,
-      'data-immediate-debounce-ms': option.immediateDebounceMs,
       'data-read-only': String(option.isReadOnly),
+      'data-save-delay-ms': option.saveDelayMs,
       id: 'color-editor',
     },
     `\n${renderMastheadHtml(option, hasEntry)}\n${content}\n`
