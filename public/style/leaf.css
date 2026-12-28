@@ -62,7 +62,7 @@
   --rgb-input-padding-horizontal: 0.3em;
   --rgb-input-padding-vertical: 0.1em;
   background-color: var(--vscode-input-background);
-  border-color: var(--vscode-input-border, var(--widget-border));
+  border-color: var(--field-border);
   border-radius: var(--border-radius);
   border-style: solid;
   border-width: var(--border-width);
@@ -265,7 +265,7 @@ body[data-color-model='hex'] .channel-value {
   --channel-number-padding-vertical: 0.1em;
   appearance: textfield;
   background-color: var(--vscode-input-background);
-  border-color: var(--vscode-input-border, var(--widget-border));
+  border-color: var(--field-border);
   border-radius: var(--border-radius);
   border-style: solid;
   border-width: var(--border-width);

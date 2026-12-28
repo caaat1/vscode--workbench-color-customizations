@@ -4,6 +4,14 @@
   --border-width: calc(var(--base-unit) * 1);
   --branch-indent: 1.5em;
   --disclosure-transition-duration: 0.1s;
+  --field-border: var(
+    --vscode-contrastBorder,
+    color-mix(
+      in oklab,
+      var(--vscode-input-foreground) 55%,
+      var(--vscode-input-background)
+    )
+  );
   --muted-foreground: var(
     --vscode-descriptionForeground,
     oklch(68.3% 0 0deg / 1)
@@ -301,9 +309,12 @@ ul {
   --path-padding-vertical: 0.1em;
   background-color: var(
     --vscode-textPreformat-background,
-    oklch(50% 0 0deg / 0.25)
+    oklch(0% 0 0deg / 0)
   );
+  border-color: var(--vscode-textPreformat-border, oklch(0% 0 0deg / 0));
   border-radius: calc(var(--border-radius) * 2);
+  border-style: solid;
+  border-width: var(--border-width);
   color: var(--vscode-textPreformat-foreground, inherit);
   font-size: inherit;
   padding-bottom: var(--path-padding-vertical);

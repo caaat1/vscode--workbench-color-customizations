@@ -6,6 +6,8 @@ All notable changes to Workbench Color Editor. The format follows [Keep a Change
 
 The read-only message sets the path of the palette file apart: in narrower letters, on a background of its own.
 
+The input boxes and lists have a border that stands out from the background. In some themes, such as Dark Modern, it was close to invisible.
+
 ## [0.3.6] - 2026-12-27
 
 The read-only message names the palette's command by its new name, `workbench-color-customizations-hwb write`.
