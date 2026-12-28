@@ -159,7 +159,8 @@ ul {
   padding-right: 0;
   padding-top: var(--li-padding-vertical);
 }
-.entry-name {
+.entry-name,
+.path {
   font-family:
     Bahnschrift, 'Liberation Sans Narrow', 'DejaVu Sans Condensed',
     'Roboto Condensed', 'Arial Narrow', var(--vscode-font-family);
@@ -294,6 +295,21 @@ ul {
   padding-left: var(--warning-padding-horizontal);
   padding-right: var(--warning-padding-horizontal);
   padding-top: var(--warning-padding-vertical);
+}
+.path {
+  --path-padding-horizontal: 0.4em;
+  --path-padding-vertical: 0.1em;
+  background-color: var(
+    --vscode-textPreformat-background,
+    oklch(50% 0 0deg / 0.25)
+  );
+  border-radius: calc(var(--border-radius) * 2);
+  color: var(--vscode-textPreformat-foreground, inherit);
+  font-size: inherit;
+  padding-bottom: var(--path-padding-vertical);
+  padding-left: var(--path-padding-horizontal);
+  padding-right: var(--path-padding-horizontal);
+  padding-top: var(--path-padding-vertical);
 }
 
 @media (prefers-reduced-motion: reduce) {

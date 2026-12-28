@@ -5,14 +5,16 @@ import { palettePath } from '@fibber/workbench-color-customizations-hwb/palette'
 
 import { activate } from '../../src/extension.ts'
 import { message } from '../../src/message.ts'
-import { escapeHtml } from '../../src/html/escape.ts'
+import { renderWarningHtml } from '../../src/webviewRender/warning.ts'
 import { fake } from '../fake/vscode/control.ts'
 
 const paletteFile = `/work/${palettePath}`
 const editId = 'workbench-color-customizations.editWorkbenchColorCustomizations'
 
 function isWarned(): boolean {
-  const warning = escapeHtml(message.warning.paletteReadOnly(palettePath))
+  const warning = renderWarningHtml(
+    message.warning.paletteReadOnly(palettePath)
+  )
   return fake.panelList.at(-1)?.webview.html.includes(warning) ?? false
 }
 
