@@ -1032,6 +1032,7 @@ const raw = [
     },
   },
   {
+    commit: '4214f88 Dim the letter buttons of letters with nothing set',
     label: '12/27 20:47',
     withTest: {
       bytePerEntry: 673,
@@ -1056,6 +1057,33 @@ const raw = [
       file: 166,
       line: 6308,
       linePerFile: 38,
+    },
+  },
+  {
+    label: '12/28 16:44',
+    withTest: {
+      bytePerEntry: 672,
+      entry: 261,
+      linePerEntry: 24.2,
+      byteAllocated: 716800,
+      byte: 175359,
+      bytePerFile: 1050,
+      bytePerLine: 27.8,
+      file: 167,
+      line: 6311,
+      linePerFile: 37.8,
+    },
+    withoutTest: {
+      bytePerEntry: 672,
+      entry: 261,
+      linePerEntry: 24.2,
+      byteAllocated: 716800,
+      byte: 175359,
+      bytePerFile: 1050,
+      bytePerLine: 27.8,
+      file: 167,
+      line: 6311,
+      linePerFile: 37.8,
     },
   },
 ]

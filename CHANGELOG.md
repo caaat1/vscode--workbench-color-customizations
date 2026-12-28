@@ -2,6 +2,12 @@
 
 All notable changes to Workbench Color Editor. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [0.3.8] - 2026-12-28
+
+The read-only message sets the path of the palette file apart: in narrower letters, on a background of its own.
+
+The input boxes and drop-down lists have a border that stands out from the background. In some themes, such as Dark Modern, it was close to invisible.
+
 ## [0.3.6] - 2026-12-27
 
 The read-only message names the palette's command by its new name, `workbench-color-customizations-hwb write`.
@@ -67,3 +73,4 @@ Never published on the Marketplace.
 [0.3.4]: https://github.com/caaat1/vscode--workbench-color-customizations/releases/tag/v0.3.4
 [0.3.5]: https://github.com/caaat1/vscode--workbench-color-customizations/releases/tag/v0.3.5
 [0.3.6]: https://github.com/caaat1/vscode--workbench-color-customizations/releases/tag/v0.3.6
+[0.3.8]: https://github.com/caaat1/vscode--workbench-color-customizations/releases/tag/v0.3.8

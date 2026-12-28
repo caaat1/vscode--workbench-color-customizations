@@ -3,18 +3,10 @@ import { escapeHtml } from '../html/escape.ts'
 import { message } from '../message.ts'
 
 import type { ColorEditorOption } from './option.ts'
+import { renderWarningHtml } from './warning.ts'
 
 function renderWarning(warning: readonly string[]): string {
-  return warning
-    .map((each) => {
-      const text = renderHtmlElement(
-        'p',
-        { class: 'warning' },
-        escapeHtml(each)
-      )
-      return `${text}\n`
-    })
-    .join('')
+  return warning.map((each) => `${renderWarningHtml(each)}\n`).join('')
 }
 
 function renderToggleList(hasEntry: boolean): string {

@@ -11,6 +11,7 @@ import { getCommitMode } from '../../src/colorData/settings.ts'
 import { escapeHtml } from '../../src/html/escape.ts'
 import { message } from '../../src/message.ts'
 import { readRecord } from '../../src/record/read.ts'
+import { renderWarningHtml } from '../../src/webviewRender/warning.ts'
 import { fake } from '../fake/vscode/control.ts'
 import type { FakePanel } from '../fake/vscode/panel.ts'
 
@@ -279,7 +280,9 @@ await test('a palette opens the live colors read-only', async () => {
   fake.setWorkspace({ folder: '/work' })
   setLive()
   const { panel } = await openPanel()
-  const warning = escapeHtml(message.warning.paletteReadOnly(palettePath))
+  const warning = renderWarningHtml(
+    message.warning.paletteReadOnly(palettePath)
+  )
   assert.match(panel.webview.html, /data-read-only="true"/v)
   assert.ok(panel.webview.html.includes(warning))
   await panel.webview.receive(edit)
