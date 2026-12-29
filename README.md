@@ -113,7 +113,7 @@ I also make these:
 - [Empty File & Folder Highlighter](https://marketplace.visualstudio.com/items?itemName=fibber.empty-file-highlighter-plus): see in the explorer which files and folders are empty.
 - [Lock/Unlock All Editor Groups](https://marketplace.visualstudio.com/items?itemName=fibber.lock-all-groups): keep files from opening in the wrong place by locking all editor groups at once, floating windows included.
 
-See [all my extensions](https://marketplace.visualstudio.com/publishers/fibber) on the Marketplace.
+See all my extensions on the [Marketplace](https://marketplace.visualstudio.com/publishers/fibber) or on [Open VSX](https://open-vsx.org/namespace/fibber).
 
 ## Building from source
 
