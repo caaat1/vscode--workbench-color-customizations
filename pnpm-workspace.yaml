@@ -1,7 +1,6 @@
 allowBuilds:
   "@vscode/vsce-sign": false
   esbuild: false
-  keytar: false
 extendNodePath: false
 overrides:
   katex: 0.19.1
