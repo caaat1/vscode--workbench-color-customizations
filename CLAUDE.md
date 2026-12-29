@@ -26,7 +26,7 @@ The extension reads VS Code's color ids, descriptions, transparency flags and de
 - Text shown to the user sits in `src/message.ts`, never beside its logic.
 - Generic type parameters use a `T_` prefix (`T_Name`, not `TName`) — the underscore makes `T` a separate word boundary.
 - Files and directories starting with `-` are temporary: git-ignored and excluded from tsconfig.
-- `pnpm-lock.yaml` is intentionally not committed.
+- `pnpm-lock.yaml` is committed: the publishing workflow installs exactly what it lists.
 - Keep JSON keys and config lists in ASCII order (`&` < `*` < `-` < `.` < digits < uppercase < lowercase) unless order is load-bearing.
 - `verbatimModuleSyntax` is on — use `import type` for type-only imports.
 - `moduleDetection: "force"` — every file is a module; global augmentations must use `declare global {}`.
