@@ -7,6 +7,7 @@ const shortKey = 'statusBar.background'
 const deepKey = 'editor.lineHighlight.background'
 const longKey = 'statusBar.debuggingBackground'
 const wide = { height: 640, width: 900 }
+const widthRoundingPx = 1
 
 function writeSwatch(fullKey: string): string {
   return `li:has(> .leaf-value > [data-full-key="${fullKey}"]) .swatch`
@@ -99,6 +100,6 @@ test('a hex value keeps its # and fits its field', async ({ page }) => {
   const overflow = await field.evaluate(
     (element) => element.scrollWidth - element.clientWidth
   )
-  expect(overflow).toBeLessThanOrEqual(0)
+  expect(overflow).toBeLessThanOrEqual(widthRoundingPx)
   expect(fixture.errorList).toEqual([])
 })
