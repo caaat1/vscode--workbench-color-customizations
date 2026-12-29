@@ -2,6 +2,10 @@
 
 All notable changes to Workbench Color Editor. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [0.3.15] - 2026-12-29
+
+The readme's animation shows the word-by-word search, and the readme links to the author's extensions on Open VSX too. The extension itself is unchanged.
+
 ## [0.3.14] - 2026-12-28
 
 The search takes your text word by word: it finds the colors whose name or description contains every word, in any order. `status background` used to find nothing, since no color contains exactly that.
@@ -100,3 +104,4 @@ Never published on the Marketplace.
 [0.3.11]: https://github.com/caaat1/vscode--workbench-color-customizations/releases/tag/v0.3.11
 [0.3.12]: https://github.com/caaat1/vscode--workbench-color-customizations/releases/tag/v0.3.12
 [0.3.14]: https://github.com/caaat1/vscode--workbench-color-customizations/releases/tag/v0.3.14
+[0.3.15]: https://github.com/caaat1/vscode--workbench-color-customizations/releases/tag/v0.3.15
