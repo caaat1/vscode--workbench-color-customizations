@@ -2,6 +2,12 @@
 
 All notable changes to Workbench Color Editor. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [0.3.16] - 2026-12-30
+
+The extension works in Restricted Mode, in folders you haven't trusted. VS Code used to disable it there, and its command was missing from the Command Palette.
+
+The readme says near its top which file your colors are saved in, and that your User settings are never changed.
+
 ## [0.3.15] - 2026-12-29
 
 The readme's animation shows the word-by-word search, and the readme links to the author's extensions on Open VSX too. The extension itself is unchanged.
@@ -105,3 +111,4 @@ Never published on the Marketplace.
 [0.3.12]: https://github.com/caaat1/vscode--workbench-color-customizations/releases/tag/v0.3.12
 [0.3.14]: https://github.com/caaat1/vscode--workbench-color-customizations/releases/tag/v0.3.14
 [0.3.15]: https://github.com/caaat1/vscode--workbench-color-customizations/releases/tag/v0.3.15
+[0.3.16]: https://github.com/caaat1/vscode--workbench-color-customizations/releases/tag/v0.3.16
