@@ -50,9 +50,9 @@ function readRowClass({ isDefault, isSet }: LeafColor): string {
   return 'entry leaf unset'
 }
 
-function writeSwatchStyle(leaf: LeafColor): string | undefined {
+function writeRowStyle(leaf: LeafColor): string | undefined {
   if (leaf.isSet && !leaf.isDefault) {
-    return `--swatch-color: #${writeLeafText(leaf)};`
+    return `--leaf-color: #${writeLeafText(leaf)};`
   }
   return undefined
 }
@@ -76,7 +76,6 @@ function renderSwatch(leaf: LeafColor): string {
     {
       'aria-label': text.label(text.openTitle, leaf.fullKey),
       class: 'swatch',
-      style: writeSwatchStyle(leaf),
       tabindex: -1,
       title: writeSwatchTitle(readSwatchKind(leaf), leaf.alpha),
       type: 'button',
@@ -190,6 +189,7 @@ export function renderLeafRow(leaf: LeafColor): string {
       class: readRowClass(leaf),
       'data-opacity': readOpacity(leaf),
       'data-search-text': `${fullKey} ${description ?? ''}`.toLowerCase(),
+      style: writeRowStyle(leaf),
       tabindex: -1,
     },
     `

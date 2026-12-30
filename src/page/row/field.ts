@@ -84,9 +84,9 @@ export class PageRowField {
     this.#showKind(value.kind)
     this.#showOpacity(value)
     if (value.kind === 'set') {
-      this.#swatch.style.setProperty('--swatch-color', `#${value.hex}`)
+      this.#item.style.setProperty('--leaf-color', `#${value.hex}`)
     } else {
-      this.#swatch.style.removeProperty('--swatch-color')
+      this.#item.style.removeProperty('--leaf-color')
     }
     if (value.kind === 'default' || value.kind === 'unset') {
       this.#channel.reset(this.#readHex())

@@ -3,6 +3,10 @@
   --border-radius: calc(var(--base-unit) * 2);
   --border-width: calc(var(--base-unit) * 1);
   --branch-indent: 1.5em;
+  --checkerboard-image: repeating-conic-gradient(
+    oklch(85% 0 0deg / 1) 0% 25%,
+    oklch(65% 0 0deg / 1) 0% 50%
+  );
   --disclosure-transition-duration: 0.1s;
   --field-border: var(
     --vscode-contrastBorder,

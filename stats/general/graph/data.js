@@ -1173,6 +1173,8 @@ const raw = [
     },
   },
   {
+    commit:
+      '23e65bb Close the settings and the menu on a click outside the tab',
     label: '12/30 12:25',
     withTest: {
       bytePerEntry: 674,
@@ -1192,6 +1194,33 @@ const raw = [
       linePerEntry: 24.3,
       byteAllocated: 724992,
       byte: 177391,
+      bytePerFile: 1050,
+      bytePerLine: 27.8,
+      file: 169,
+      line: 6382,
+      linePerFile: 37.8,
+    },
+  },
+  {
+    label: '12/30 12:28',
+    withTest: {
+      bytePerEntry: 674,
+      entry: 263,
+      linePerEntry: 24.3,
+      byteAllocated: 724992,
+      byte: 177375,
+      bytePerFile: 1050,
+      bytePerLine: 27.8,
+      file: 169,
+      line: 6382,
+      linePerFile: 37.8,
+    },
+    withoutTest: {
+      bytePerEntry: 674,
+      entry: 263,
+      linePerEntry: 24.3,
+      byteAllocated: 724992,
+      byte: 177375,
       bytePerFile: 1050,
       bytePerLine: 27.8,
       file: 169,

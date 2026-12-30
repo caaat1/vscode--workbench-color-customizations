@@ -150,32 +150,11 @@
 }
 .entry:not(.unset, .default) .swatch {
   --checkerboard-size: calc(var(--swatch-size) / 2);
-  background-color: oklch(85% 0 0deg / 1);
   background-image:
-    linear-gradient(var(--swatch-color), var(--swatch-color)),
-    linear-gradient(
-      45deg,
-      oklch(65% 0 0deg / 1) 25%,
-      transparent 25%,
-      transparent 75%,
-      oklch(65% 0 0deg / 1) 75%,
-      oklch(65% 0 0deg / 1)
-    ),
-    linear-gradient(
-      45deg,
-      oklch(65% 0 0deg / 1) 25%,
-      transparent 25%,
-      transparent 75%,
-      oklch(65% 0 0deg / 1) 75%,
-      oklch(65% 0 0deg / 1)
-    );
-  background-position:
-    0 0,
-    0 0,
-    calc(var(--checkerboard-size) / 2) calc(var(--checkerboard-size) / 2);
+    linear-gradient(var(--leaf-color), var(--leaf-color)),
+    var(--checkerboard-image);
   background-size:
     100% 100%,
-    var(--checkerboard-size) var(--checkerboard-size),
     var(--checkerboard-size) var(--checkerboard-size);
 }
 .entry.unset .swatch {
@@ -200,10 +179,11 @@
   line-height: 1;
 }
 .slider {
-  accent-color: var(
+  --slider-color: var(
     --vscode-button-background,
     oklch(48.3% 0.117 245.5deg / 1)
   );
+  accent-color: var(--slider-color);
   flex-grow: 1;
   margin-bottom: 0;
   margin-left: 0;
@@ -213,10 +193,45 @@
   width: 6em;
 }
 :where(.channel-pair:last-child .channel:last-child) .slider {
-  accent-color: var(--muted-foreground);
+  --knob-size: 1.2em;
+  --path-size: 0.6em;
+  appearance: none;
+  background-color: oklch(0% 0 0deg / 0);
+  height: var(--knob-size);
+}
+:where(.channel-pair:last-child .channel:last-child)
+  .slider::-webkit-slider-runnable-track {
+  --path-color: var(--leaf-color, var(--muted-foreground));
+  background-image:
+    linear-gradient(
+      to right,
+      oklch(from var(--path-color) l c h / 0),
+      oklch(from var(--path-color) l c h / 1)
+    ),
+    var(--checkerboard-image);
+  background-size:
+    100% 100%,
+    var(--path-size) var(--path-size);
+  border-radius: calc(var(--path-size) / 2);
+  height: var(--path-size);
+}
+:where(.channel-pair:last-child .channel:last-child)
+  .slider::-webkit-slider-thumb {
+  appearance: none;
+  background-color: var(--slider-color);
+  border-radius: 50%;
+  box-shadow:
+    0 0 0 var(--base-unit) oklch(100% 0 0deg / 0.8),
+    0 0 0 calc(var(--base-unit) * 2) oklch(0% 0 0deg / 0.6);
+  height: var(--knob-size);
+  margin-top: calc((var(--path-size) - var(--knob-size)) / 2);
+  width: var(--knob-size);
 }
 .entry.default .slider {
-  accent-color: oklch(48.3% 0.117 300deg / 1);
+  --slider-color: oklch(48.3% 0.117 300deg / 1);
+}
+.entry .slider:disabled {
+  --slider-color: var(--muted-foreground);
 }
 .entry.default .slider::-webkit-slider-runnable-track {
   opacity: 0.5;
