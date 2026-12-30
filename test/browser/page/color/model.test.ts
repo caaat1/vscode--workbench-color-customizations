@@ -173,17 +173,35 @@ test('another hex value moves every slider', async ({ page }) => {
   expect(fixture.errorList).toEqual([])
 })
 
-test('only the opacity slider is grey', async ({ page }) => {
+test('only the opacity slider has a path of its own', async ({ page }) => {
   const fixture = await FixturePage.open(page, { source })
   await fixture.expandAll()
   await fixture.findField(fullKey).click()
-  const accent = await fixture
-    .findRow(fullKey)
-    .getByRole('slider')
-    .evaluateAll((list) =>
-      list.map((each) => globalThis.getComputedStyle(each).accentColor)
-    )
-  const [red, green, blue, alpha] = accent
-  expect([green, blue]).toEqual([red, red])
-  expect(alpha).not.toBe(red)
+  const slider = fixture.findRow(fullKey).getByRole('slider')
+  const look = await slider.evaluateAll((list) =>
+    list.map((each) => {
+      const { accentColor, appearance } = globalThis.getComputedStyle(each)
+      return { accentColor, appearance }
+    })
+  )
+  expect(look.map(({ appearance }) => appearance)).toEqual([
+    'auto',
+    'auto',
+    'auto',
+    'none',
+  ])
+  const accent = new Set(look.map(({ accentColor }) => accentColor))
+  expect(accent.size).toBe(1)
+  expect(fixture.errorList).toEqual([])
+})
+
+test('the row passes its color on to the opacity slider', async ({ page }) => {
+  const fixture = await FixturePage.open(page, { source })
+  await fixture.expandAll()
+  const slider = fixture.findRow(fullKey).getByRole('slider').last()
+  await fixture.findField(fullKey).fill('#00ff0080')
+  await expect(slider).toHaveCSS('--leaf-color', '#00ff0080')
+  await fixture.findField(fullKey).fill('')
+  await expect(slider).toHaveCSS('--leaf-color', '')
+  expect(fixture.errorList).toEqual([])
 })

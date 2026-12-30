@@ -22,23 +22,23 @@ await test('renderLeafRow: an unset leaf', () => {
   const html = renderLeafRow(makeLeaf())
   assert.match(html, /class="entry leaf unset"/v)
   assert.match(html, /value="rrggbbaa"|value=""/v)
-  assert.doesNotMatch(html, /--swatch-color/v)
+  assert.doesNotMatch(html, /--leaf-color/v)
 })
 
-await test('renderLeafRow: a set leaf renders its hex value and swatch color', () => {
+await test('renderLeafRow: a set leaf renders its hex value and color', () => {
   const html = renderLeafRow(
     makeLeaf({ alpha: 'ff', isSet: true, rgb: 'ff0000' })
   )
   assert.match(html, /class="entry leaf"/v)
   assert.match(html, /value="#ff0000ff"/v)
-  assert.match(html, /--swatch-color: #ff0000ff;/v)
+  assert.match(html, /--leaf-color: #ff0000ff;/v)
 })
 
 await test('renderLeafRow: a leaf set to the default sentinel', () => {
   const html = renderLeafRow(makeLeaf({ isDefault: true, isSet: true }))
   assert.match(html, /class="entry leaf default"/v)
   assert.match(html, /value="default"/v)
-  assert.doesNotMatch(html, /--swatch-color/v)
+  assert.doesNotMatch(html, /--leaf-color/v)
 })
 
 await test('renderLeafRow: needsTransparency shows the transparency hint', () => {

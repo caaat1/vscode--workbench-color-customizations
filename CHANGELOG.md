@@ -2,6 +2,12 @@
 
 All notable changes to Workbench Color Editor. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [0.3.18] - 2026-12-30
+
+The opacity slider shows what it does: its path fades from see-through into the color itself, and its knob has the color of the other sliders, inside a white ring. It used to be grey all over, and at full opacity it looked disabled.
+
+The settings behind the gear button and the menu beside it close when you click anywhere else in VS Code. They used to close only on a click inside the panel.
+
 ## [0.3.16] - 2026-12-30
 
 The extension works in Restricted Mode, in folders you haven't trusted. VS Code used to disable it there, and its command was missing from the Command Palette.
@@ -112,3 +118,4 @@ Never published on the Marketplace.
 [0.3.14]: https://github.com/caaat1/vscode--workbench-color-customizations/releases/tag/v0.3.14
 [0.3.15]: https://github.com/caaat1/vscode--workbench-color-customizations/releases/tag/v0.3.15
 [0.3.16]: https://github.com/caaat1/vscode--workbench-color-customizations/releases/tag/v0.3.16
+[0.3.18]: https://github.com/caaat1/vscode--workbench-color-customizations/releases/tag/v0.3.18
