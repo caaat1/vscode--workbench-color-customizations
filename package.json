@@ -6,6 +6,11 @@
   "bugs": {
     "url": "https://github.com/caaat1/vscode--workbench-color-customizations/issues"
   },
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": true
+    }
+  },
   "categories": [
     "Other"
   ],
