@@ -14,7 +14,7 @@ What you get:
 
 - **Every color in one list**: about a thousand, each with its description, searchable by name and by description.
 - **Sliders** for red, green, blue and opacity, or with numbers for RGB, HSL or HWB.
-- **Saved as you go** into the project's own settings, with your comments and other settings left as they are.
+- **Saved as you go** into the project's `.vscode/settings.json` (or its `.code-workspace` file), with your comments and other settings left as they are. Your User settings are never changed. [More](#where-colors-are-saved)
 - **A backup before every save.**
 - **Always up to date**: colors you change in the settings by hand show in the open panel at once.
 
