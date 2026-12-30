@@ -217,12 +217,13 @@
 }
 :where(.channel-pair:last-child .channel:last-child)
   .slider::-webkit-slider-thumb {
+  --ring-width: 0.15em;
   appearance: none;
   background-color: var(--slider-color);
   border-radius: 50%;
   box-shadow:
-    0 0 0 var(--base-unit) oklch(100% 0 0deg / 0.8),
-    0 0 0 calc(var(--base-unit) * 2) oklch(0% 0 0deg / 0.6);
+    0 0 0 var(--ring-width) oklch(100% 0 0deg / 1),
+    0 0 0.3em var(--ring-width) oklch(0% 0 0deg / 0.6);
   height: var(--knob-size);
   margin-top: calc((var(--path-size) - var(--knob-size)) / 2);
   width: var(--knob-size);
