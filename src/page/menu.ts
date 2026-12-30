@@ -14,8 +14,7 @@ export class PageMenu {
     if (this.#dropdown.contains(document.activeElement)) {
       this.#button.focus()
     }
-    this.#dropdown.classList.add('hidden')
-    this.#button.setAttribute('aria-expanded', 'false')
+    this.#hide()
   }
 
   public watch(): undefined {
@@ -33,6 +32,14 @@ export class PageMenu {
         this.close()
       }
     })
+    window.addEventListener('blur', () => {
+      this.#hide()
+    })
+  }
+
+  #hide(): undefined {
+    this.#dropdown.classList.add('hidden')
+    this.#button.setAttribute('aria-expanded', 'false')
   }
 
   #open(): undefined {

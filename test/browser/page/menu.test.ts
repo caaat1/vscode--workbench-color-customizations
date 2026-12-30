@@ -47,6 +47,19 @@ test('Escape and a click outside both close the menu', async ({ page }) => {
   expect(fixture.errorList).toEqual([])
 })
 
+test('leaving the page closes the settings', async ({ page }) => {
+  const fixture = await FixturePage.open(page)
+  const button = page.locator('#settings-button')
+  await button.click()
+  await expect(button).toHaveAttribute('aria-expanded', 'true')
+  await page.evaluate(() => {
+    globalThis.dispatchEvent(new Event('blur'))
+  })
+  await expect(page.locator('#settings-dropdown')).toHaveClass(/hidden/v)
+  await expect(button).toHaveAttribute('aria-expanded', 'false')
+  expect(fixture.errorList).toEqual([])
+})
+
 test('the gear and the menu are never open together', async ({ page }) => {
   const fixture = await FixturePage.open(page)
   const menu = page.locator('#menu-dropdown')

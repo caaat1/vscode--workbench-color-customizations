@@ -1144,6 +1144,8 @@ const raw = [
     },
   },
   {
+    commit:
+      'b167cb5 Hide what a search does not match, and explain the read-only message',
     label: '12/28 18:09',
     withTest: {
       bytePerEntry: 674,
@@ -1168,6 +1170,33 @@ const raw = [
       file: 169,
       line: 6375,
       linePerFile: 37.7,
+    },
+  },
+  {
+    label: '12/30 12:25',
+    withTest: {
+      bytePerEntry: 674,
+      entry: 263,
+      linePerEntry: 24.3,
+      byteAllocated: 724992,
+      byte: 177391,
+      bytePerFile: 1050,
+      bytePerLine: 27.8,
+      file: 169,
+      line: 6382,
+      linePerFile: 37.8,
+    },
+    withoutTest: {
+      bytePerEntry: 674,
+      entry: 263,
+      linePerEntry: 24.3,
+      byteAllocated: 724992,
+      byte: 177391,
+      bytePerFile: 1050,
+      bytePerLine: 27.8,
+      file: 169,
+      line: 6382,
+      linePerFile: 37.8,
     },
   },
 ]
