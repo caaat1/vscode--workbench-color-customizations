@@ -1,8 +1,20 @@
-import { expect, test } from '@playwright/test'
+import { type Locator, type Page, expect, test } from '@playwright/test'
 
 import { FixturePage } from '../../fixture/page.ts'
 
 const fullKey = 'aSecondaryColor'
+
+async function addPlainInput(
+  page: Readonly<Pick<Page, 'evaluate' | 'locator'>>
+): Promise<Locator> {
+  const id = 'plain-input'
+  await page.evaluate((plainId) => {
+    const input = globalThis.document.createElement('input')
+    input.id = plainId
+    globalThis.document.body.append(input)
+  }, id)
+  return page.locator(`#${id}`)
+}
 
 for (const { kept, typed } of [
   { kept: '#28131dff', typed: '#28131dff00' },
@@ -50,7 +62,7 @@ test('pasted text goes in whole', async ({ page }) => {
   await fixture.expandAll()
   const field = fixture.findField(fullKey)
   const pasted = '#28131dff00'
-  const source = page.locator('#search-input')
+  const source = await addPlainInput(page)
   await source.fill(pasted)
   await test.step('cut there, pasted here', async () => {
     await source.press('ControlOrMeta+a')
