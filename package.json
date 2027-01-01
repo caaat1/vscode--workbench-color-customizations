@@ -89,7 +89,7 @@
   },
   "description": "Change the colors of VS Code's title bar, side bar, tabs, status bar and the rest of its window in a panel: search, sliders and a description for each of about a thousand colors.",
   "devDependencies": {
-    "@fibber/eslint-config-taut": "github:caaat1/eslint--config--taut#v0.1.15",
+    "@fibber/eslint-config-taut": "github:caaat1/eslint--config--taut#v0.1.18",
     "@playwright/test": "1.62.0",
     "@types/node": "^24.0.0",
     "@types/vscode": "^1.125.0",
