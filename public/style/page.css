@@ -27,11 +27,15 @@
   );
   --widget-border: var(--vscode-widget-border, oklch(35.6% 0 0deg / 1));
   --z-index--max: 2147483647;
-  color-scheme: light dark;
+  color-scheme: dark;
+}
+:root:has(.vscode-light, .vscode-high-contrast-light) {
+  color-scheme: light;
 }
 body {
   --body-margin: 0;
   --body-padding-horizontal: 1em;
+  background-color: var(--vscode-editor-background, oklch(20% 0 0deg / 1));
   box-sizing: border-box;
   color: var(--vscode-foreground);
   display: flex;
