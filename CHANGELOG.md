@@ -2,6 +2,12 @@
 
 All notable changes to Workbench Color Editor. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [Unreleased]
+
+An open panel closes when the extensions restart, for example after an update. It used to stay open and look alive, but the colors you changed in it were no longer saved. Open it again with the same command.
+
+To do this, the extension starts with VS Code, once the window is ready. It used to start when you first opened the panel.
+
 ## [0.3.19] - 2027-01-02
 
 The extension runs on VS Code 1.101 and later. It used to ask for 1.125, newer than it needs.
@@ -109,6 +115,7 @@ Never published on the Marketplace.
 - A warning for colors that hide the content under them.
 - Export to and import from the clipboard.
 
+[Unreleased]: https://github.com/caaat1/vscode--workbench-color-customizations/compare/v0.3.19...HEAD
 [0.2.0]: https://github.com/caaat1/vscode--workbench-color-customizations/releases/tag/v0.2.0
 [0.3.0]: https://github.com/caaat1/vscode--workbench-color-customizations/releases/tag/v0.3.0
 [0.3.1]: https://github.com/caaat1/vscode--workbench-color-customizations/releases/tag/v0.3.1

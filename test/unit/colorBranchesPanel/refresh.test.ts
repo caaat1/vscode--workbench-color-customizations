@@ -25,7 +25,7 @@ async function writeByHand(color: object): Promise<undefined> {
 }
 
 async function open(): Promise<FakePanel> {
-  activate(fake.createHost())
+  await activate(fake.createHost())
   await fake.runCommand(editId)
   const panel = fake.panelList.at(-1)
   assert.ok(panel !== undefined)

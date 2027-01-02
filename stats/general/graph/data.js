@@ -1231,6 +1231,7 @@ const raw = [
     },
   },
   {
+    commit: 'd940e45 Run on VS Code 1.101 and later',
     label: '2027/01/02 11:49',
     withTest: {
       bytePerEntry: 674,
@@ -1255,6 +1256,33 @@ const raw = [
       file: 169,
       line: 6382,
       linePerFile: 37.8,
+    },
+  },
+  {
+    label: '2027/01/02 13:36',
+    withTest: {
+      bytePerEntry: 669,
+      entry: 266,
+      linePerEntry: 24,
+      byteAllocated: 733184,
+      byte: 178011,
+      bytePerFile: 1041,
+      bytePerLine: 27.8,
+      file: 171,
+      line: 6397,
+      linePerFile: 37.4,
+    },
+    withoutTest: {
+      bytePerEntry: 669,
+      entry: 266,
+      linePerEntry: 24,
+      byteAllocated: 733184,
+      byte: 178011,
+      bytePerFile: 1041,
+      bytePerLine: 27.8,
+      file: 171,
+      line: 6397,
+      linePerFile: 37.4,
     },
   },
 ]

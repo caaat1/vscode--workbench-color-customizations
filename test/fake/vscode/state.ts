@@ -1,5 +1,6 @@
 import type { FakePanel } from './panel.ts'
 import type { FakeSettingValue } from './setting.ts'
+import type { FakeTab } from './tab/input.ts'
 import type { Uri } from './uri.ts'
 
 type FakeWorkspace = Readonly<{
@@ -44,6 +45,8 @@ class FakeState {
   public readonly panelList: FakePanel[] = []
 
   public readonly settingMap = new Map<string, FakeSettingValue>()
+
+  public tabList: readonly FakeTab[] = []
 
   public workspace: FakeWorkspace = {}
 

@@ -1,5 +1,7 @@
 {
-  "activationEvents": [],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
   "author": {
     "name": "KGolov"
   },
