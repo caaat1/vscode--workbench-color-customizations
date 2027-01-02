@@ -146,7 +146,6 @@ const config: Linter.Config[] = [
   includeIgnoreFile(path.join(import.meta.dirname, '.gitignore')),
   {
     ignores: [
-      'mockup/',
       'stats/general/data/',
       'stats/general/graph/',
       'stats/general/latest.md',
