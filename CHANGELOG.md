@@ -2,6 +2,10 @@
 
 All notable changes to Workbench Color Editor. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [Unreleased]
+
+The extension runs on VS Code 1.101 and later. It used to ask for 1.125, newer than it needs.
+
 ## [0.3.18] - 2026-12-30
 
 The opacity slider shows what it does: its path fades from see-through into the color itself, and its knob has the color of the other sliders, inside a white ring. It used to be grey all over, and at full opacity it looked disabled.
@@ -103,6 +107,7 @@ Never published on the Marketplace.
 - A warning for colors that hide the content under them.
 - Export to and import from the clipboard.
 
+[Unreleased]: https://github.com/caaat1/vscode--workbench-color-customizations/compare/v0.3.18...HEAD
 [0.2.0]: https://github.com/caaat1/vscode--workbench-color-customizations/releases/tag/v0.2.0
 [0.3.0]: https://github.com/caaat1/vscode--workbench-color-customizations/releases/tag/v0.3.0
 [0.3.1]: https://github.com/caaat1/vscode--workbench-color-customizations/releases/tag/v0.3.1

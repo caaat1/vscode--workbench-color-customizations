@@ -28,7 +28,13 @@ const commented = `{
   }
 }
 `
+const clock = { millisecond: 0, year: 1970 }
 const change = { next: { foreground: '1' }, previous: {} }
+
+function writeClock(): string {
+  const millisecond = String(clock.millisecond).padStart(3, '0')
+  return `${String(clock.year)}-01-01T00:00:00.${millisecond}Z`
+}
 
 function openFolder(text?: string): undefined {
   if (text !== undefined) {
@@ -56,17 +62,19 @@ async function saveInTurn([
   if (value === undefined) {
     return
   }
-  mock.timers.tick(1)
+  clock.millisecond += 1
   await saveLiveColorData({ next: { foreground: value }, previous: {} })
   await saveInTurn(rest)
 }
 
 beforeEach(() => {
-  mock.timers.enable({ apis: ['Date'] })
+  clock.millisecond = 0
+  clock.year = 1970
+  mock.method(Date.prototype, 'toISOString', writeClock)
 })
 
 afterEach(() => {
-  mock.timers.reset()
+  mock.restoreAll()
   fake.reset()
 })
 
@@ -209,7 +217,7 @@ await test('the first save alone keeps the file as it was before', async () => {
   const genesis = listGenesis(settingsBackup)
   assert.equal(genesis.length, 1)
   assert.equal(fake.readFile(`${settingsBackup}/${genesis.join('')}`), plain)
-  mock.timers.tick(1)
+  clock.millisecond += 1
   await saveLiveColorData({ next: { foreground: '2' }, previous: change.next })
   assert.deepEqual(listGenesis(settingsBackup), genesis)
 })
@@ -235,7 +243,7 @@ await test('backups under their former names are renamed and count', async () =>
   for (const name of former) {
     fake.writeFile(`${settingsBackup}/${name}.json`, name)
   }
-  mock.timers.setTime(Date.UTC(2026, 0))
+  clock.year = 2026
   openFolder(plain)
   await saveLiveColorData(change)
   assert.deepEqual(fake.listFolder(settingsBackup).toSorted(compareText), [

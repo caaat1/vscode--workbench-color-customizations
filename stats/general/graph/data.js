@@ -3,7 +3,7 @@ const scope = 'src'
 const raw = [
   {
     commit: '037fc9b feat: add dev-metrics stats tooling',
-    label: '07/31 16:13',
+    label: '2026/07/31 16:13',
     withTest: {
       byte: 85945,
       bytePerFile: 3907,
@@ -15,7 +15,7 @@ const raw = [
   },
   {
     commit: '4a07410 Move to taut, every lint rule on',
-    label: '12/25 17:52',
+    label: '2026/12/25 17:52',
     withTest: {
       bytePerEntry: 649,
       entry: 193,
@@ -43,7 +43,7 @@ const raw = [
   },
   {
     commit: 'cfb74f3 Insert a new color in its alphabetical place',
-    label: '12/25 19:24',
+    label: '2026/12/25 19:24',
     withTest: {
       bytePerEntry: 650,
       entry: 195,
@@ -71,7 +71,7 @@ const raw = [
   },
   {
     commit: '1abd536 Name the palette command without npx',
-    label: '12/26 12:13',
+    label: '2026/12/26 12:13',
     withTest: {
       bytePerEntry: 650,
       entry: 195,
@@ -100,7 +100,7 @@ const raw = [
   {
     commit:
       "2c1207f Keep colors the user didn't touch, and fix what a sweep found",
-    label: '12/27 12:21',
+    label: '2026/12/27 12:21',
     withTest: {
       bytePerEntry: 660,
       entry: 206,
@@ -128,7 +128,7 @@ const raw = [
   },
   {
     commit: 'f7a72b5 Name the extension after the setting it edits',
-    label: '12/27 12:43',
+    label: '2026/12/27 12:43',
     withTest: {
       bytePerEntry: 660,
       entry: 206,
@@ -156,7 +156,7 @@ const raw = [
   },
   {
     commit: '09e6ddf Say what the search box searches',
-    label: '12/27 13:10',
+    label: '2026/12/27 13:10',
     withTest: {
       bytePerEntry: 660,
       entry: 206,
@@ -184,7 +184,7 @@ const raw = [
   },
   {
     commit: "31b8c89 Edit the workspace's own colors by default",
-    label: '12/27 13:14',
+    label: '2026/12/27 13:14',
     withTest: {
       bytePerEntry: 659,
       entry: 206,
@@ -212,7 +212,7 @@ const raw = [
   },
   {
     commit: '6789693 Put the swatch beside its value, behind the name',
-    label: '12/27 13:20',
+    label: '2026/12/27 13:20',
     withTest: {
       bytePerEntry: 660,
       entry: 206,
@@ -240,7 +240,7 @@ const raw = [
   },
   {
     commit: '9026954 Stop typing at the eighth digit of a hex color',
-    label: '12/27 13:47',
+    label: '2026/12/27 13:47',
     withTest: {
       bytePerEntry: 655,
       entry: 209,
@@ -268,7 +268,7 @@ const raw = [
   },
   {
     commit: '3c9ef7e Keep the letter buttons in place while the mouse is down',
-    label: '12/27 14:03',
+    label: '2026/12/27 14:03',
     withTest: {
       bytePerEntry: 655,
       entry: 210,
@@ -296,7 +296,7 @@ const raw = [
   },
   {
     commit: '45f33a0 Choose when colors are saved in the panel itself',
-    label: '12/27 14:10',
+    label: '2026/12/27 14:10',
     withTest: {
       bytePerEntry: 652,
       entry: 215,
@@ -325,7 +325,7 @@ const raw = [
   {
     commit:
       '3da7676 Say where the Save choice is kept and which VS Code the list is from',
-    label: '12/27 14:21',
+    label: '2026/12/27 14:21',
     withTest: {
       bytePerEntry: 655,
       entry: 216,
@@ -354,7 +354,7 @@ const raw = [
   {
     commit:
       'e8606b5 Dim the letters and groups that hold no set color, as colors change',
-    label: '12/27 14:31',
+    label: '2026/12/27 14:31',
     withTest: {
       bytePerEntry: 654,
       entry: 216,
@@ -382,7 +382,7 @@ const raw = [
   },
   {
     commit: "71e05ec Move the panel's two lists into a box behind the gear",
-    label: '12/27 14:44',
+    label: '2026/12/27 14:44',
     withTest: {
       bytePerEntry: 648,
       entry: 224,
@@ -410,7 +410,7 @@ const raw = [
   },
   {
     commit: '3003767 Keep the remove button beside the default button',
-    label: '12/27 14:49',
+    label: '2026/12/27 14:49',
     withTest: {
       bytePerEntry: 648,
       entry: 224,
@@ -439,7 +439,7 @@ const raw = [
   {
     commit:
       '2f74eac Say what the toggle buttons bring back, and drop the # hint',
-    label: '12/27 14:54',
+    label: '2026/12/27 14:54',
     withTest: {
       bytePerEntry: 649,
       entry: 224,
@@ -467,7 +467,7 @@ const raw = [
   },
   {
     commit: '365fa60 Warn when a color that must be transparent is not',
-    label: '12/27 15:07',
+    label: '2026/12/27 15:07',
     withTest: {
       bytePerEntry: 646,
       entry: 229,
@@ -495,7 +495,7 @@ const raw = [
   },
   {
     commit: '96eccb2 Tell what a letter or a group holds in its tooltip',
-    label: '12/27 15:14',
+    label: '2026/12/27 15:14',
     withTest: {
       bytePerEntry: 644,
       entry: 231,
@@ -523,7 +523,7 @@ const raw = [
   },
   {
     commit: "bbdc9f1 Show About's text as the tooltip of its menu item too",
-    label: '12/27 15:20',
+    label: '2026/12/27 15:20',
     withTest: {
       bytePerEntry: 645,
       entry: 231,
@@ -551,7 +551,7 @@ const raw = [
   },
   {
     commit: "6a089ca Let the swatch's tooltip say what it shows",
-    label: '12/27 15:25',
+    label: '2026/12/27 15:25',
     withTest: {
       bytePerEntry: 643,
       entry: 234,
@@ -580,7 +580,7 @@ const raw = [
   {
     commit:
       'd33b55e Always show the hex, let the sliders follow the color model',
-    label: '12/27 16:04',
+    label: '2026/12/27 16:04',
     withTest: {
       bytePerEntry: 649,
       entry: 244,
@@ -608,7 +608,7 @@ const raw = [
   },
   {
     commit: "614f954 Say in the title's tooltip where colors are saved",
-    label: '12/27 16:08',
+    label: '2026/12/27 16:08',
     withTest: {
       bytePerEntry: 651,
       entry: 244,
@@ -636,7 +636,7 @@ const raw = [
   },
   {
     commit: '20cbb26 Save colors only where VS Code reads them, and say so',
-    label: '12/27 16:20',
+    label: '2026/12/27 16:20',
     withTest: {
       bytePerEntry: 655,
       entry: 246,
@@ -665,7 +665,7 @@ const raw = [
   {
     commit:
       'a62d8a2 Get the extension ready to go public as Workbench Color Editor 0.2.0',
-    label: '12/27 16:28',
+    label: '2026/12/27 16:28',
     withTest: {
       bytePerEntry: 651,
       entry: 244,
@@ -694,7 +694,7 @@ const raw = [
   {
     commit:
       "da536d1 Keep the footer at the bottom, and enlarge the icon's knob",
-    label: '12/27 16:41',
+    label: '2026/12/27 16:41',
     withTest: {
       bytePerEntry: 650,
       entry: 244,
@@ -722,7 +722,7 @@ const raw = [
   },
   {
     commit: '792cd83 Bring an opened row out from under the footer',
-    label: '12/27 17:05',
+    label: '2026/12/27 17:05',
     withTest: {
       bytePerEntry: 656,
       entry: 245,
@@ -750,7 +750,7 @@ const raw = [
   },
   {
     commit: 'a27176e Give the list its own scrolling area',
-    label: '12/27 17:13',
+    label: '2026/12/27 17:13',
     withTest: {
       bytePerEntry: 656,
       entry: 245,
@@ -778,7 +778,7 @@ const raw = [
   },
   {
     commit: '6fe80b8 Show colors changed by hand in the open panel',
-    label: '12/27 17:27',
+    label: '2026/12/27 17:27',
     withTest: {
       bytePerEntry: 649,
       entry: 256,
@@ -806,7 +806,7 @@ const raw = [
   },
   {
     commit: '7b144c0 Let every scroll button come to rest gently',
-    label: '12/27 17:35',
+    label: '2026/12/27 17:35',
     withTest: {
       bytePerEntry: 650,
       entry: 256,
@@ -835,7 +835,7 @@ const raw = [
   {
     commit:
       '65fb7a2 Show what a letter or group holds when it opens near the bottom',
-    label: '12/27 17:47',
+    label: '2026/12/27 17:47',
     withTest: {
       bytePerEntry: 656,
       entry: 257,
@@ -864,7 +864,7 @@ const raw = [
   {
     commit:
       "83ecdfd Open and close a color's sliders smoothly, once the mouse button is up",
-    label: '12/27 18:24',
+    label: '2026/12/27 18:24',
     withTest: {
       bytePerEntry: 662,
       entry: 259,
@@ -892,7 +892,7 @@ const raw = [
   },
   {
     commit: 'a418250 Open a color with a click anywhere on its line',
-    label: '12/27 18:48',
+    label: '2026/12/27 18:48',
     withTest: {
       bytePerEntry: 663,
       entry: 260,
@@ -920,7 +920,7 @@ const raw = [
   },
   {
     commit: 'b298b35 Give the backup copies names that linters skip',
-    label: '12/27 19:34',
+    label: '2026/12/27 19:34',
     withTest: {
       bytePerEntry: 666,
       entry: 260,
@@ -948,7 +948,7 @@ const raw = [
   },
   {
     commit: '49f3c0a Say in a tooltip that the search box filters the list',
-    label: '12/27 19:45',
+    label: '2026/12/27 19:45',
     withTest: {
       bytePerEntry: 666,
       entry: 260,
@@ -977,7 +977,7 @@ const raw = [
   {
     commit:
       'bd73bd3 Follow a palette file that comes or goes while the panel is open',
-    label: '12/27 19:51',
+    label: '2026/12/27 19:51',
     withTest: {
       bytePerEntry: 668,
       entry: 260,
@@ -1005,7 +1005,7 @@ const raw = [
   },
   {
     commit: 'f86b747 Move to workbench-color-customizations-hwb 0.5.0',
-    label: '12/27 20:38',
+    label: '2026/12/27 20:38',
     withTest: {
       bytePerEntry: 669,
       entry: 260,
@@ -1033,7 +1033,7 @@ const raw = [
   },
   {
     commit: '4214f88 Dim the letter buttons of letters with nothing set',
-    label: '12/27 20:47',
+    label: '2026/12/27 20:47',
     withTest: {
       bytePerEntry: 673,
       entry: 260,
@@ -1061,7 +1061,7 @@ const raw = [
   },
   {
     commit: "134b61d Set the palette's path apart in the read-only message",
-    label: '12/28 16:44',
+    label: '2026/12/28 16:44',
     withTest: {
       bytePerEntry: 672,
       entry: 261,
@@ -1089,7 +1089,7 @@ const raw = [
   },
   {
     commit: 'b4a95a9 Call the setting for the wait before saving Save Delay',
-    label: '12/28 17:47',
+    label: '2026/12/28 17:47',
     withTest: {
       bytePerEntry: 672,
       entry: 261,
@@ -1117,7 +1117,7 @@ const raw = [
   },
   {
     commit: '2cc2299 Search word by word',
-    label: '12/28 18:03',
+    label: '2026/12/28 18:03',
     withTest: {
       bytePerEntry: 673,
       entry: 263,
@@ -1146,7 +1146,7 @@ const raw = [
   {
     commit:
       'b167cb5 Hide what a search does not match, and explain the read-only message',
-    label: '12/28 18:09',
+    label: '2026/12/28 18:09',
     withTest: {
       bytePerEntry: 674,
       entry: 263,
@@ -1175,7 +1175,7 @@ const raw = [
   {
     commit:
       '23e65bb Close the settings and the menu on a click outside the tab',
-    label: '12/30 12:25',
+    label: '2026/12/30 12:25',
     withTest: {
       bytePerEntry: 674,
       entry: 263,
@@ -1202,7 +1202,9 @@ const raw = [
     },
   },
   {
-    label: '12/30 12:28',
+    commit:
+      '366f3c7 Give the opacity slider a checkerboard path and a ringed knob',
+    label: '2026/12/30 12:28',
     withTest: {
       bytePerEntry: 674,
       entry: 263,
@@ -1221,6 +1223,33 @@ const raw = [
       linePerEntry: 24.3,
       byteAllocated: 724992,
       byte: 177375,
+      bytePerFile: 1050,
+      bytePerLine: 27.8,
+      file: 169,
+      line: 6382,
+      linePerFile: 37.8,
+    },
+  },
+  {
+    label: '2027/01/02 11:49',
+    withTest: {
+      bytePerEntry: 674,
+      entry: 263,
+      linePerEntry: 24.3,
+      byteAllocated: 724992,
+      byte: 177372,
+      bytePerFile: 1050,
+      bytePerLine: 27.8,
+      file: 169,
+      line: 6382,
+      linePerFile: 37.8,
+    },
+    withoutTest: {
+      bytePerEntry: 674,
+      entry: 263,
+      linePerEntry: 24.3,
+      byteAllocated: 724992,
+      byte: 177372,
       bytePerFile: 1050,
       bytePerLine: 27.8,
       file: 169,

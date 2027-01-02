@@ -1,7 +1,7 @@
-import { format } from 'node:util'
+import { format, types } from 'node:util'
 
 export function readErrorText(error: unknown): string {
-  if (Error.isError(error)) {
+  if (types.isNativeError(error)) {
     return error.message
   }
   return format('%s', error)

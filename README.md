@@ -105,7 +105,7 @@ The gear button in the panel changes **Color Model** and **Commit Mode** too, an
 
 ## Requirements
 
-VS Code 1.125 or later.
+VS Code 1.101 or later.
 
 ## More extensions
 
