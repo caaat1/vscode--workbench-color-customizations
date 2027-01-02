@@ -7,6 +7,7 @@ import type { ExtensionHost } from '../extension/host.ts'
 import { renderColorEditorHtml } from '../webviewRender/colorEditor.ts'
 
 import type { ColorBranchesContent } from './content.ts'
+import { panelType } from './type.ts'
 
 type ViewHost = Pick<ExtensionHost, 'extensionUri'>
 
@@ -81,19 +82,14 @@ export class ColorBranchesView {
 
   #create(title: string): WebviewPanel {
     const { extensionUri } = this.#host
-    const panel = window.createWebviewPanel(
-      'colorBranches',
-      title,
-      ViewColumn.One,
-      {
-        enableScripts: true,
-        localResourceRoots: [
-          Uri.joinPath(extensionUri, 'out', 'page'),
-          Uri.joinPath(extensionUri, 'public'),
-        ],
-        retainContextWhenHidden: true,
-      }
-    )
+    const panel = window.createWebviewPanel(panelType, title, ViewColumn.One, {
+      enableScripts: true,
+      localResourceRoots: [
+        Uri.joinPath(extensionUri, 'out', 'page'),
+        Uri.joinPath(extensionUri, 'public'),
+      ],
+      retainContextWhenHidden: true,
+    })
     panel.iconPath = Uri.joinPath(extensionUri, ...logoPath)
     panel.onDidDispose(() => {
       this.#panel = undefined

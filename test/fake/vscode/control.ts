@@ -10,6 +10,7 @@ import {
   writeSettingId,
 } from './setting.ts'
 import { type FakeFileEvent, FakeState } from './state.ts'
+import { type FakeTab, FakeTabInputWebview } from './tab/input.ts'
 import { Uri } from './uri.ts'
 
 const anyFolder = '**'
@@ -113,6 +114,12 @@ function removeFile(filePath: string): undefined {
   FakeState.current.fileMap.delete(filePath)
 }
 
+function openWebviewTab(viewType: string): FakeTab {
+  const tab = { input: new FakeTabInputWebview(viewType) }
+  FakeState.current.tabList = [...FakeState.current.tabList, tab]
+  return tab
+}
+
 async function runCommand(id: string): Promise<undefined> {
   const run = FakeState.current.commandMap.get(id)
   if (run === undefined) {
@@ -140,6 +147,7 @@ export const fake = {
     return FakeState.current.informationList
   },
   listFolder,
+  openWebviewTab,
   get panelList(): readonly FakePanel[] {
     return FakeState.current.panelList
   },
@@ -152,5 +160,8 @@ export const fake = {
   runCommand,
   setSetting,
   setWorkspace,
+  get tabList(): readonly FakeTab[] {
+    return FakeState.current.tabList
+  },
   writeFile,
 }

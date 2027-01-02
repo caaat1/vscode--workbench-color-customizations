@@ -4,11 +4,12 @@ import { palettePath } from '@fibber/workbench-color-customizations-hwb/palette'
 import { settingsKey } from '@fibber/workbench-color-customizations-hwb/settings'
 
 import { ColorBranchesPanel } from './colorBranchesPanel.ts'
+import { closeLeftoverPanel } from './colorBranchesPanel/leftover/close.ts'
 import type { ExtensionHost } from './extension/host.ts'
 
 const commandPrefix = 'workbench-color-customizations'
 
-export function activate(host: ExtensionHost): undefined {
+export async function activate(host: ExtensionHost): Promise<undefined> {
   const panel = new ColorBranchesPanel(host)
   async function refresh(): Promise<undefined> {
     await panel.refresh()
@@ -34,4 +35,5 @@ export function activate(host: ExtensionHost): undefined {
     paletteWatcher.onDidCreate(refresh),
     paletteWatcher.onDidDelete(refresh)
   )
+  await closeLeftoverPanel()
 }
