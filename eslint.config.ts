@@ -1,4 +1,4 @@
-import path from 'node:path'
+import { fileURLToPath } from 'node:url'
 
 import type { Linter } from 'eslint'
 import { includeIgnoreFile } from 'eslint/config'
@@ -143,7 +143,7 @@ const taut: Project = buildProject({
 })
 
 const config: Linter.Config[] = [
-  includeIgnoreFile(path.join(import.meta.dirname, '.gitignore')),
+  includeIgnoreFile(fileURLToPath(new URL('.gitignore', import.meta.url))),
   {
     ignores: [
       'stats/general/data/',

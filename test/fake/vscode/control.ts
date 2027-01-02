@@ -12,6 +12,8 @@ import {
 import { type FakeFileEvent, FakeState } from './state.ts'
 import { Uri } from './uri.ts'
 
+const anyFolder = '**'
+
 type FakeWorkspacePath = Readonly<{
   dirty?: string
   file?: string
@@ -99,7 +101,7 @@ async function announceFile(
       .filter(
         (listener) =>
           listener.event === event &&
-          path.posix.matchesGlob(filePath, listener.glob)
+          filePath.endsWith(listener.glob.replace(anyFolder, ''))
       )
       .map(async ({ run }) => {
         await run()

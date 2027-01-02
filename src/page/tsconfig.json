@@ -1,6 +1,6 @@
 {
   "compilerOptions": {
-    "lib": ["DOM", "DOM.Iterable", "ES2024", "ESNext.Error"],
+    "lib": ["DOM", "DOM.Iterable", "ES2024"],
     "tsBuildInfoFile": "../../out/.tsbuildinfo-page",
     "types": []
   },

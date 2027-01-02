@@ -1,6 +1,6 @@
 {
   "compilerOptions": {
-    "lib": ["DOM", "ES2024", "ESNext.Error", "ESNext.Iterator"],
+    "lib": ["DOM", "ES2024", "ESNext.Iterator"],
     "tsBuildInfoFile": "../../out/.tsbuildinfo-browser-tests"
   },
   "exclude": [],
