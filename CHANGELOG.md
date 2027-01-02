@@ -8,6 +8,8 @@ An open panel closes when the extensions restart, for example after an update. I
 
 To do this, the extension starts with VS Code, once the window is ready. It used to start when you first opened the panel.
 
+The panel takes its background from VS Code's theme. It used to follow the light or dark mode of your system, so with a light theme on a dark system the list was dark text on a nearly black page.
+
 ## [0.3.19] - 2027-01-02
 
 The extension runs on VS Code 1.101 and later. It used to ask for 1.125, newer than it needs.
